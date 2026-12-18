@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.QuanlianOffice" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">#1B2A55</item>
+        <item name="colorOnPrimaryContainer">#DCE5FF</item>
+        <item name="colorSurface">#161B26</item>
+        <item name="colorOnSurface">#E6E8EE</item>
+        <item name="android:colorBackground">#0F131B</item>
+        <item name="android:statusBarColor">@color/brand_primary_dark</item>
+        <item name="android:navigationBarColor">#0F131B</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
