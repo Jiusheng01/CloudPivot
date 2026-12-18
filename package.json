@@ -1,0 +1,13 @@
+{
+  "name": "cloudpivot-mobile-app-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "H5 smoke / e2e tests for the Quanlian Office Android client (uses system Edge/Chrome via playwright-core)",
+  "scripts": {
+    "test:h5": "node scripts/testing/h5-smoke.mjs",
+    "test:api": "node scripts/testing/api-smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.49.1"
+  }
+}

@@ -1,0 +1,69 @@
+# AGENTS.md — 项目接管与续跑说明
+
+> 新会话/上下文不足时，按以下顺序恢复：**本文件 → README.md → docs/PROGRESS.md → docs/development-log.md → docs/test-report.md**，从上次完成位置继续，不从头重复。
+
+## 1. 项目定位
+
+- 工程：`D:/奥哲迁移/移动端/cloudpivot-mobile-app`（Android 客户端「全链办公」v0.1.0）
+- 勘察依据：`D:/奥哲迁移/移动端/mobile-client-research/`（云枢 8.6.51 移动端 H5、40 路由、370 接口等）
+- 目标系统：`https://zc.quanlianbao.cn`（源站 `192.168.1.141`），移动端入口 `/mobile/`
+- 技术方案：**Kotlin + Android WebView（方案 A）**，业务复用官方 `/mobile` H5，不重写表单/流程引擎
+
+## 2. 红线（不可突破）
+
+1. 不修改云枢生产环境：不写生产库、不改前端/后端文件、不改 Nginx/Cloudflare、不重启服务、不改组织/权限。
+2. 不绕过认证/授权/证书校验；不伪造钉钉/企微 UA 或身份。
+3. 账号密码、Token、Cookie 不写入代码、资源、日志、截图、测试结果、Git；测试凭据仅用环境变量 `TEST_USER` / `TEST_PWD`。
+4. 业务写操作仅限已授权实验应用与本次创建的数据；正式业务应用只读。
+5. 不把厂商专有前端资源（`/mobile` 的 JS/CSS）打包进 APK；不冒充奥哲官方应用。
+6. 测试失败/阻塞如实记录，不伪造通过、不删失败用例。
+
+## 3. 本地工具链（已安装，位于 D:/android-dev）
+
+| 工具 | 路径 |
+|---|---|
+| JDK 17 (Corretto 17.0.21.1) | `D:/android-dev/jdk/jdk17.0.21_1` |
+| Android SDK | `D:/android-dev/sdk`（platform-tools、platforms/android-34、build-tools/34.0.0、cmdline-tools/latest、emulator、system-images/android-30/google_apis/x86_64） |
+| Gradle 8.7 | `D:/android-dev/gradle/gradle-8.7/bin/gradle` |
+| ADB | `D:/android-dev/sdk/platform-tools/adb.exe` |
+| 下载缓存 | `D:/android-dev/dl` |
+| AVD | `test30`（Android 11 / API 30，x86_64） |
+
+构建命令（Git Bash）：
+
+```bash
+cd "/d/奥哲迁移/移动端/cloudpivot-mobile-app"
+export JAVA_HOME='D:\android-dev\jdk\jdk17.0.21_1'
+export ANDROID_HOME='D:\android-dev\sdk'
+export PATH="/d/android-dev/jdk/jdk17.0.21_1/bin:$PATH"
+/d/android-dev/gradle/gradle-8.7/bin/gradle --no-daemon assembleRelease -x lint
+# 或 ./scripts/build/build-apk.sh（需 GRADLE_BIN 环境变量）
+```
+
+## 4. 当前进度与阻塞
+
+- 已完成：工程初始化、原生壳功能、Release APK 构建与签名、接口冒烟、H5 冒烟、测试技能、文档。
+- **阻塞 1（凭据）**：测试账号（账号名不在此记录） 在官方 H5 与直连接口均返回 `errcode 1000 账号密码错误`。需用户确认/重置密码后才能做登录后业务测试。
+- **阻塞 2（设备）**：无真机连接；本机 CPU 虚拟化被禁用（`VirtualizationFirmwareEnabled=False`），模拟器尝试情况见 `docs/test-report.md`。
+- 下一步：拿到有效凭据后按 `skills/cloudpivot-mobile-testing/testcases/business-flow.md` 执行；有真机/可用模拟器后运行 `scripts/testing/adb-device-test.sh`。
+
+## 5. 常用命令
+
+```bash
+# 接口冒烟（无凭据也可跑，登录用例会 FAIL 并给出 errcode）
+node scripts/testing/api-smoke.mjs
+# H5 冒烟（playwright-core + 系统 Edge）
+node scripts/testing/h5-smoke.mjs
+# 设备测试（需设备）
+ADB=/d/android-dev/sdk/platform-tools/adb.exe bash scripts/testing/adb-device-test.sh
+# 校验 APK
+/d/android-dev/sdk/build-tools/34.0.0/aapt2.exe dump badging release/cloudpivot-mobile-v0.1.0.apk
+```
+
+## 6. 代码结构速查
+
+- `MainActivity.kt`：WebView 容器、URL 白名单、SSL 校验、文件选择/相机、下载、blob 下载桥接、扫码、返回键、网络错误页。
+- `AppPrefs.kt`：服务器地址（默认 `BuildConfig.DEFAULT_SERVER_URL` + `/mobile/`）、HTTPS 校验、可信域名判断。
+- `NetworkMonitor.kt`：网络状态监听（错误页自动重试）。
+- `SettingsActivity.kt`：服务器、清缓存、退出登录（清 Cookie + WebStorage）。
+- `gradle.properties`：品牌/包名/版本/服务器/入口配置。

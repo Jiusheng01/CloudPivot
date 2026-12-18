@@ -1,0 +1,88 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+def appId = (project.findProperty('APP_ID') ?: 'com.quanlian.office').toString()
+def appName = (project.findProperty('APP_NAME') ?: '全链办公').toString()
+def appVersionName = (project.findProperty('APP_VERSION_NAME') ?: '0.1.0').toString()
+def appVersionCode = (project.findProperty('APP_VERSION_CODE') ?: '1').toString().toInteger()
+def defaultServer = (project.findProperty('DEFAULT_SERVER_URL') ?: 'https://zc.quanlianbao.cn').toString()
+def defaultEntry = (project.findProperty('DEFAULT_ENTRY_PATH') ?: '/mobile/').toString()
+def keystoreFile = rootProject.file('keystore/internal-test.jks')
+def keystorePassword = System.getenv('KEYSTORE_PASSWORD') ?: (project.findProperty('KEYSTORE_PASSWORD') ?: 'android')
+def keyAliasName = System.getenv('KEY_ALIAS') ?: (project.findProperty('KEY_ALIAS') ?: 'internal')
+
+android {
+    namespace 'com.quanlian.office'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId appId
+        minSdk 24
+        targetSdk 34
+        versionCode appVersionCode
+        versionName appVersionName
+
+        buildConfigField "String", "DEFAULT_SERVER_URL", "\"${defaultServer}\""
+        buildConfigField "String", "DEFAULT_ENTRY_PATH", "\"${defaultEntry}\""
+        buildConfigField "String", "APP_DISPLAY_NAME", "\"${appName}\""
+        resValue "string", "app_name", appName
+        vectorDrawables.useSupportLibrary = true
+    }
+
+    signingConfigs {
+        internal {
+            if (keystoreFile.exists()) {
+                storeFile keystoreFile
+                storePassword keystorePassword
+                keyAlias keyAliasName
+                keyPassword keystorePassword
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+            minifyEnabled false
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (keystoreFile.exists()) {
+                signingConfig signingConfigs.internal
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures {
+        buildConfig true
+        viewBinding false
+    }
+    packaging {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.activity:activity-ktx:1.9.0'
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+}
