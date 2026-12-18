@@ -1,0 +1,1 @@
+b85f79e3732dbfbc2dc9034233a82e9ee6ceedb01328dc215c0642c08034277b *cloudpivot-mobile-v0.1.0.apk

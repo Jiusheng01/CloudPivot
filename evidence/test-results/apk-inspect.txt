@@ -1,0 +1,30 @@
+== aapt2 badging ==
+package: name='com.quanlian.office' versionCode='1' versionName='0.1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'24'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE' maxSdkVersion='28'
+uses-permission: name='com.quanlian.office.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'å¨é¾åå¬'
+launchable-activity: name='com.quanlian.office.SplashActivity'  label='' icon=''
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE' maxSdkVersion='28'
+
+== apksigner verify ==
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Quanlian Office Internal Test, OU=Internal, O=Quanlian, L=Beijing, ST=Beijing, C=CN
+Signer #1 certificate SHA-256 digest: d0e0f3c3f8e2eac3005270e0f85ca05b946a0209b1e52bdcdba3f6b523775330
+Signer #1 certificate SHA-1 digest: 2449e9bcf885a916e55081a6745f56a42cd7b1d1
+Signer #1 certificate MD5 digest: cb1ef27f2888f88dce394a44edd40f07
+
+== size/sha256 ==
+-rw-r--r-- 1 imac 197121 4983329 Dec 19 02:46 release/cloudpivot-mobile-v0.1.0.apk
+b85f79e3732dbfbc2dc9034233a82e9ee6ceedb01328dc215c0642c08034277b *release/cloudpivot-mobile-v0.1.0.apk

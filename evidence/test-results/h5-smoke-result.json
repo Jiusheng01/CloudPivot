@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-18T18:41:41.843Z",
+  "base": "https://zc.quanlianbao.cn",
+  "userAgent": "Mozilla/5.0 (Linux; Android 13; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+  "results": [
+    {
+      "name": "H5-01 入口 /mobile/ 可访问",
+      "ok": true,
+      "detail": "HTTP 200",
+      "time": "2026-12-18T18:41:27.624Z"
+    },
+    {
+      "name": "H5-02 登录页渲染（账号+密码输入框）",
+      "ok": true,
+      "detail": "耗时 8006ms，URL=https://zc.quanlianbao.cn/mobile/#/login",
+      "time": "2026-12-18T18:41:32.137Z"
+    },
+    {
+      "name": "H5-03 登录表单字段",
+      "ok": true,
+      "detail": "[\"请输入账号\",\"请输入密码\"]",
+      "time": "2026-12-18T18:41:32.150Z"
+    },
+    {
+      "name": "H5-04 页面中文与品牌展示",
+      "ok": true,
+      "detail": "欢迎使用奥哲·云枢 忘记密码 登 录",
+      "time": "2026-12-18T18:41:32.154Z"
+    },
+    {
+      "name": "H5-05 测试账号登录（get_code）",
+      "ok": false,
+      "detail": "errcode=1000, hasToken=false, errmsg=账号密码错误",
+      "time": "2026-12-18T18:41:41.721Z"
+    },
+    {
+      "name": "H5-06 控制台无致命错误",
+      "ok": true,
+      "detail": "无",
+      "time": "2026-12-18T18:41:41.843Z"
+    }
+  ],
+  "apiLog": [
+    {
+      "status": 200,
+      "url": "/user/login/Authentication/get_code",
+      "body": "{\"errcode\":1000,\"errmsg\":\"账号密码错误\"}"
+    }
+  ],
+  "consoleErrors": []
+}

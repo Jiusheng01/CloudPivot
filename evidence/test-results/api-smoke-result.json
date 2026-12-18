@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-18T18:41:05.027Z",
+  "base": "https://zc.quanlianbao.cn",
+  "results": [
+    {
+      "name": "API-01 /mobile/ 入口",
+      "ok": true,
+      "detail": "HTTP 200, 11663 bytes",
+      "time": "2026-12-18T18:40:58.670Z"
+    },
+    {
+      "name": "API-02 /mobile/config.js",
+      "ok": true,
+      "detail": "HTTP 200, isMobile=true",
+      "time": "2026-12-18T18:40:59.566Z"
+    },
+    {
+      "name": "API-03 /user/public/getKey",
+      "ok": true,
+      "detail": "HTTP 200, hasKey=true, indexLen=32",
+      "time": "2026-12-18T18:41:00.211Z"
+    },
+    {
+      "name": "API-04 未认证 /api/runtime/workflow/get_work_count",
+      "ok": true,
+      "detail": "HTTP 401, errcode=401, errmsg=Full authentication is required to access this resource",
+      "time": "2026-12-18T18:41:00.886Z"
+    },
+    {
+      "name": "API-04 未认证 /api/organization/user/info_login",
+      "ok": true,
+      "detail": "HTTP 401, errcode=401, errmsg=Full authentication is required to access this resource",
+      "time": "2026-12-18T18:41:02.333Z"
+    },
+    {
+      "name": "API-04 未认证 /api/runtime/query/list",
+      "ok": true,
+      "detail": "HTTP 401, errcode=401, errmsg=Full authentication is required to access this resource",
+      "time": "2026-12-18T18:41:02.932Z"
+    },
+    {
+      "name": "API-05 测试账号登录 get_code",
+      "ok": false,
+      "detail": "errcode=1000, errmsg=账号密码错误, hasCode=false",
+      "time": "2026-12-18T18:41:05.027Z"
+    }
+  ]
+}
