@@ -2,20 +2,20 @@
   "name": "全链办公",
   "project": "cloudpivot-mobile-app",
   "packageId": "com.quanlian.office",
-  "versionName": "0.1.2",
-  "versionCode": 3,
+  "versionName": "0.1.3",
+  "versionCode": 4,
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "apk": "cloudpivot-mobile-v0.1.2.apk",
-  "apkSizeBytes": 4984933,
-  "apkSha256": "5b7a546af7dfa5088994dea504cdad666a9ea0ac4cfb7c612f4e617ea511728a",
+  "apk": "cloudpivot-mobile-v0.1.3.apk",
+  "apkSizeBytes": 4989605,
+  "apkSha256": "8c1bba43411165e4b6185cd33277a014293cf64a2d203e925efca6f79e5f4b57",
   "signing": {
     "scheme": "APK Signature Scheme v2",
     "certificateDn": "CN=Quanlian Office Internal Test, OU=Internal, O=Quanlian, L=Beijing, ST=Beijing, C=CN",
     "certificateSha256": "d0e0f3c3f8e2eac3005270e0f85ca05b946a0209b1e52bdcdba3f6b523775330",
     "type": "internal-test",
-    "note": "与 v0.1.0/v0.1.1 同一证书，可直接覆盖安装"
+    "note": "与 v0.1.0/v0.1.1/v0.1.2 同一证书，可直接覆盖安装"
   },
   "defaultServer": "https://zc.quanlianbao.cn",
   "defaultEntry": "/mobile/",
@@ -29,11 +29,14 @@
     "adb": "37.0.3"
   },
   "changelog": [
-    "修复：应用名中文乱码（启动页/标题栏/关于页/系统权限弹窗/APK label）— gradle.properties 的 APP_NAME 改用 \\uXXXX 转义",
-    "修复：设置页提示显示字面量 %1$s — 改为代码中格式化默认服务器地址",
-    "真机验证：Xiaomi 15 (Android 17) USB 测试通过基础功能全量用例，无崩溃/ANR",
-    "继承 v0.1.1：下拉刷新、加载超时兜底、WebView 兼容脚本"
+    "扫码方向修复：ZXing 库清单默认 sensorLandscape 导致扫码页横屏；改为仅扫码页跟随系统/设备方向（竖持竖屏、横持横屏），不改全局方向配置",
+    "隐藏扫码黄色小点：确认来自 ViewfinderView 的 Possible Result Points；自定义 ScanViewfinderView 不再绘制/累积，解码与识别率不变",
+    "扫码界面优化：深色半透明遮罩、居中正方形扫码区（横屏适配屏幕高度）、四角扫描框、微信风格绿色光波扫描线、顶部「扫一扫」标题、左上角返回按钮、提示「将二维码放入框内，即可自动识别」",
+    "中文权限提示：相机权限被拒后显示中文提示；重新授权后可正常扫码",
+    "扫码结果处理日志：仅记录可信/拒绝分支与 host，不记录二维码内容；真机实扫普通文本、非可信域名、可信 HTTPS URL、无效噪点码与连续扫码",
+    "真机验证：Xiaomi 15（Android 17）竖屏/横屏/旋转切换/返回键/权限拒绝与重授权/相机释放均通过，无崩溃/ANR",
+    "继承 v0.1.2：应用名中文乱码修复、设置页提示格式化；继承 v0.1.1：下拉刷新、加载超时兜底、WebView 兼容脚本"
   ],
-  "builtAt": "2026-12-19T12:44:00+08:00",
+  "builtAt": "2026-12-19T14:12:00+08:00",
   "buildResult": "BUILD SUCCESSFUL"
 }

@@ -1,11 +1,11 @@
 # 开发进度（PROGRESS）
 
-> 最后更新：2026-12-19 13:00（GMT+8）
+> 最后更新：2026-12-19 14:15（GMT+8）
 > 续跑顺序：`AGENTS.md` → `README.md` → 本文件 → `docs/development-log.md` → `docs/test-report.md`
 
 ## 当前阶段
 
-**阶段十九完成：Xiaomi 15（Android 17）USB 真机测试完成基础功能全量验证，发现并修复 2 个客户端缺陷（应用名乱码、设置页 %1$s 占位符），发布 v0.1.2。登录/业务测试因未提供测试账号凭据阻塞（B-01）。**
+**阶段二十完成：v0.1.3 扫码页竖屏/横屏适配与界面优化。修复 ZXing 清单默认横屏与 Possible Result Points 黄色小点；新增深色遮罩、正方形扫码区（横屏按屏幕高度适配）、四角扫描框、微信风格绿色光波扫描线、顶部标题与返回、提示文案、中文权限提示；Xiaomi 15（Android 17）真机完成竖屏/横屏/实时旋转/权限/返回/相机释放与实扫（普通文本、非可信域名、可信 HTTPS URL、无效噪点码、连续扫码）验证并发布 v0.1.3。登录/业务测试仍因无有效测试账号凭据阻塞（B-01）。**
 
 ## 已完成任务
 
@@ -26,6 +26,11 @@
 - [x] v0.1.1 USB 真机测试（Xiaomi 15 / Android 17）：基础功能全量验证（启动/启动页/WebView/登录页/滚动/返回键/下拉刷新/跳转/设置/关于/网络异常/后台切换/重启/相机权限/退出登录），全程无崩溃
 - [x] 真机缺陷修复（D-01 应用名乱码、D-02 server_tip %1$s）→ v0.1.2，覆盖安装并回归通过
 - [x] Appium + UiAutomator2 真机探测（会话/页面源/截图/点击/返回键）
+- [x] v0.1.3 扫码页方向修复：仅扫码页跟随系统/设备方向（竖持竖屏、横持横屏），覆盖 ZXing 清单 sensorLandscape，不改全局方向
+- [x] v0.1.3 隐藏扫码黄色小点（Possible Result Points）：自定义 `ScanViewfinderView` 不绘制/不累积 + 库颜色资源兜底透明
+- [x] v0.1.3 扫码界面优化：深色半透明遮罩、居中正方形扫码区（横屏适配屏幕高度）、四角扫描框、微信风格绿色光波扫描线、顶部「扫一扫」、左上角返回、提示「将二维码放入框内，即可自动识别」
+- [x] v0.1.3 真机测试：竖屏/横屏/实时旋转、绿色光波动画、返回按钮与系统返回、权限拒绝→中文提示→返回→重新授权、相机释放；实扫普通文本/非可信域名/可信 HTTPS URL/无效噪点码/连续扫码；保存截图与日志
+- [x] v0.1.3 版本交付：0.1.3(4)，同证书 v2 签名，覆盖安装；更新 README/PROGRESS/开发日志/测试报告/发布说明/version-info/SHA256SUMS，提交 APK 与测试证据
 
 ## 正在执行 / 阻塞
 
@@ -53,6 +58,11 @@
 4. 自动化登录脚本无法触发登录 → 改用 Vue 组件状态 + `login()`。
 5. D-01 应用名乱码（启动页/标题栏/关于页/权限弹窗/APK label）→ `gradle.properties` `APP_NAME` 改 `\u5168\u94fe\u529e\u516c` 转义（v0.1.2）。
 6. D-02 设置页 `%1$s` 字面量 → 布局加 id + `SettingsActivity` 用 `getString(R.string.server_tip, AppPrefs.defaultServer())`（v0.1.2）。
+7. D-03 扫码页竖持横屏（ZXing 库清单 `sensorLandscape`）→ ScanActivity + 覆盖库 CaptureActivity 为 `screenOrientation="user"`，`ScanOptions.setOrientationLocked(false)`；横竖屏均跟随系统方向（v0.1.3）。
+8. D-04 扫码界面黄色小点（ZXing `ViewfinderView.onDraw` 绘制 Possible Result Points）→ `ScanViewfinderView` 自绘遮罩/四角/绿色光波并重写 `addPossibleResultPoint` 为空实现，库颜色资源 `zxing_possible_result_points` 覆盖为透明；解码逻辑未改（v0.1.3）。
+9. D-05 权限缺失提示标题显示库默认「条码扫描器」→ app `values` 与 `values-zh-rCN` 覆盖 `zxing_app_name` 等文案，并通过 ScanOptions 传入中文缺失权限提示（v0.1.3）。
+10. D-06 横屏扫码框偏小/未适配屏幕 → 横屏扫码区按屏幕高度 68% 适配、竖屏按宽度 78%，提示文案自动定位到扫码框下方（v0.1.3，用户实测反馈后调整）。
+11. D-07 扫描线静止（原静态线）→ 改为微信风格绿色渐变光波自上而下循环扫过，带宽随扫码框尺寸自适应（v0.1.3，用户实测反馈后调整）。
 
 ## 构建结果
 
@@ -60,6 +70,7 @@
 - v0.1.0 产物：`release/cloudpivot-mobile-v0.1.0.apk`（4,983,329 bytes），SHA256 `b85f79e3732dbfbc2dc9034233a82e9ee6ceedb01328dc215c0642c08034277b`（原版备份 `.apk.orig`）
 - v0.1.1 产物：`release/cloudpivot-mobile-v0.1.1.apk`（4,984,801 bytes），SHA256 `b846de2ec09e56c107a68e35fddec45d5fedbfe732b88ac989510ec382df4f15`
 - **v0.1.2 产物**：`release/cloudpivot-mobile-v0.1.2.apk`（4,984,933 bytes），SHA256 `5b7a546af7dfa5088994dea504cdad666a9ea0ac4cfb7c612f4e617ea511728a`，versionCode 3
+- **v0.1.3 产物**：`release/cloudpivot-mobile-v0.1.3.apk`（4,989,605 bytes），SHA256 `8c1bba43411165e4b6185cd33277a014293cf64a2d203e925efca6f79e5f4b57`，versionCode 4
 - 签名：v2 通过，三版本证书 SHA256 均为 `d0e0f3c3f8e2eac3005270e0f85ca05b946a0209b1e52bdcdba3f6b523775330`（同一内部测试证书，可覆盖安装）
 - 迁移后工具链：`D:/android-dev`（JDK 17.0.21.1 / SDK 34 / build-tools 34.0.0 / Gradle 8.7 / ADB 37.0.3 / Appium 2.19.0 + UiAutomator2 3.0.2）
 
@@ -69,6 +80,7 @@
 - h5-smoke：5/6 通过，H5-05 登录失败（1000 账号密码错误）
 - APK 检查：包名/版本/权限/签名/大小均符合预期
 - 真机基础测试（Xiaomi 15 / Android 17）：PASS（启动、启动页、WebView、登录页、滚动、返回键、下拉刷新、跳转、设置、关于、网络异常、后台切换、重启、相机权限、退出登录；无崩溃）
+- 真机扫码专项（v0.1.3）：PASS（竖屏/横屏布局与实时旋转、横屏框适配、绿色光波动画、无黄色小点、左上角返回与系统返回、权限拒绝→中文提示→返回、重新授权、相机释放；实扫普通文本拦截、非可信域名拦截不跳转、可信 HTTPS URL 加载并记录 host 日志、无效噪点码保持扫码页、无效码后连续扫描有效码）
 - 真机业务全流程：BLOCKED（凭据）
 
 ## 下一步（拿到条件后）

@@ -87,3 +87,29 @@
 - v0.1.2：versionName 0.1.2 / versionCode 3，SHA256 5b7a546a…11728a，同证书 v2 签名；覆盖安装后回归 D-01/D-02 均修复。
 - 登录/业务测试：BLOCKED（未提供测试账号凭据；按任务要求不猜测/不反复尝试错误密码）；文件选择依赖登录同样 BLOCKED。
 - 证据：evidence/screenshots/real-13..41.png、evidence/logs/logcat-real-device.txt；脚本 scripts/testing/appium-probe.mjs（新增）、appium-e2e.mjs（补 ignoreHiddenApiPolicyError）。
+
+### 阶段二十：v0.1.3 扫码页方向修复、界面优化与真机实扫（2026-12-19 13:00~14:15 GMT+8）
+- 背景：扫描是否前往的测试中暴露扫码页竖持横屏、界面为 ZXing 默认样式且带黄色小点；用户随后追加要求：扫描线动效（微信风格绿色光波）、横屏扫码应横屏且扫码框适配屏幕。
+- 根因定位：
+  - D-03 竖持横屏：`zxing-android-embedded` 的 `CaptureActivity` 清单声明 `sensorLandscape`，且 `ScanOptions` 默认锁定方向。
+  - D-04 黄色小点：ZXing `ViewfinderView.onDraw` 绘制的 Possible Result Points（`addPossibleResultPoint` 累积）。
+  - D-05 权限提示标题显示「条码扫描器」：库自带 `values-zh-rCN` 文案优先。
+- 实现（新增 `scan` 包与布局资源）：
+  - `ScanActivity : CaptureActivity()`，重写 `initializeContent()` 使用自定义 `activity_scan.xml`（`DecoratedBarcodeView` + `view_scan_scanner.xml` + 顶部「扫一扫」标题与左上角返回）。
+  - `ScanViewfinderView : ViewfinderView`：深色半透明遮罩 `#99000000`、居中正方形扫码区（竖屏 `w*0.78`，横屏 `min(h*0.68, w*0.6)`）、四角 3.5dp 白色圆角描边、微信风格绿色渐变光波（`ValueAnimator` 2200ms 无限循环，`clipRect` 裁剪在扫码框内，带宽随框尺寸自适应）、`addPossibleResultPoint` 空实现不累积黄点；`onFramingRectChanged` 回调供提示文案动态定位（横屏紧贴框下 8dp，竖屏 28dp，带上限防遮挡）。
+  - 清单：`ScanActivity` 与库 `CaptureActivity` 均覆盖为 `screenOrientation="user"` + `Theme.QuanlianOffice.Scan`（`tools:replace`），仅扫码页跟随系统方向，不改主界面；`ScanOptions.setOrientationLocked(false)`。
+  - 资源：`values` 与 `values-zh-rCN` 覆盖 ZXing 中文文案（`zxing_app_name=扫一扫` 等，满足 lint ExtraTranslation），`colors.xml` 将 `zxing_possible_result_points` 兜底为全透明。
+  - `MainActivity`：扫码 Options 增加 `SHOW_MISSING_CAMERA_PERMISSION_DIALOG` 与中文缺失权限提示；`handleScanResult` 记录可信/拒绝分支与 host 日志（不记录二维码内容）。
+- 迭代（用户真机反馈后）：
+  - 静态扫描线改为循环绿色光波。
+  - 扫码页支持横屏（`screenOrientation` 由 `portrait` → `sensor` → 最终 `user`；`sensor` 在系统强制旋转设置下不跟随，`user` 正常）。
+  - 横屏扫码框由固定比例改为按屏幕高度适配。
+- 构建：`assembleRelease -x lint` 成功；v0.1.3(4) SHA256 `8c1bba43411165e4b6185cd33277a014293cf64a2d203e925efca6f79e5f4b57`，4,989,605 bytes，与 v0.1.0~v0.1.2 同一内部测试证书（v2），可直接覆盖安装。
+- 真机测试（Xiaomi 15 / Android 17）：
+  - 竖屏两帧截图光波峰位 y=1276→932 证实在动；无黄色小点；预览比例正常（`real-62/63`）。
+  - 横屏（`mRotation=1`）扫码页横屏、扫码框适配屏幕（`real-55/56`）；运行中切换方向 Activity 重建，相机客户端仍为 `com.quanlian.office`。
+  - 返回：左上角按钮与系统返回键均回主界面，`dumpsys media.camera` 显示 `Device 0 is closed`。
+  - 权限：撤销相机权限后打开扫码触发系统弹窗；拒绝后显示中文提示（`real-42/43`），确定回主界面；再次打开并授权后扫码可用、退出释放相机。
+  - 实扫（本地展示二维码，真机对准扫描）：普通文本 `HELLO-QUANLIAN-2026` 被拦截提示不可信（`real-57`）；`https://example.com/quanlian-scan-test` 被拦截不跳转（`real-58`）；`https://zc.quanlianbao.cn/mobile/?from=scan-test` 日志 `scan result accepted, loading trusted host=zc.quanlianbao.cn` 并加载登录页（`real-59`）；噪点无效码不误识别、页面保持（`real-60`）；随后切换可信 URL `https://zc.quanlianbao.cn/mobile/` 连续扫码成功（`real-61`）；全程无 FATAL/ANR。
+- 文档与交付：README、PROGRESS、开发日志、测试报告（第 12 节）、`release/` 更新说明/安装说明/已知问题/version-info/SHA256SUMS 同步；证据 `evidence/screenshots/real-42/43/55~63-v013-*.png`、`evidence/logs/scan-v013-logcat.txt`、`evidence/qr-test/`（测试二维码与展示页）。
+- 遗留：B-01 有效测试账号未提供，登录与业务流程测试仍 BLOCKED；测试后已恢复设备旋转设置并关闭测试浏览器窗口与本地服务。

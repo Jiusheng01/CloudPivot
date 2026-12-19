@@ -14,4 +14,6 @@
     <color name="black">#000000</color>
     <color name="ripple">#1F2F6BFF</color>
     <color name="splash_bg">#2F6BFF</color>
+    <!-- v0.1.3：兜底隐藏 ZXing Possible Result Points（黄色小点）；实际取景由 ScanViewfinderView 自绘 -->
+    <color name="zxing_possible_result_points">#00000000</color>
 </resources>

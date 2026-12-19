@@ -241,3 +241,52 @@ TEST_USER=... TEST_PWD=... APK=/d/AndroidProjects/cloudpivot-mobile-app/release/
 - 截图：`evidence/screenshots/real-*.png`（13~41，v0.1.1 实测与 v0.1.2 回归）
 - 日志：`evidence/logs/logcat-real-device.txt`
 - 脚本：`scripts/testing/appium-probe.mjs`（能力探测）、`scripts/testing/appium-e2e.mjs`（端到端，已补 `ignoreHiddenApiPolicyError`）
+
+## 12. v0.1.3 扫码专项真机测试（2026-12-19 13:00~14:15 GMT+8）
+
+### 12.1 测试对象与范围
+
+- 版本：v0.1.3（versionName 0.1.3 / versionCode 4），APK `release/cloudpivot-mobile-v0.1.3.apk`（4,989,605 bytes，SHA256 `8c1bba43411165e4b6185cd33277a014293cf64a2d203e925efca6f79e5f4b57`），同证书 v2 签名，覆盖安装。
+- 设备：Xiaomi 15（Android 17 / API 37），1200×2670。
+- 范围：扫码页竖屏/横屏布局与实时旋转、绿色光波动画、黄点隐藏、扫码框横屏适配、返回、权限拒绝与重授权、相机释放、扫码结果处理（普通文本 / 非可信域名 / 可信 HTTPS URL / 无效二维码 / 连续扫码）。
+
+### 12.2 用例与结果
+
+| 编号 | 用例 | 结果 | 证据 / 说明 |
+|---|---|---|---|
+| S-01 | 竖持打开扫一扫：页面为竖屏 | PASS | `real-62-v013-scan-portrait-final-a.png`、`real-63-…-b.png` |
+| S-02 | 扫码界面：深色半透明遮罩、居中正方形扫码区、四角框、绿波、顶部「扫一扫」、左上角返回、提示文案 | PASS | `real-62/63` |
+| S-03 | 绿色光波循环自上而下移动 | PASS | 两帧截图波峰 y=1276→932 |
+| S-04 | 无黄色 Possible Result Points 小点 | PASS | `real-62/63`；`ScanViewfinderView.addPossibleResultPoint` 空实现 + 库颜色资源透明兜底 |
+| S-05 | 横持手机：扫码页横屏且扫码框适配屏幕 | PASS | `real-55-v013-scan-landscape-fit-a.png`、`real-56-…-b.png`；横屏扫码区 `min(h*0.68, w*0.6)`，提示紧贴框下 |
+| S-06 | 扫码页运行中横竖屏切换 | PASS | 系统旋转设置切换后 Activity 重建并恢复相机，`dumpsys media.camera` 客户端仍为 `com.quanlian.office`；主界面方向与状态栏不受影响 |
+| S-07 | 左上角返回按钮与系统返回键 | PASS | 均返回主界面；`Device 0 is closed` |
+| S-08 | 相机权限拒绝：系统弹窗 → 中文提示 → 确定回主界面 | PASS | `real-42-v013-scan-permission.png`、`real-43-v013-permission-denied-dialog.png`；标题与文案均为中文（已覆盖 ZXing 库 zh-rCN 文案） |
+| S-09 | 重新授权后再次扫码可用，退出释放相机 | PASS | 授权后扫码页可打开并识别；退出后 `Device 0 is closed` |
+| S-10 | 普通文本二维码 `HELLO-QUANLIAN-2026` | PASS（拦截） | 提示不可信、不跳转（`real-57-v013-scan-plaintext-untrusted.png`） |
+| S-11 | 非可信 HTTPS 域名 `https://example.com/quanlian-scan-test` | PASS（拦截） | 页面保持主界面（`real-58-v013-scan-untrusted-https.png`），未自动跳转 |
+| S-12 | 可信 HTTPS URL `https://zc.quanlianbao.cn/mobile/?from=scan-test` | PASS | 日志 `scan result accepted, loading trusted host=zc.quanlianbao.cn`，加载登录页（`real-59-v013-scan-trusted-https-loaded.png`） |
+| S-13 | 无效二维码（噪点图） | PASS | 不误识别、不崩溃，扫码页保持（`real-60-v013-scan-invalid-qr-stays.png`） |
+| S-14 | 无效码后连续扫码有效码 | PASS | 6 秒内切换为 `https://zc.quanlianbao.cn/mobile/`，识别并加载（`real-61-v013-scan-trusted-https-noquery.png`） |
+| S-15 | 全程崩溃 / ANR | PASS（无） | 无 FATAL/ANR 记录 |
+
+### 12.3 缺陷与修复（v0.1.3）
+
+| 编号 | 缺陷 | 根因 | 修复 | 回归 |
+|---|---|---|---|---|
+| D-03 | 扫码页竖持为横屏 | `zxing-android-embedded` 的 `CaptureActivity` 清单声明 `sensorLandscape`，`ScanOptions` 默认锁定方向 | 自定义 `ScanActivity` 并覆盖库 `CaptureActivity` 为 `screenOrientation="user"`，`setOrientationLocked(false)`；仅扫码页跟随系统方向 | S-01/S-05/S-06 通过 |
+| D-04 | 扫码界面黄色小点 | ZXing `ViewfinderView.onDraw` 绘制 Possible Result Points | 自定义 `ScanViewfinderView` 不绘制/不累积（`addPossibleResultPoint` 空实现），颜色资源 `zxing_possible_result_points` 兜底透明；解码逻辑未改 | S-04 通过 |
+| D-05 | 权限提示标题显示「条码扫描器」 | 库自带 `values-zh-rCN` 文案优先 | app `values` 与 `values-zh-rCN` 覆盖 `zxing_app_name` 等文案，传入中文缺失权限提示 | S-08 通过 |
+| D-06 | 横屏扫码框偏小/未适配屏幕 | 扫码区仅按宽度比例计算 | 横屏按 `min(屏幕高*0.68, 屏幕宽*0.6)`，竖屏按 `宽*0.78`；提示文案按扫码框底部动态定位 | S-05 通过 |
+| D-07 | 扫描线静止 | 原实现为静态线 | `ValueAnimator` 驱动微信风格绿色渐变光波循环扫描，带宽随框尺寸自适应 | S-03 通过 |
+
+### 12.4 证据位置
+
+- 截图：`evidence/screenshots/real-42-v013-scan-permission.png`、`real-43-v013-permission-denied-dialog.png`、`real-55~56-v013-scan-landscape-fit-*.png`、`real-57~61-v013-scan-*.png`、`real-62~63-v013-scan-portrait-final-*.png`
+- 日志：`evidence/logs/scan-v013-logcat.txt`（仅记录可信/拒绝分支与 host，不含二维码内容）
+- 测试二维码与展示页：`evidence/qr-test/`（普通文本、非可信 HTTPS、可信 HTTPS、带参可信 HTTPS、无效噪点）
+- 说明：测试时本地展示页由临时 HTTP 服务提供，测试结束已停止并恢复设备旋转设置（`accelerometer_rotation=1, user_rotation=0`）；`display.html`/`state.json` 保留作复现参考。
+
+### 12.5 遗留
+
+- 登录与业务流程测试仍 **BLOCKED（B-01：未提供有效测试账号凭据）**，与 v0.1.3 扫码改动无关。

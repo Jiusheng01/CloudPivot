@@ -10,11 +10,11 @@
 |---|---|
 | 工程与源码 | ✅ 完成（Git 管理，分阶段提交） |
 | 环境与迁移 | ✅ 已迁至 `D:/AndroidProjects`，工具链在 `D:/android-dev` 重建，验证可复现构建 |
-| Release APK | ✅ 当前版本 `release/cloudpivot-mobile-v0.1.2.apk`（约 4.98 MB）；历史 `v0.1.1.apk`、`v0.1.0.apk` 保留 |
+| Release APK | ✅ 当前版本 `release/cloudpivot-mobile-v0.1.3.apk`（约 4.76 MB）；历史 `v0.1.2.apk`、`v0.1.1.apk`、`v0.1.0.apk` 保留 |
 | 接口连通性冒烟 | ✅ 6/7 通过（未认证 401、公钥、入口、配置均通过） |
 | H5 冒烟（普通移动 Chrome UA） | ✅ 5/6 通过（登录页正常渲染；**登录失败：errcode 1000 账号密码错误**） |
 | 测试账号登录 | ❌ **阻塞**：未提供有效测试账号凭据（历史：测试账号返回 `1000 账号密码错误`），需确认凭据 |
-| Android 真机测试 | ✅ 已执行：Xiaomi 15（Android 17）USB 真机基础功能全量验证通过（v0.1.1 实测 + v0.1.2 回归），见 `docs/test-report.md` 第 11 节 |
+| Android 真机测试 | ✅ 已执行：Xiaomi 15（Android 17）USB 真机基础功能全量验证通过（v0.1.1 实测 + v0.1.2 回归 + v0.1.3 扫码专项与实扫），见 `docs/test-report.md` 第 11、12 节 |
 | 依赖登录的业务流程测试 | ⏳ **BLOCKED**（无有效凭据） |
 
 ## 2. 功能清单（已实现）
@@ -35,6 +35,7 @@
 - 安全：Release 关闭 WebView 调试；无硬编码账号/Token；日志不打印凭据；`allowBackup=false`；网络配置禁止明文
 - v0.1.1 增强：WebView 顶部下拉刷新（仅页面顶部启用）、首屏 25 秒加载超时兜底提示、WebView 兼容脚本（viewport 修正 + 长按菜单拦截）
 - v0.1.2 修复：应用名中文乱码（gradle.properties 转义）、设置页提示 %1$s 占位符（真机测试发现）
+- v0.1.3 扫码优化：扫码页跟随系统/设备方向（竖持竖屏、横持横屏，横屏扫码框适配屏幕高度）；隐藏 ZXing Possible Result Points 黄色小点；深色半透明遮罩 + 正方形扫码区 + 四角扫描框 + 微信风格绿色光波扫描线；顶部「扫一扫」标题与左上角返回；提示「将二维码放入框内，即可自动识别」；中文权限提示；扫码结果仅记录可信/拒绝与 host 日志
 
 **业务能力（通过官方 H5 自动获得，新表单零开发适配）**
 - 登录/多组织切换、工作台/门户、应用中心、待办/已办/待阅/我发起的、发起流程、动态表单（50 控件）、流程审批（同意/不同意/驳回/转办/加签/撤回/传阅/作废）、流程跟踪、业务台账/查询、移动报表、附件上传下载预览、AI 助理（需服务端已授权启用）
@@ -70,7 +71,7 @@ cloudpivot-mobile-app/
 
 ### 4.1 安装 APK
 
-1. 将 `release/cloudpivot-mobile-v0.1.2.apk` 传到 Android 手机（Android 7.0 / API 24 及以上）。
+1. 将 `release/cloudpivot-mobile-v0.1.3.apk` 传到 Android 手机（Android 7.0 / API 24 及以上）。
 2. 允许「安装未知来源应用」后安装。
 3. 打开「全链办公」，首次加载 H5 约需数秒（取决于网络），随后显示云枢登录页。
 4. 登录后即可使用工作台、待办、审批、表单、台账、AI 助理等。
@@ -114,7 +115,7 @@ ADB=/d/android-dev/sdk/platform-tools/adb.exe bash scripts/testing/adb-device-te
 source D:/android-dev/env.sh
 export APPIUM_HOME="$DEV_ROOT/npm-global/appium-home"
 bash /d/android-dev/npm-global/appium server --port 4723 &
-TEST_USER=... TEST_PWD=... APK=/d/AndroidProjects/cloudpivot-mobile-app/release/cloudpivot-mobile-v0.1.2.apk \
+TEST_USER=... TEST_PWD=... APK=/d/AndroidProjects/cloudpivot-mobile-app/release/cloudpivot-mobile-v0.1.3.apk \
   node scripts/testing/appium-e2e.mjs
 ```
 

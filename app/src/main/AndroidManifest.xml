@@ -39,6 +39,23 @@
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- 仅扫码页跟随系统/设备方向（竖持竖屏、横持横屏），不锁定为单一方向，不改全局方向 -->
+        <activity
+            android:name=".scan.ScanActivity"
+            android:exported="false"
+            android:screenOrientation="user"
+            android:theme="@style/Theme.QuanlianOffice.Scan"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
+        <!-- 覆盖 ZXing 库清单中对 CaptureActivity 的 sensorLandscape 声明：改为跟随系统/设备方向 -->
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:exported="false"
+            android:screenOrientation="user"
+            android:theme="@style/Theme.QuanlianOffice.Scan"
+            android:windowSoftInputMode="stateAlwaysHidden"
+            tools:replace="android:screenOrientation,android:theme" />
+
         <activity
             android:name=".SettingsActivity"
             android:exported="false"

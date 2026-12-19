@@ -49,6 +49,7 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
+import com.quanlian.office.scan.ScanActivity
 import com.quanlian.office.util.AppPrefs
 import com.quanlian.office.util.NetworkMonitor
 import java.io.File
@@ -184,9 +185,12 @@ class MainActivity : AppCompatActivity() {
             R.id.action_scan -> {
                 val options = ScanOptions()
                     .setDesiredBarcodeFormats(ScanOptions.ALL_CODE_TYPES)
-                    .setPrompt(getString(R.string.scan_title))
+                    .setCaptureActivity(ScanActivity::class.java)
+                    .setPrompt(getString(R.string.scan_hint))
                     .setBeepEnabled(false)
-                    .setOrientationLocked(true)
+                    .setOrientationLocked(false)
+                    .addExtra("SHOW_MISSING_CAMERA_PERMISSION_DIALOG", true)
+                    .addExtra("MISSING_CAMERA_PERMISSION_DIALOG_MESSAGE", getString(R.string.scan_camera_permission_message))
                 scanLauncher.launch(options)
                 true
             }
@@ -421,8 +425,10 @@ class MainActivity : AppCompatActivity() {
         val scheme = uri?.scheme?.lowercase()
         if (uri != null && (scheme == "https" || scheme == "http") && AppPrefs.isTrustedHost(this, uri.host)) {
             val target = if (scheme == "http") uri.buildUpon().scheme("https").build() else uri
+            Log.i(TAG, "scan result accepted, loading trusted host=" + uri.host)
             webView.loadUrl(target.toString())
         } else {
+            Log.i(TAG, "scan result rejected: untrusted or non-http(s) content")
             AlertDialog.Builder(this)
                 .setTitle(R.string.scan_title)
                 .setMessage(getString(R.string.scan_result_untrusted, content.take(200)))

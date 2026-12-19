@@ -37,6 +37,13 @@
     <string name="camera_permission_denied">未授予相机权限，无法拍照</string>
     <string name="file_chooser_title">选择文件</string>
     <string name="scan_title">扫一扫</string>
+    <string name="scan_hint">将二维码放入框内，即可自动识别</string>
+    <string name="scan_camera_permission_message">未授予相机权限，无法扫码。请在系统设置中开启本应用的相机权限后重试。</string>
+    <!-- 覆盖 ZXing 库内置文案（库在缺权限对话框中使用），保持界面中文一致 -->
+    <string name="zxing_app_name">扫一扫</string>
+    <string name="zxing_button_ok">确定</string>
+    <string name="zxing_msg_camera_framework_bug">相机遇到问题，请稍后重试或重启设备。</string>
+    <string name="zxing_msg_default_status">将二维码放入框内，即可自动识别</string>
     <string name="scan_result_untrusted">二维码内容不是受信任的地址：%1$s</string>
     <string name="session_expired">登录已失效，请重新登录</string>
     <string name="server_tip">仅支持 https:// 开头的地址；修改后将重新加载登录页。如需恢复默认，可填写 %1$s</string>

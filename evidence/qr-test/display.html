@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>扫码测试二维码</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;font-family:"Microsoft YaHei",sans-serif;overflow:hidden}
+.wrap{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+img{height:78vh;width:auto;max-width:94vw;image-rendering:pixelated}
+.cap{font-size:22px;color:#222}
+</style></head><body>
+<div class="wrap"><img id="qr" src="qr-plain-text.png" alt="QR"><div class="cap" id="cap">加载中…</div></div>
+<script>
+let cur = '';
+async function poll(){
+  try {
+    const r = await fetch('state.json?t=' + Date.now(), {cache:'no-store'});
+    const s = await r.json();
+    if (s.img !== cur) {
+      cur = s.img;
+      document.getElementById('qr').src = s.img + '?t=' + Date.now();
+      document.getElementById('cap').textContent = s.cap;
+    }
+  } catch (e) {}
+}
+poll(); setInterval(poll, 700);
+</script></body></html>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 覆盖 ZXing 库 values-zh-rCN 中的内置中文文案（库自带中文资源优先级高于默认 values），
+         使扫码页权限/异常提示标题与界面一致。 -->
+    <string name="zxing_app_name">扫一扫</string>
+    <string name="zxing_button_ok">确定</string>
+    <string name="zxing_msg_camera_framework_bug">相机遇到问题，请稍后重试或重启设备。</string>
+    <string name="zxing_msg_default_status">将二维码放入框内，即可自动识别</string>
+</resources>

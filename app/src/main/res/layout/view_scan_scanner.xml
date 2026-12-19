@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v0.1.3 自定义扫码视图布局：由 DecoratedBarcodeView 通过 zxing_scanner_layout 加载。
+     id 必须与 ZXing 库约定一致：zxing_barcode_surface / zxing_viewfinder_view / zxing_status_view。 -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <com.journeyapps.barcodescanner.BarcodeView
+        android:id="@+id/zxing_barcode_surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.quanlian.office.scan.ScanViewfinderView
+        android:id="@+id/zxing_viewfinder_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 提示文案：由 ScanOptions.setPrompt 注入，ScanActivity 动态定位到扫码框正下方 -->
+    <TextView
+        android:id="@+id/zxing_status_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="480dp"
+        android:background="@drawable/bg_scan_hint"
+        android:gravity="center"
+        android:paddingStart="14dp"
+        android:paddingTop="7dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="7dp"
+        android:text="@string/scan_hint"
+        android:textColor="@android:color/white"
+        android:textSize="14sp" />
+</merge>
