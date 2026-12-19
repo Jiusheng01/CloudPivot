@@ -60,6 +60,11 @@ try {
       'appium:fullReset': false,
       'appium:newCommandTimeout': 180,
       'appium:appWaitActivity': '*',
+      // HyperOS 不允许 adb shell 修改 hidden_api_policy（需 WRITE_SECURE_SETTINGS），
+      // 加此能力可忽略该预检失败并继续建立 UiAutomator2 会话。
+      'appium:ignoreHiddenApiPolicyError': true,
+      // 小米真机需在开发者选项开启「USB 安装」与「USB 调试（安全设置）」，
+      // 否则 adb install 会被拒、input 注入会报 INJECT_EVENTS。
     },
   });
   console.log('会话已建立');

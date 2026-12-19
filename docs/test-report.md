@@ -160,3 +160,84 @@ bash /d/android-dev/npm-global/appium server --port 4723 &
 TEST_USER=... TEST_PWD=... APK=/d/AndroidProjects/cloudpivot-mobile-app/release/cloudpivot-mobile-v0.1.1.apk \
   node scripts/testing/appium-e2e.mjs
 ```
+
+## 11. Android USB 真机测试（2026-12-19 12:00~13:00 GMT+8）
+
+### 11.1 设备与环境
+
+| 项 | 值 |
+|---|---|
+| 厂商/型号 | Xiaomi 15（`24129PN74C`，代号 `dada`） |
+| Android | 17（API 37），安全补丁 2026-11-01，构建号 `CP2A.260605.016` |
+| System WebView | 158.0.8127.92 |
+| 屏幕 | 1200 × 2670 |
+| ADB | 序列号 `5ac0e127`，`adb devices -l` 状态 `device`（已授权） |
+| 安装包 | v0.1.1（versionCode 2）→ 修复后 v0.1.2（versionCode 3） |
+| 手机网络 | WiFi CMCC-DQTH_5；到云枢（Cloudflare）RTT≈254ms、偶发 80% 丢包；到百度 37ms 0 丢包 |
+
+真机环境初始化（均为用户手动操作，未修改手机系统设置）：
+1. 首次 `adb devices` 为 `unauthorized` → 用户在手机允许 USB 调试后变为 `device`。
+2. 首次 `adb install` 被拒 `INSTALL_FAILED_USER_RESTRICTED: Install canceled by user` → 用户在开发者选项开启「USB 安装」后安装成功。
+3. `adb shell input` 被 HyperOS 拒绝 `SecurityException: Injecting input events requires INJECT_EVENTS` → 用户开启「USB 调试（安全设置）」后恢复。
+4. Appium 默认执行 `settings put global hidden_api_policy*` 被拒（`WRITE_SECURE_SETTINGS`）→ 加 `appium:ignoreHiddenApiPolicyError=true` 后 UiAutomator2 会话可正常建立。
+
+### 11.2 安装与版本
+
+| 项 | 结果 |
+|---|---|
+| 初始安装状态 | 未安装（首次安装） |
+| v0.1.1 安装 | PASS，`versionName=0.1.1` |
+| v0.1.2 覆盖安装 | PASS（`install -r` 保留数据），`versionName=0.1.2 / versionCode=3` |
+| 签名一致性 | 与 v0.1.0/v0.1.1 同一证书 `d0e0f3c3…775330` |
+
+### 11.3 真机基础功能测试（v0.1.1 实测 + v0.1.2 回归）
+
+| 用例 | 结果 | 说明 / 证据截图 |
+|---|---|---|
+| APP 冷启动 | PASS | `am start -W` TotalTime 171ms（首次）/137ms；SplashActivity→MainActivity 正常 |
+| 启动页 | PASS（v0.1.1 品牌名乱码→v0.1.2 修复） | `real-13-splash.png`（乱码）→ `real-38-v012-splash.png`（全链办公） |
+| WebView 加载 | PASS | 加载 `https://zc.quanlianbao.cn/mobile/` 显示云枢登录页；首次因手机到 Cloudflare 链路差耗时较长，系统浏览器对照同样慢；重启后缓存命中加载很快（`real-01..07`，`real-12-loaded.png`） |
+| 登录页显示 | PASS | 「欢迎使用奥哲·云枢 / 请输入账号 / 请输入密码 / 登录 / 当前组织 美霖创服 / 切换组织」`real-12-loaded.png` |
+| 页面滚动 | PASS | 登录页内容未超出视口，上滑后节点位置不变（`[0,686][1200,816]` 前后一致），无异常 |
+| 返回键 | PASS | 根页面第 1 次弹「再按一次退出」Toast（`real-17-back-toast.png`），2 秒内再按退出到桌面 |
+| 下拉刷新（v0.1.1 新增） | PASS | 顶部下拉出现刷新指示器并重新加载（`real-19-pull-refresh.png`、`real-20-after-pull.png`） |
+| 页面跳转 | PASS | 「切换组织」→ 组织选择弹窗（`real-21-switch-org.png`）；「忘记密码」→「请联系系统管理员重置密码」弹窗（`real-22-forgot-pwd.png`） |
+| 设置页 | PASS | 服务器地址 / 保存并重新加载 / 清除缓存 / 退出登录并清除会话 / 关于 / 版本（`real-24-settings.png`） |
+| 关于页 | PASS（v0.1.1 乱码→v0.1.2 修复） | `real-25-about.png` → `real-41-v012-about.png` |
+| 网络异常处理 | PASS | 服务器改 `https://nonexistent.invalid` → 错误页「页面加载失败…net::ERR_NAME_NOT_RESOLVED」+ 重试（`real-26-error-page.png`、`real-27-retry.png`）；恢复默认地址后登录页恢复（`real-28-restored.png`） |
+| APP 后台切换 | PASS | Home 后切回，登录页保持不重载（`real-29-background-switch.png`） |
+| APP 重启 | PASS | force-stop 后冷启动正常，缓存加载登录页（`real-32-restart.png`） |
+| 相机权限 | PASS | 「扫一扫」触发系统相机权限弹窗（`real-36-scan-permission.png`）→ 授权后 ZXing CaptureActivity 打开（`real-37-scan-activity.png`） |
+| 退出登录 | PASS | 确认弹窗 → Toast「已清除登录会话」（`real-33-logout-confirm.png`、`real-34-logout-done.png`） |
+| 文件选择 | BLOCKED（依赖登录） | 需登录后在表单内 `<input type=file>` 触发，登录页无文件入口 |
+| Logcat 崩溃/ANR | PASS（无） | 全程无 FATAL/ANR；`evidence/logs/logcat-real-device.txt` |
+
+### 11.4 缺陷与修复（任务七）
+
+| 编号 | 缺陷 | 根因 | 修复 | 回归 |
+|---|---|---|---|---|
+| D-01 | 应用名乱码 `å¨é¾å·å`：启动页/标题栏/关于页/系统权限弹窗/APK label | `gradle.properties` 的 `APP_NAME=全链办公` 为 UTF-8，`java.util.Properties` 按 ISO-8859-1 读取，`resValue` 把乱码写入 `string/app_name` | `gradle.properties` 改用 Unicode 转义 `APP_NAME=\u5168\u94fe\u529e\u516c` | v0.1.2：`aapt2` label=全链办公；启动页/标题栏/关于页/权限弹窗均正常（`real-38/39/40/41`） |
+| D-02 | 设置页提示显示字面量 `%1$s` | 布局直接 `@string/server_tip`，未做格式化 | 布局加 id `serverTip`，`SettingsActivity` 用 `getString(R.string.server_tip, AppPrefs.defaultServer())` | v0.1.2：显示「…可填写 https://zc.quanlianbao.cn」（`real-40-v012-settings.png`） |
+
+修复后构建 v0.1.2（versionCode 3），SHA256 `5b7a546af7dfa5088994dea504cdad666a9ea0ac4cfb7c612f4e617ea511728a`，覆盖安装并回归通过。
+
+### 11.5 Appium + UiAutomator2 自动化测试
+
+- 环境：Appium 2.19.0 + UiAutomator2 3.0.2 + webdriverio 9；Appium Server 可启动。
+- 探测脚本 `scripts/testing/appium-probe.mjs`：会话建立 OK；`getCurrentActivity=.MainActivity`；`getPageSource` 13499 chars 含登录页文本；截图 OK；按 `id=com.quanlian.office:id/action_refresh` 找到并点击刷新按钮 OK；`pressKey(4)` OK。
+- 不稳定点：点击刷新触发 WebView reload 后，UiAutomator2 server 出现 `socket hang up`（约 70~110 秒后恢复）；期间 APP 无崩溃，adb input 正常。判断为自动化服务端在 HyperOS/Android 17 + WebView reload 场景下的短暂阻塞，非 APP 缺陷。
+- Chromedriver（WebView 上下文自动化）未安装（下载 403，已用 `APPIUM_SKIP_CHROMEDRIVER_INSTALL` 跳过）；Native 层自动化已完成。
+
+### 11.6 登录与业务测试（任务四/五）
+
+| 项 | 状态 | 说明 |
+|---|---|---|
+| 云枢登录测试 | **BLOCKED（凭据）** | 未提供测试账号凭据（`TEST_USER`/`TEST_PWD` 未设置、无 `local.env`）。按任务要求不猜测/不反复尝试错误密码、不修改账号。历史结论：此前测试账号返回 `errcode 1000 账号密码错误`，属服务端凭据问题，非 APP 缺陷 |
+| 登录后业务测试（工作台/应用中心/待办/已办/流程发起审批/表单/关联/子表/附件/台账/报表/AI助理） | **BLOCKED（依赖登录）** | 需有效测试账号 + 授权实验应用 |
+| 文件选择 / 登录失效处理 / H5 内返回键 | **BLOCKED（依赖登录）** | 需登录后进入 H5 业务页验证 |
+
+### 11.7 截图与日志位置
+
+- 截图：`evidence/screenshots/real-*.png`（13~41，v0.1.1 实测与 v0.1.2 回归）
+- 日志：`evidence/logs/logcat-real-device.txt`
+- 脚本：`scripts/testing/appium-probe.mjs`（能力探测）、`scripts/testing/appium-e2e.mjs`（端到端，已补 `ignoreHiddenApiPolicyError`）

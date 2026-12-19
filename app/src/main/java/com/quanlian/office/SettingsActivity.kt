@@ -30,6 +30,9 @@ class SettingsActivity : AppCompatActivity() {
         serverInput = findViewById(R.id.serverInput)
         serverInput.setText(AppPrefs.getServerUrl(this))
         serverInput.setSelection(serverInput.text.length)
+        // 修复：占位符 %1$s 需在代码中格式化，否则界面会直接显示字面量
+        findViewById<TextView>(R.id.serverTip).text =
+            getString(R.string.server_tip, AppPrefs.defaultServer())
 
         findViewById<MaterialButton>(R.id.saveServerButton).setOnClickListener { saveServer() }
         findViewById<MaterialButton>(R.id.clearCacheButton).setOnClickListener { clearCache() }

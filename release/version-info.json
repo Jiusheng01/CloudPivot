@@ -2,20 +2,20 @@
   "name": "全链办公",
   "project": "cloudpivot-mobile-app",
   "packageId": "com.quanlian.office",
-  "versionName": "0.1.1",
-  "versionCode": 2,
+  "versionName": "0.1.2",
+  "versionCode": 3,
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "apk": "cloudpivot-mobile-v0.1.1.apk",
-  "apkSizeBytes": 4984801,
-  "apkSha256": "b846de2ec09e56c107a68e35fddec45d5fedbfe732b88ac989510ec382df4f15",
+  "apk": "cloudpivot-mobile-v0.1.2.apk",
+  "apkSizeBytes": 4984933,
+  "apkSha256": "5b7a546af7dfa5088994dea504cdad666a9ea0ac4cfb7c612f4e617ea511728a",
   "signing": {
     "scheme": "APK Signature Scheme v2",
     "certificateDn": "CN=Quanlian Office Internal Test, OU=Internal, O=Quanlian, L=Beijing, ST=Beijing, C=CN",
     "certificateSha256": "d0e0f3c3f8e2eac3005270e0f85ca05b946a0209b1e52bdcdba3f6b523775330",
     "type": "internal-test",
-    "note": "与 v0.1.0 同一证书，可直接覆盖安装"
+    "note": "与 v0.1.0/v0.1.1 同一证书，可直接覆盖安装"
   },
   "defaultServer": "https://zc.quanlianbao.cn",
   "defaultEntry": "/mobile/",
@@ -29,11 +29,11 @@
     "adb": "37.0.3"
   },
   "changelog": [
-    "新增：WebView 顶部下拉刷新（SwipeRefreshLayout，仅在页面滚动到顶部时启用）",
-    "新增：首屏加载 25 秒超时兜底提示，避免长时间无反馈",
-    "新增：WebView 兼容性脚本（viewport 修正、长按图片/链接菜单拦截）",
-    "构建环境迁移至 D:/android-dev 并验证可复现构建"
+    "修复：应用名中文乱码（启动页/标题栏/关于页/系统权限弹窗/APK label）— gradle.properties 的 APP_NAME 改用 \\uXXXX 转义",
+    "修复：设置页提示显示字面量 %1$s — 改为代码中格式化默认服务器地址",
+    "真机验证：Xiaomi 15 (Android 17) USB 测试通过基础功能全量用例，无崩溃/ANR",
+    "继承 v0.1.1：下拉刷新、加载超时兜底、WebView 兼容脚本"
   ],
-  "builtAt": "2026-12-19T11:49:00+08:00",
+  "builtAt": "2026-12-19T12:44:00+08:00",
   "buildResult": "BUILD SUCCESSFUL"
 }

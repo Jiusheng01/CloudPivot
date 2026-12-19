@@ -74,3 +74,16 @@
 - 验证：v0.1.1 `assembleRelease` 成功；APK 版本/签名/元数据校验通过；与原证书一致可覆盖安装。
 - 测试环境：Appium Server 可启动；ADB 无设备连接（B-07 仍阻塞）；新增 `scripts/testing/appium-e2e.mjs` 真机自动化脚本（凭据仅环境变量，结果脱敏）。
 - 冒烟复测：api-smoke 6/7（入口/配置/公钥/未认证 401 均通过，登录因未提供凭据跳过）；h5-smoke 受沙箱环境 Edge 进程被关闭影响未能启动浏览器（环境限制，非项目缺陷）。
+
+### 阶段十九：Android USB 真机测试与 v0.1.2 修复（2026-12-19 12:00~13:00 GMT+8）
+- 设备：Xiaomi 15（24129PN74C，dada），Android 17（API 37），WebView 158.0.8127.92，屏幕 1200×2670，ADB 序列号 5ac0e127。
+- 环境初始化（用户手动操作）：USB 调试授权（unauthorized→device）；开发者选项开启「USB 安装」（解决 INSTALL_FAILED_USER_RESTRICTED）；开启「USB 调试（安全设置）」（解决 input 注入 INJECT_EVENTS 被拒）。
+- Appium：加 `appium:ignoreHiddenApiPolicyError=true` 绕过 HyperOS 不允许 `settings put hidden_api_policy` 的限制，UiAutomator2 会话可建立；探测脚本 appium-probe.mjs 完成会话/页面源/截图/点击刷新/返回键。
+- 安装：手机原未安装 → 安装 v0.1.1(2) 成功 → 修复后覆盖安装 v0.1.2(3) 成功（保留数据）。
+- 基础功能（全部 PASS）：冷启动 171ms/137ms、启动页、WebView 加载（首次受手机→Cloudflare 链路差影响较慢，系统浏览器对照同样慢；缓存后快）、登录页显示、滚动、返回键（双击退出 Toast）、下拉刷新（v0.1.1 新增）、切换组织/忘记密码跳转、设置页、关于页、网络异常页（改无效服务器→ERR_NAME_NOT_RESOLVED→重试→恢复默认）、后台切换、重启、相机权限（扫一扫触发权限弹窗→ZXing 扫码页）、退出登录（清除会话 Toast）。全程无崩溃/ANR。
+- 发现并修复 2 个客户端缺陷 → v0.1.2：
+  - D-01 应用名乱码（启动页/标题栏/关于页/权限弹窗/APK label）：gradle.properties 中文 APP_NAME 被 java.util.Properties 按 ISO-8859-1 读取 → 改用 `\u5168\u94fe\u529e\u516c` 转义。
+  - D-02 设置页 server_tip 显示字面量 %1$s：布局未格式化 → 加 id + SettingsActivity 用 getString(R.string.server_tip, AppPrefs.defaultServer())。
+- v0.1.2：versionName 0.1.2 / versionCode 3，SHA256 5b7a546a…11728a，同证书 v2 签名；覆盖安装后回归 D-01/D-02 均修复。
+- 登录/业务测试：BLOCKED（未提供测试账号凭据；按任务要求不猜测/不反复尝试错误密码）；文件选择依赖登录同样 BLOCKED。
+- 证据：evidence/screenshots/real-13..41.png、evidence/logs/logcat-real-device.txt；脚本 scripts/testing/appium-probe.mjs（新增）、appium-e2e.mjs（补 ignoreHiddenApiPolicyError）。

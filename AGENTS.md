@@ -45,10 +45,12 @@ cd "/d/AndroidProjects/cloudpivot-mobile-app"
 
 ## 4. 当前进度与阻塞
 
-- 已完成：工程初始化、原生壳功能、Release APK 构建与签名、接口冒烟、H5 冒烟、测试技能、文档。
-- **阻塞 1（凭据）**：测试账号（账号名不在此记录） 在官方 H5 与直连接口均返回 `errcode 1000 账号密码错误`。需用户确认/重置密码后才能做登录后业务测试。
-- **阻塞 2（设备）**：无真机连接；本机 CPU 虚拟化被禁用（`VirtualizationFirmwareEnabled=False`），模拟器尝试情况见 `docs/test-report.md`。
-- 下一步：拿到有效凭据后按 `skills/cloudpivot-mobile-testing/testcases/business-flow.md` 执行；有真机/可用模拟器后运行 `scripts/testing/adb-device-test.sh`。
+- 当前版本 **v0.1.2**（versionCode 3），真机测试通过后发布（修复 D-01 应用名乱码、D-02 设置页 %1$s）。
+- 已完成：工程初始化、原生壳功能、Release APK 构建与签名、接口冒烟、H5 冒烟、测试技能、文档；**Xiaomi 15（Android 17）USB 真机基础功能全量测试通过**（见 `docs/test-report.md` 第 11 节）。
+- **阻塞 1（凭据）**：未提供有效测试账号凭据（`TEST_USER`/`TEST_PWD`）。历史：测试账号在官方 H5 与直连接口均返回 `errcode 1000 账号密码错误`。需有效凭据后才能做登录与业务测试。
+- **阻塞 2（设备）**：已解除（真机可用）。模拟器因主机 CPU 虚拟化被禁用无法启动，已改用真机。
+- 真机环境要点（HyperOS）：需开启「USB 安装」与「USB 调试（安全设置）」；Appium 需 `appium:ignoreHiddenApiPolicyError=true`；UiAutomator2 在 WebView reload 后可能短暂 socket hang up（自动化服务端问题，非 APP 缺陷）。
+- 下一步：拿到有效凭据后按 `skills/cloudpivot-mobile-testing/testcases/business-flow.md` 执行登录→业务全流程；登录后补测文件选择、H5 内返回键、登录态保持、登录失效。
 
 ## 5. 常用命令
 
@@ -59,8 +61,14 @@ node scripts/testing/api-smoke.mjs
 node scripts/testing/h5-smoke.mjs
 # 设备测试（需设备）
 ADB=/d/android-dev/sdk/platform-tools/adb.exe bash scripts/testing/adb-device-test.sh
+# Appium 真机自动化（先启动 server；HyperOS 需 ignoreHiddenApiPolicyError）
+source D:/android-dev/env.sh
+export APPIUM_HOME="$DEV_ROOT/npm-global/appium-home"
+bash /d/android-dev/npm-global/appium server --port 4723 &
+node scripts/testing/appium-probe.mjs   # 能力探测
+node scripts/testing/appium-e2e.mjs     # 端到端（需 TEST_USER/TEST_PWD）
 # 校验 APK
-/d/android-dev/sdk/build-tools/34.0.0/aapt2.exe dump badging release/cloudpivot-mobile-v0.1.0.apk
+/d/android-dev/sdk/build-tools/34.0.0/aapt2.exe dump badging release/cloudpivot-mobile-v0.1.2.apk
 ```
 
 ## 6. 代码结构速查
