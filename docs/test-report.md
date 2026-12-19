@@ -136,3 +136,27 @@ CPU acceleration status: Unable to open AEHD device: ERROR_ACCESS_DENIED
 - **可构建、可签名、静态合规**：APK 真实生成，签名校验通过，权限与安全配置符合要求。
 - **H5 在普通移动 Chromium 内核下可加载登录页**（约 8 秒），无致命错误，登录请求可正常发出并得到业务响应。
 - **业务验收未完成**：受测试账号密码被拒与无 Android 设备两项外部条件阻塞；获得有效凭据与可用设备后，按 `skills/cloudpivot-mobile-testing/testcases/business-flow.md` 与 `adb-device-test.sh` 继续执行即可。
+
+## 10. 迁移后复测（2026-12-19 11:00~12:00 GMT+8）
+
+> 项目迁移至 `D:/AndroidProjects`，工具链在 `D:/android-dev` 重建后复测。
+
+| 测试集 | 结果 | 说明 |
+|---|---|---|
+| 工具链安装验证 | PASS | JDK 17.0.21.1 / ADB 37.0.3 / aapt2 2.19 / Gradle 8.7 / Appium 2.19.0 + UiAutomator2 3.0.2 均可用 |
+| 签名密钥完整性 | PASS | keytool 读取证书 SHA256 `D0:E0:F3:C3:...:77:53:30`，与记录一致 |
+| 原工程可复现构建 | PASS | `clean assembleRelease` BUILD SUCCESSFUL，新 APK 同证书 v2 签名 |
+| v0.1.1 构建与签名 | PASS | 版本 0.1.1(2)，v2 签名，证书指纹一致，可覆盖安装 |
+| api-smoke（无凭据） | 6/7 PASS | 入口/配置/公钥/未认证 401 全部通过；登录因未提供 TEST_USER/TEST_PWD 跳过（非失败） |
+| h5-smoke（无凭据） | BLOCKED（环境） | 沙箱环境中 Edge 进程启动后被关闭（浏览器自动化受限），非项目缺陷；历史记录 5/6（登录 1000） |
+| Android 真机测试 | BLOCKED（B-07） | `adb devices` 为空，无设备连接；Appium Server 可启动，环境已就绪 |
+| 业务全流程 | BLOCKED（B-01） | 无有效测试账号凭据 |
+
+**新增测试资产**：`scripts/testing/appium-e2e.mjs`（Appium + UiAutomator2 真机端到端脚本，覆盖安装/启动/登录/业务页/返回键/Logcat，凭据仅环境变量、结果脱敏）。设备连接后执行：
+```bash
+source /d/android-dev/env.sh
+export APPIUM_HOME="$DEV_ROOT/npm-global/appium-home"
+bash /d/android-dev/npm-global/appium server --port 4723 &
+TEST_USER=... TEST_PWD=... APK=/d/AndroidProjects/cloudpivot-mobile-app/release/cloudpivot-mobile-v0.1.1.apk \
+  node scripts/testing/appium-e2e.mjs
+```

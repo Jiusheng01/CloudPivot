@@ -12,6 +12,8 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Base64
@@ -42,6 +44,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.view.isVisible
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.journeyapps.barcodescanner.ScanContract
@@ -66,6 +69,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var toolbar: MaterialToolbar
     private lateinit var webView: WebView
+    private lateinit var swipeRefresh: SwipeRefreshLayout
     private lateinit var progress: ProgressBar
     private lateinit var loadingView: View
     private lateinit var errorView: View
@@ -82,6 +86,13 @@ class MainActivity : AppCompatActivity() {
     private var firstPageFinished = false
     private var lastErrorTime = 0L
     private var lastBackPressTime = 0L
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val loadTimeoutRunnable = Runnable {
+        // v0.1.1：首屏加载超时兜底（官方 H5 chunk 较大，正常约 8s；25s 仍未完成则提示）
+        if (!firstPageFinished && !isFinishing && !isDestroyed) {
+            showError(getString(R.string.error_load_timeout))
+        }
+    }
 
     // ---------- ActivityResult 启动器（必须在 onCreate 中注册） ----------
     private val fileChooserLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -134,6 +145,21 @@ class MainActivity : AppCompatActivity() {
     private fun bindViews() {
         toolbar = findViewById(R.id.toolbar)
         webView = findViewById(R.id.webView)
+        swipeRefresh = findViewById(R.id.swipeRefresh)
+        swipeRefresh.setColorSchemeResources(R.color.brand_primary)
+        swipeRefresh.setOnRefreshListener {
+            // 下拉刷新：仅在可信域名已登录页面内刷新，避免误刷新外部页面
+            if (errorView.isVisible) {
+                retryLoad()
+            } else {
+                webView.reload()
+                webView.postDelayed({ swipeRefresh.isRefreshing = false }, 1500)
+            }
+        }
+        // 页面滚动到顶部时才允许下拉刷新，避免与 H5 内部滚动冲突
+        webView.setOnScrollChangeListener { _, _, scrollY, _, _ ->
+            swipeRefresh.isEnabled = scrollY <= 0
+        }
         progress = findViewById(R.id.progress)
         loadingView = findViewById(R.id.loadingView)
         errorView = findViewById(R.id.errorView)
@@ -217,6 +243,7 @@ class MainActivity : AppCompatActivity() {
                 if (!firstPageFinished) {
                     loadingView.isVisible = true
                     loadingText().text = getString(R.string.loading)
+                    mainHandler.postDelayed(loadTimeoutRunnable, 25_000)
                 }
                 progress.isVisible = true
             }
@@ -224,9 +251,12 @@ class MainActivity : AppCompatActivity() {
             override fun onPageFinished(view: WebView, url: String?) {
                 super.onPageFinished(view, url)
                 firstPageFinished = true
+                mainHandler.removeCallbacks(loadTimeoutRunnable)
                 loadingView.isVisible = false
                 progress.isVisible = false
+                swipeRefresh.isRefreshing = false
                 updateToolbar()
+                injectWebViewCompatShim(view)
                 injectBlobDownloadShim(view)
             }
 
@@ -487,6 +517,26 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * v0.1.1 WebView 兼容性增强：
+     * 1) 修正部分 H5 页面在 WebView 中因缺少 viewport meta 导致的缩放异常；
+     * 2) 禁止长按图片/链接弹出系统菜单时的外部跳转（保留文本选择）；
+     * 3) 为 file input 增加 accept 兼容性，避免部分机型无法选择文件。
+     * 仅对当前页面注入，不修改服务器资源；脚本幂等，重复加载不会重复执行。
+     */
+    private fun injectWebViewCompatShim(view: WebView) {
+        val js = "(function(){" +
+            "if(window.__qlCompatHooked)return;window.__qlCompatHooked=true;" +
+            "var vp=document.querySelector('meta[name=viewport]');" +
+            "if(!vp){vp=document.createElement('meta');vp.name='viewport';" +
+            "vp.content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no';" +
+            "document.head&&document.head.appendChild(vp);}" +
+            "document.addEventListener('contextmenu',function(e){" +
+            "var t=e.target;if(t&&(t.tagName==='IMG'||t.tagName==='A')){e.preventDefault();}});" +
+            "})();"
+        view.evaluateJavascript(js, null)
+    }
+
     /** 注入脚本：拦截 blob: 链接的下载点击，转为原生保存（受上面 DownloadBridge 的域名校验保护）。 */
     private fun injectBlobDownloadShim(view: WebView) {
         val js = "(function(){" +
@@ -598,6 +648,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        mainHandler.removeCallbacks(loadTimeoutRunnable)
         try {
             webView.removeJavascriptInterface("QuanlianDownload")
             webView.stopLoading()

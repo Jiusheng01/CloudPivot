@@ -2,19 +2,20 @@
   "name": "全链办公",
   "project": "cloudpivot-mobile-app",
   "packageId": "com.quanlian.office",
-  "versionName": "0.1.0",
-  "versionCode": 1,
+  "versionName": "0.1.1",
+  "versionCode": 2,
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "apk": "cloudpivot-mobile-v0.1.0.apk",
-  "apkSizeBytes": 4983329,
-  "apkSha256": "b85f79e3732dbfbc2dc9034233a82e9ee6ceedb01328dc215c0642c08034277b",
+  "apk": "cloudpivot-mobile-v0.1.1.apk",
+  "apkSizeBytes": 4984801,
+  "apkSha256": "b846de2ec09e56c107a68e35fddec45d5fedbfe732b88ac989510ec382df4f15",
   "signing": {
     "scheme": "APK Signature Scheme v2",
     "certificateDn": "CN=Quanlian Office Internal Test, OU=Internal, O=Quanlian, L=Beijing, ST=Beijing, C=CN",
     "certificateSha256": "d0e0f3c3f8e2eac3005270e0f85ca05b946a0209b1e52bdcdba3f6b523775330",
-    "type": "internal-test"
+    "type": "internal-test",
+    "note": "与 v0.1.0 同一证书，可直接覆盖安装"
   },
   "defaultServer": "https://zc.quanlianbao.cn",
   "defaultEntry": "/mobile/",
@@ -23,8 +24,16 @@
     "gradle": "8.7",
     "androidGradlePlugin": "8.4.2",
     "kotlin": "1.9.24",
-    "buildTools": "34.0.0"
+    "buildTools": "34.0.0",
+    "androidSdk": "34",
+    "adb": "37.0.3"
   },
-  "builtAt": "2026-12-19T02:32:00+08:00",
+  "changelog": [
+    "新增：WebView 顶部下拉刷新（SwipeRefreshLayout，仅在页面滚动到顶部时启用）",
+    "新增：首屏加载 25 秒超时兜底提示，避免长时间无反馈",
+    "新增：WebView 兼容性脚本（viewport 修正、长按图片/链接菜单拦截）",
+    "构建环境迁移至 D:/android-dev 并验证可复现构建"
+  ],
+  "builtAt": "2026-12-19T11:49:00+08:00",
   "buildResult": "BUILD SUCCESSFUL"
 }

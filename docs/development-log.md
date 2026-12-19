@@ -52,3 +52,25 @@
 - 安全与发布检查：代码/资源无凭据、Release 关闭 WebView 调试、无明文流量、桥接最小化、权限最小化。
 - 文档：README、AGENTS、docs/*、release/*、skill 文档。
 - 已知阻塞：B-01 测试账号密码被拒；B-07 无 Android 设备。
+
+### 阶段十八：迁移到新电脑 + 环境重建 + v0.1.1（2026-12-19 11:00~12:00 GMT+8）
+- 背景：项目从原电脑迁移至 `D:/AndroidProjects`，原 `D:/android-dev` 工具链未随迁；本机仅有 Node 22 / npm 10 / Git 2.55 / Python / Edge。
+- 环境重建（全部安装到 `D:/android-dev`，未装 Android Studio/模拟器/系统镜像）：
+  - JDK：Amazon Corretto 17.0.21.1 → `D:/android-dev/jdk/jdk17.0.21_1`（java -version 验证通过）
+  - Android cmdline-tools 11076708 → `D:/android-dev/sdk/cmdline-tools/latest`
+  - SDK 组件：platform-tools（ADB 37.0.3）、platforms;android-34、build-tools;34.0.0（aapt2 2.19）已安装并验证
+  - Gradle 8.7（腾讯镜像）→ `D:/android-dev/gradle/gradle-8.7`
+  - Appium 2.19.0 + UiAutomator2 驱动 3.0.2 → `D:/android-dev/npm-global`（Chromedriver 因网络 403 下载失败，用 `APPIUM_SKIP_CHROMEDRIVER_INSTALL` 跳过；原生定位不强依赖）
+  - webdriverio 9（Appium 客户端）→ 工程 devDependencies
+  - 新增 `D:/android-dev/env.sh` 统一环境变量脚本
+- 迁移修复：`local.properties` 的 `sdk.dir=D:/android-dev/sdk` 在新环境仍然有效，无需改动；`android.overridePathCheck=true` 继续支持当前非 ASCII 上级路径无关（本路径为纯 ASCII）。
+- 签名密钥核验：`keystore/internal-test.jks` 完整，keytool 读取证书 SHA256 `D0:E0:F3:C3:...:77:53:30`，与 v0.1.0 记录一致。
+- 可复现构建验证：`gradle clean assembleRelease -x lint` 成功（BUILD SUCCESSFUL，48 任务），新 APK 由同一证书签名（v2，证书指纹一致）。
+- v0.1.1 开发（低风险可靠性/体验改进，不触碰云枢业务）：
+  1. 下拉刷新：集成 SwipeRefreshLayout（原依赖已引入未用），仅页面滚动到顶部时启用，刷新与错误重试联动。
+  2. 首屏加载 25 秒超时兜底提示（新字符串 `error_load_timeout`），避免官方 H5 chunk 较大时用户无限等待。
+  3. WebView 兼容脚本：viewport meta 修正、长按图片/链接菜单拦截（幂等注入）。
+  4. 版本号 0.1.0(1) → 0.1.1(2)。
+- 验证：v0.1.1 `assembleRelease` 成功；APK 版本/签名/元数据校验通过；与原证书一致可覆盖安装。
+- 测试环境：Appium Server 可启动；ADB 无设备连接（B-07 仍阻塞）；新增 `scripts/testing/appium-e2e.mjs` 真机自动化脚本（凭据仅环境变量，结果脱敏）。
+- 冒烟复测：api-smoke 6/7（入口/配置/公钥/未认证 401 均通过，登录因未提供凭据跳过）；h5-smoke 受沙箱环境 Edge 进程被关闭影响未能启动浏览器（环境限制，非项目缺陷）。

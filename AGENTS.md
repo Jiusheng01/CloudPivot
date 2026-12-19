@@ -27,15 +27,18 @@
 | Gradle 8.7 | `D:/android-dev/gradle/gradle-8.7/bin/gradle` |
 | ADB | `D:/android-dev/sdk/platform-tools/adb.exe` |
 | 下载缓存 | `D:/android-dev/dl` |
-| AVD | `test30`（Android 11 / API 30，x86_64） |
+| Appium 2.19.0 + UiAutomator2 3.0.2 | `D:/android-dev/npm-global`（入口 `D:/android-dev/npm-global/appium`，APPIUM_HOME=`D:/android-dev/npm-global/appium-home`；Chromedriver 因网络 403 已跳过） |
+| webdriverio 9 | 工程 `node_modules`（Appium 客户端，供 `scripts/testing/appium-e2e.mjs` 使用） |
+| 统一环境变量 | `source D:/android-dev/env.sh` |
+| AVD | `test30`（Android 11 / API 30，x86_64；**本次迁移未安装模拟器/镜像，优先真机**） |
+
+> 2026-12-19 迁移说明：项目已从原电脑迁至 `D:/AndroidProjects`，工具链在 `D:/android-dev` 重建（未装 Android Studio/模拟器/系统镜像）。当前进度推进至 **v0.1.1**，详见 `docs/PROGRESS.md`、`docs/development-log.md`。
 
 构建命令（Git Bash）：
 
 ```bash
-cd "/d/奥哲迁移/移动端/cloudpivot-mobile-app"
-export JAVA_HOME='D:\android-dev\jdk\jdk17.0.21_1'
-export ANDROID_HOME='D:\android-dev\sdk'
-export PATH="/d/android-dev/jdk/jdk17.0.21_1/bin:$PATH"
+source D:/android-dev/env.sh
+cd "/d/AndroidProjects/cloudpivot-mobile-app"
 /d/android-dev/gradle/gradle-8.7/bin/gradle --no-daemon assembleRelease -x lint
 # 或 ./scripts/build/build-apk.sh（需 GRADLE_BIN 环境变量）
 ```

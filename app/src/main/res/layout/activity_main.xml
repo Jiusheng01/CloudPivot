@@ -27,10 +27,15 @@
         android:progressTint="@color/brand_primary"
         android:visibility="gone" />
 
-    <FrameLayout
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
         <WebView
             android:id="@+id/webView"
@@ -108,5 +113,6 @@
                 android:minWidth="140dp"
                 android:text="@string/action_retry" />
         </LinearLayout>
-    </FrameLayout>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 </LinearLayout>

@@ -9,7 +9,8 @@
 | 项 | 状态 |
 |---|---|
 | 工程与源码 | ✅ 完成（Git 管理，分阶段提交） |
-| Release APK | ✅ 已构建并签名：`release/cloudpivot-mobile-v0.1.0.apk`（约 4.98 MB） |
+| 环境与迁移 | ✅ 已迁至 `D:/AndroidProjects`，工具链在 `D:/android-dev` 重建，验证可复现构建 |
+| Release APK | ✅ 当前版本 `release/cloudpivot-mobile-v0.1.1.apk`（约 4.98 MB）；历史 `v0.1.0.apk` 保留 |
 | 接口连通性冒烟 | ✅ 6/7 通过（未认证 401、公钥、入口、配置均通过） |
 | H5 冒烟（普通移动 Chrome UA） | ✅ 5/6 通过（登录页正常渲染；**登录失败：errcode 1000 账号密码错误**） |
 | 测试账号登录 | ❌ **阻塞**：提供的测试账号（账号名不在此记录） 在官方 H5 与直连接口均返回 `1000 账号密码错误`，需确认凭据 |
@@ -32,6 +33,7 @@
 - 外链策略：可信域名内加载；其他 https 交系统浏览器；`tel/mailto/sms/geo` 交系统处理；`intent/file/content/javascript/data/blob` 一律拦截
 - 生命周期：`onPause/onResume` 驱动 WebView、`onStop` 注销网络监听、`onDestroy` 清理 WebView 与 JS 接口；`configChanges` 避免旋转重建
 - 安全：Release 关闭 WebView 调试；无硬编码账号/Token；日志不打印凭据；`allowBackup=false`；网络配置禁止明文
+- v0.1.1 增强：WebView 顶部下拉刷新（仅页面顶部启用）、首屏 25 秒加载超时兜底提示、WebView 兼容脚本（viewport 修正 + 长按菜单拦截）
 
 **业务能力（通过官方 H5 自动获得，新表单零开发适配）**
 - 登录/多组织切换、工作台/门户、应用中心、待办/已办/待阅/我发起的、发起流程、动态表单（50 控件）、流程审批（同意/不同意/驳回/转办/加签/撤回/传阅/作废）、流程跟踪、业务台账/查询、移动报表、附件上传下载预览、AI 助理（需服务端已授权启用）
@@ -75,17 +77,13 @@ cloudpivot-mobile-app/
 ### 4.2 重新构建
 
 ```bash
-# 1) 准备工具（首次）：JDK 17、Android SDK（platform 34 / build-tools 34.0.0 / platform-tools）、Gradle 8.7
-#    参考 scripts/setup/install-toolchain.sh（本机已安装于 D:/android-dev）
-# 2) 生成内部测试签名（若 keystore/internal-test.jks 不存在）
-./scripts/setup/gen-keystore.sh
-# 3) 配置 SDK 路径（local.properties，已 gitignore）
+# 1) 加载统一环境变量（JDK 17 / SDK 34 / Gradle 8.7 / ADB / Appium）
+source D:/android-dev/env.sh
+# 2) 配置 SDK 路径（local.properties，已 gitignore）
 echo "sdk.dir=D:/android-dev/sdk" > local.properties
-# 4) 构建
-export JAVA_HOME='D:\android-dev\jdk\jdk17.0.21_1'
-export ANDROID_HOME='D:\android-dev\sdk'
-export GRADLE_BIN=/d/android-dev/gradle/gradle-8.7/bin/gradle
+# 3) 构建（keystore/internal-test.jks 已保留，无需重建）
 ./scripts/build/build-apk.sh
+# 或：gradle --no-daemon assembleRelease -x lint
 ```
 
 Windows 下项目路径含中文时，`gradle.properties` 已设置 `android.overridePathCheck=true`（本项目实测可正常构建）。如遇工具链兼容问题，可将工程复制到纯英文路径再构建。
@@ -111,6 +109,12 @@ node scripts/testing/h5-smoke.mjs            # 普通移动 Chrome UA 下 H5 登
 # 有测试账号时：通过环境变量传入，勿写入文件
 TEST_USER=... TEST_PWD=... node scripts/testing/api-smoke.mjs
 ADB=/d/android-dev/sdk/platform-tools/adb.exe bash scripts/testing/adb-device-test.sh   # 需连接设备/模拟器
+# Appium 真机端到端（需先启动 appium server + 连接设备 + 有效凭据）
+source D:/android-dev/env.sh
+export APPIUM_HOME="$DEV_ROOT/npm-global/appium-home"
+bash /d/android-dev/npm-global/appium server --port 4723 &
+TEST_USER=... TEST_PWD=... APK=/d/AndroidProjects/cloudpivot-mobile-app/release/cloudpivot-mobile-v0.1.1.apk \
+  node scripts/testing/appium-e2e.mjs
 ```
 
 测试结果与截图输出到 `evidence/`；详细结论见 `docs/test-report.md`。

@@ -1,11 +1,11 @@
 # 开发进度（PROGRESS）
 
-> 最后更新：2026-12-19 03:00（GMT+8）
+> 最后更新：2026-12-19 11:50（GMT+8）
 > 续跑顺序：`AGENTS.md` → `README.md` → 本文件 → `docs/development-log.md` → `docs/test-report.md`
 
 ## 当前阶段
 
-**阶段十七（最终构建与交付）已完成可交付部分；业务测试与设备测试因外部条件阻塞（B-01 凭据、B-07 设备）。**
+**阶段十八完成：项目已迁移至新电脑并在 `D:/android-dev` 重建工具链，验证可复现构建，推进至 v0.1.1（可靠性/体验改进）。业务测试与设备测试仍因外部条件阻塞（B-01 凭据、B-07 设备）。**
 
 ## 已完成任务
 
@@ -20,6 +20,9 @@
 - [x] 接口冒烟（6/7）、H5 冒烟（5/6）、APK 检查（5/5）
 - [x] 文档（README、AGENTS、architecture、development、security、api-contract、compatibility、development-log、test-report、release 说明）
 - [x] Git 提交记录
+- [x] 迁移新电脑后重建工具链（JDK 17 / SDK 34 / Build Tools 34.0.0 / Gradle 8.7 / ADB / Appium 2 + UiAutomator2 / webdriverio）
+- [x] 校验签名 keystore 完整、验证原工程可复现构建（同证书 v2 签名）
+- [x] v0.1.1：下拉刷新、加载超时兜底、WebView 兼容脚本、版本升级，构建与签名验证通过
 
 ## 正在执行 / 阻塞
 
@@ -46,10 +49,11 @@
 
 ## 构建结果
 
-- 命令：`gradle --no-daemon assembleRelease -x lint` → BUILD SUCCESSFUL（首次 5m56s）
-- 产物：`release/cloudpivot-mobile-v0.1.0.apk`（4,983,329 bytes）
-- SHA256：`b85f79e3732dbfbc2dc9034233a82e9ee6ceedb01328dc215c0642c08034277b`
-- 签名：v2 通过（内部测试证书）
+- 命令：`gradle --no-daemon assembleRelease -x lint` → BUILD SUCCESSFUL
+- v0.1.0 产物：`release/cloudpivot-mobile-v0.1.0.apk`（4,983,329 bytes），SHA256 `b85f79e3732dbfbc2dc9034233a82e9ee6ceedb01328dc215c0642c08034277b`（原版已备份为 `.apk.orig`，迁移后复现构建通过）
+- v0.1.1 产物：`release/cloudpivot-mobile-v0.1.1.apk`（4,984,801 bytes），SHA256 `b846de2ec09e56c107a68e35fddec45d5fedbfe732b88ac989510ec382df4f15`
+- 签名：v2 通过，两版本证书 SHA256 均为 `d0e0f3c3f8e2eac3005270e0f85ca05b946a0209b1e52bdcdba3f6b523775330`（同一内部测试证书，可覆盖安装）
+- 迁移后工具链：`D:/android-dev`（JDK 17.0.21.1 / SDK 34 / build-tools 34.0.0 / Gradle 8.7 / ADB 37.0.3 / Appium 2.19.0 + UiAutomator2 3.0.2）
 
 ## 测试结果摘要
 
