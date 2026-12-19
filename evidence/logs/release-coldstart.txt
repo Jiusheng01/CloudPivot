@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.quanlian.office/.SplashActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.quanlian.office/.SplashActivity
+TotalTime: 145
+WaitTime: 146
+Complete

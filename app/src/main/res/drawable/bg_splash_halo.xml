@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <!-- 细线轨道环与节点：克制的科技感，不喧宾夺主 -->
+    <path
+        android:pathData="M120,42 A78,78 0 1,1 119.9,42"
+        android:strokeColor="#1A2563EB"
+        android:strokeWidth="1.4" />
+    <path
+        android:pathData="M120,14 A106,106 0 1,1 119.9,14"
+        android:strokeColor="#0F2563EB"
+        android:strokeWidth="1.2" />
+    <path
+        android:pathData="M176,48 A78,78 0 0,1 198,92"
+        android:strokeColor="#552563EB"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M46,164 A106,106 0 0,1 28,120"
+        android:strokeColor="#332563EB"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#662563EB"
+        android:pathData="M182,42 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path
+        android:fillColor="#4D2563EB"
+        android:pathData="M40,170 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+</vector>

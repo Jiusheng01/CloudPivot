@@ -1,52 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">全链办公</string>
+    <!-- 品牌与产品 -->
+    <!-- app_name 可由构建变体覆盖（如 debug 显示「云枢·验证」）；应用内品牌名固定使用 brand_name -->
+    <string name="brand_name">云枢</string>
+    <string name="app_name">云枢</string>
+    <string name="app_name_en">CloudPivot</string>
+    <string name="app_brand_full">云枢 CloudPivot</string>
+    <string name="app_tagline">企业移动办公客户端</string>
+    <string name="splash_tagline">企业移动办公客户端</string>
+    <string name="splash_security">HTTPS 安全连接</string>
+
+    <!-- 通用操作与导航 -->
     <string name="title_settings">设置</string>
-    <string name="title_about">关于</string>
+    <string name="title_about">关于云枢</string>
     <string name="action_settings">设置</string>
+    <string name="action_about">关于云枢</string>
     <string name="action_scan">扫一扫</string>
     <string name="action_close">关闭</string>
     <string name="action_back">返回</string>
-    <string name="action_refresh">刷新</string>
-    <string name="action_retry">重试</string>
-    <string name="loading">正在加载…</string>
+    <string name="action_refresh">刷新页面</string>
+    <string name="action_retry">重新加载</string>
+    <string name="action_confirm">确定</string>
+    <string name="confirm">确定</string>
+    <string name="cancel">取消</string>
+    <string name="saving">正在处理…</string>
+
+    <!-- 加载态 -->
+    <string name="loading">正在加载云枢移动端…</string>
+    <string name="loading_initial">正在加载云枢移动端…</string>
+    <string name="loading_retry">正在重新加载…</string>
+    <string name="loading_slow">网络较慢，仍在安全加载中…</string>
+
+    <!-- 错误态 -->
     <string name="error_title">页面加载失败</string>
-    <string name="error_network">网络不可用，请检查网络连接后重试</string>
-    <string name="error_generic">无法连接到服务器，请检查网络或服务器地址</string>
-    <string name="error_load_timeout">页面加载超时，可能是网络较慢或服务器响应异常，请点击重试</string>
-    <string name="error_detail">错误信息：%1$s</string>
-    <string name="double_press_exit">再按一次退出</string>
+    <string name="error_network_title">网络连接不可用</string>
+    <string name="error_network">当前设备未连接网络，请检查 Wi-Fi 或移动网络后重试。</string>
+    <string name="error_unreachable_title">无法连接服务器</string>
+    <string name="error_unreachable">无法连接到服务器，请检查网络或服务地址后重试。</string>
+    <string name="error_generic_title">页面加载失败</string>
+    <string name="error_generic">无法连接到服务器，请检查网络或服务地址后重试。</string>
+    <string name="error_timeout_title">加载超时</string>
+    <string name="error_load_timeout">页面加载时间较长或服务器响应异常，请检查网络后重新加载。</string>
+    <string name="error_server_title">服务暂时不可用</string>
+    <string name="error_server_http">服务器响应异常（HTTP %1$d），请稍后重试。</string>
+    <string name="error_ssl_title">安全连接失败</string>
+    <string name="error_ssl">服务器证书校验未通过，已停止加载以保护数据安全。请确认网络环境安全后重试。</string>
+    <string name="error_detail">错误详情：%1$s</string>
+    <string name="error_brand_footer">云枢 CloudPivot · 安全连接</string>
+    <string name="double_press_exit">再按一次退出云枢</string>
+
+    <!-- 设置页 -->
+    <string name="settings_header_subtitle">企业移动办公客户端</string>
+    <string name="settings_chip_security">HTTPS</string>
+    <string name="section_connection">连接与入口</string>
+    <string name="section_data_session">缓存与会话</string>
+    <string name="section_product">产品信息</string>
     <string name="server_label">服务器地址</string>
     <string name="server_hint">https://zc.quanlianbao.cn</string>
     <string name="server_invalid">请输入以 https:// 开头的有效地址</string>
-    <string name="server_saved">已保存，重新加载中…</string>
+    <string name="server_saved">已保存，正在重新加载…</string>
+    <string name="server_tip">仅支持 HTTPS 地址；保存后返回将重新加载云枢移动端。默认地址：%1$s</string>
+    <string name="server_current_label">当前服务</string>
+    <string name="action_save">保存并重新加载</string>
     <string name="clear_cache">清除缓存</string>
+    <string name="clear_cache_subtitle">清理网页缓存文件，不退出当前登录</string>
     <string name="clear_cache_done">缓存已清除</string>
     <string name="clear_cookies">退出登录并清除会话</string>
-    <string name="clear_cookies_confirm">将清除本机保存的网页登录会话与 Cookie，确定继续？</string>
-    <string name="clear_cookies_done">已清除登录会话</string>
-    <string name="confirm">确定</string>
-    <string name="cancel">取消</string>
-    <string name="about_version">版本 %1$s</string>
-    <string name="about_disclaimer">本应用为企业内部使用的第三方客户端，用于访问公司部署的云枢系统；非奥哲官方应用，不包含任何厂商专有源码或资源。所有业务数据与权限均由云枢服务端控制。</string>
-    <string name="about_privacy">本应用不收集、不上传任何个人数据；账号密码仅在云枢官方登录页内输入并直接提交至公司服务器。</string>
+    <string name="clear_cookies_subtitle">清除本机 Cookie 与网页存储，返回登录页</string>
+    <string name="clear_cookies_dialog_title">退出登录？</string>
+    <string name="clear_cookies_confirm">将清除本机保存的网页登录会话、Cookie 与本地网页存储。退出后需重新登录，确定继续？</string>
+    <string name="clear_cookies_confirm_action">退出并清除</string>
+    <string name="clear_cookies_done">已退出登录并清除会话</string>
+    <string name="about_entry_subtitle">版本信息、产品介绍、隐私与安全说明</string>
+    <string name="settings_footer">云枢 CloudPivot · %1$s</string>
+
+    <!-- 关于页 -->
+    <string name="about_version">版本 %1$s（Build %2$d）</string>
+    <string name="about_hero_tagline">企业移动办公客户端</string>
+    <string name="about_section_intro">产品介绍</string>
+    <string name="about_product_intro">云枢 CloudPivot 是面向企业组织、员工与管理者的移动办公入口，统一承载流程审批、待办处理、业务应用访问、移动数据查询与组织协同。业务规则与数据权限由公司私有化部署的云枢服务端统一控制。</string>
+    <string name="about_section_privacy">隐私与数据</string>
+    <string name="about_privacy">云枢 CloudPivot 不收集、不上传任何个人数据；账号、密码与登录会话仅在云枢官方登录页内处理并直接提交至公司服务器，APP 不保存账号密码。</string>
+    <string name="about_section_security">安全特性</string>
+    <string name="about_security_1">严格 HTTPS 证书校验，不绕过证书错误</string>
+    <string name="about_security_2">仅加载可信域名的 HTTPS 页面，外部链接交由系统浏览器</string>
+    <string name="about_security_3">最小化权限与受限 JS 桥，Release 包关闭 WebView 调试</string>
+    <string name="about_section_server">服务地址</string>
+    <string name="about_server_note">应用仅加载该域名的 HTTPS 页面与云枢移动端入口，不加载其他网站。</string>
+    <string name="about_disclaimer">本应用为企业内部使用的移动办公客户端，用于访问公司私有化部署的云枢系统；非奥哲官方应用，不包含任何厂商专有源码或资源。所有业务数据与权限均由云枢服务端控制。</string>
+    <string name="about_footer">云枢 CloudPivot · 企业移动办公客户端</string>
+
+    <!-- 文件与下载 -->
     <string name="download_started">开始下载…</string>
     <string name="download_failed">下载失败</string>
     <string name="download_complete">下载完成，请到通知栏查看</string>
     <string name="no_browser">未找到可打开该链接的应用</string>
     <string name="camera_permission_denied">未授予相机权限，无法拍照</string>
     <string name="file_chooser_title">选择文件</string>
+
+    <!-- 扫码 -->
     <string name="scan_title">扫一扫</string>
     <string name="scan_hint">将二维码放入框内，即可自动识别</string>
+    <string name="scan_brand">云枢</string>
     <string name="scan_camera_permission_message">未授予相机权限，无法扫码。请在系统设置中开启本应用的相机权限后重试。</string>
+    <string name="scan_result_untrusted">该二维码内容不是受信任的云枢地址：%1$s</string>
+
     <!-- 覆盖 ZXing 库内置文案（库在缺权限对话框中使用），保持界面中文一致 -->
-    <string name="zxing_app_name">扫一扫</string>
+    <string name="zxing_app_name">云枢扫一扫</string>
     <string name="zxing_button_ok">确定</string>
     <string name="zxing_msg_camera_framework_bug">相机遇到问题，请稍后重试或重启设备。</string>
     <string name="zxing_msg_default_status">将二维码放入框内，即可自动识别</string>
-    <string name="scan_result_untrusted">二维码内容不是受信任的地址：%1$s</string>
     <string name="session_expired">登录已失效，请重新登录</string>
-    <string name="server_tip">仅支持 https:// 开头的地址；修改后将重新加载登录页。如需恢复默认，可填写 %1$s</string>
-    <string name="action_save">保存并重新加载</string>
-    <string name="splash_slogan">企业移动办公客户端</string>
 </resources>

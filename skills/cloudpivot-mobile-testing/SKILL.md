@@ -5,7 +5,7 @@ description: 云枢移动端 App 与 H5 的自动化测试技能：检查 Androi
 
 # cloudpivot-mobile-testing
 
-用于 `cloudpivot-mobile-app`（全链办公）及其依赖的云枢移动端 H5 的自动化测试。所有脚本只读为主、不写入云枢生产业务数据、不把账号密码/Token 写入报告。
+用于 `cloudpivot-mobile-app`（云枢 CloudPivot）及其依赖的云枢移动端 H5 的自动化测试。所有脚本只读为主、不写入云枢生产业务数据、不把账号密码/Token 写入报告。
 
 ## 能力
 

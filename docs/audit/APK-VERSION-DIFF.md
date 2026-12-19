@@ -1,6 +1,6 @@
 # APK 版本差异（APK-VERSION-DIFF）
 
-> 当前版本：**v0.2.1**（2026-12-19，回退 v0.2.0 原生 5 标签 + 接口能力验证）｜工具：`apk-reverse/scripts/apk_diff.py`、`aapt2`、`apksigner`、`dex_strings.py`。
+> 审计对象：**v0.2.1**（2026-12-19，回退 v0.2.0 原生 5 标签 + 接口能力验证；v0.3.0 品牌/UI 重构的构建校验见 `docs/visual-review.md`）｜工具：`apk-reverse/scripts/apk_diff.py`、`aapt2`、`apksigner`、`dex_strings.py`。
 > 对比基线：v0.2.0（快照，已回退）与 v0.1.3（单 H5 容器基线）。
 
 ## 1. 身份与元数据

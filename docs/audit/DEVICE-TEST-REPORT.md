@@ -3,7 +3,7 @@
 > 设备：Xiaomi 15（24129PN74C，`dada`），Android 17（API 37），屏幕 1200×2670（density 520），WebView 158.x，ADB 序列号 `5ac0e127`（USB）。
 > 方法：ADB 覆盖安装（`adb install -r`）、`am start`、`input tap`/`keyevent`、`screencap`、`uiautomator dump`、`logcat`/`dumpsys package`；授权会话接口验证通过 debug 验证包的 WebView 调试通道（CDP，只读 GET）。
 > 凭据：**未向任何文件/命令写入凭据**；登录由用户本人在手机 APP 内手动完成（正式版与 `com.quanlian.office.debug` 验证包各一次）。
-> 当前版本：**v0.2.1**（单 H5 容器）。v0.2.0 原生 5 标签测试记录保留在文末历史章节（已被回退）。
+> 报告对象：**v0.2.1**（单 H5 容器）。v0.3.0 真机回归见 `docs/visual-review.md` 与 `docs/test-report.md` 第 14 节；v0.2.0 原生 5 标签测试记录保留在文末历史章节（已被回退）。
 
 ## 1. v0.2.1 结果总览
 
@@ -31,7 +31,7 @@
 
 - 正式版 v0.2.1 启动显示官方登录页（「欢迎使用奥哲·云枢」「当前组织 美霖创服」），由用户在手机上手动登录成功，进入门户首页（`01-home.png`）。
 - 验证原则遵守：**不凭页面标题/URL/Cookie 判断登录成功**；以页面实际进入已登录门户（含 H5 底部 4 标签与业务数据）为页面级证据；接口级证据以 `GET /api/organization/user/info_login` 返回 `errcode=0`、`data.admin=false` 为准（见 `AUTH-SESSION-VALIDATION.md`）。
-- 验证包 `com.quanlian.office.debug`（label「全链办公·验证」，`applicationIdSuffix .debug`，开启 WebView 调试）由用户再次手动登录，作为 CDP 只读接口验证的会话载体；验证结束后在设置页清除会话并登出（`23-debug-after-logout.png`）。
+- 验证包 `com.quanlian.office.debug`（label「云枢·验证」，`applicationIdSuffix .debug`，开启 WebView 调试）由用户再次手动登录，作为 CDP 只读接口验证的会话载体；验证结束后在设置页清除会话并登出（`23-debug-after-logout.png`）。
 
 ### 2.2 双导航消除（N-03 ~ N-08）
 

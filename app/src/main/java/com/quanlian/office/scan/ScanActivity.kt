@@ -30,9 +30,9 @@ class ScanActivity : CaptureActivity() {
                     val parentH = scanner.height
                     if (parentH <= 0) return@post
                     val landscape = scanner.width > scanner.height
-                    val gap = (if (landscape) 8f else 28f) * density
+                    val gap = (if (landscape) 10f else 28f) * density
                     val margin = (rect.bottom + gap).toInt()
-                    val maxMargin = (parentH - hint.height - (16f * density).toInt()).coerceAtLeast(0)
+                    val maxMargin = (parentH - hint.height - (18f * density).toInt()).coerceAtLeast(0)
                     val lp = hint.layoutParams as? FrameLayout.LayoutParams ?: return@post
                     val target = margin.coerceAtMost(maxMargin)
                     if (lp.topMargin != target) {

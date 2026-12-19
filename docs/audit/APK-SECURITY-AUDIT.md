@@ -1,6 +1,6 @@
 # APK 安全审计（APK-SECURITY-AUDIT）
 
-> 审计对象：**v0.2.1**（`com.quanlian.office` 0.2.1(6)），SHA256 `cdcf930daf92e264dd70907c415d2f526362872275ffa9c412000abd18013c71`；基线 v0.1.3（单 H5 容器）。v0.2.0 原生 5 标签实现已被 v0.2.1 回退，其评审结论保留在文末历史章节。
+> 审计对象：**v0.2.1**（`com.quanlian.office` 0.2.1(6)），SHA256 `cdcf930daf92e264dd70907c415d2f526362872275ffa9c412000abd18013c71`；基线 v0.1.3（单 H5 容器）。v0.2.0 原生 5 标签实现已被 v0.2.1 回退，其评审结论保留在文末历史章节。v0.3.0（品牌/UI 重构）校验见 `docs/visual-review.md` 第 4 节：TLS/域名/权限/JS 桥/Release 关闭调试/allowBackup 等基线不变，JS 桥改名 `CloudPivotDownload`，新增 `importantForAutofill=noExcludeDescendants` 与登录表单 `change` 兼容（不增删/隐藏 DOM）。
 > 标签：`observed` / `inferred` / `unverified` / `N/A`。
 
 ## 1. 构建与签名配置（observed）
@@ -36,7 +36,7 @@
 | 混合内容 | `MIXED_CONTENT_NEVER_ALLOW` |
 | 文件访问 | `allowFileAccess=false`；`allowContentAccess=true`（文件选择需要） |
 | 外链 | 非可信 https 交系统浏览器；`intent/file/content/javascript/data/blob` 一律拦截；`tel/mailto/sms/geo` 系统处理 |
-| JS 桥 | 仅 `QuanlianDownload.saveBase64(fileName, mimeType, base64)`；校验发起页面为可信域名；单文件 ≤ 20MB；文件名过滤非法字符；无读取/执行/认证能力 |
+| JS 桥 | 仅 `CloudPivotDownload.saveBase64(fileName, mimeType, base64)`（v0.3.0 起改名，原 `QuanlianDownload`）；校验发起页面为可信域名；单文件 ≤ 20MB；文件名过滤非法字符；无读取/执行/认证能力 |
 | 文件选择 | 仅 `ACTION_GET_CONTENT` + 可选相机拍照（FileProvider 临时授权）；不接受任意本地路径 |
 | 下载 | `DownloadListener` 仅可信 host；Cookie 仅取目标 URL 对应 Cookie；Blob 下载经 JS 桥校验 |
 | 扫码结果 | 仅可信 host 的 https 可加载；http 升级 https；其他内容仅提示不加载；日志仅记 host 与分支，不记录二维码内容 |
@@ -61,7 +61,7 @@
 | 回退 v0.2.0 多标签与原生 5 标签（删除 `MainTab`、`ui/WebTabPage`、通讯录占位页、原生「我的」） | 减少 WebView 实例与页面状态，攻击面缩小；消除双导航 | 通过（净减代码） |
 | `MainActivity` 注册 `settingsLauncher`（`registerForActivityResult`）接收 `RESULT_SESSION_CLEARED` | 回调中清历史/缓存并重载入口；无外部输入 | 通过 |
 | `SettingsActivity` 恢复 `RESULT_SESSION_CLEARED = 100` 并仅在 `clearSession()` 成功后 `setResult` | 清会话失败不会误报成功；仍走原有 Cookie/WebStorage 清理 | 通过 |
-| debug 构建 `resValue app_name = "全链办公·验证"` + 独立 `applicationIdSuffix .debug` | 仅 debug；与正式包并存不覆盖；不进入 release APK（release 审计确认 label 为「全链办公」、包名 `com.quanlian.office`） | 通过 |
+| debug 构建 `resValue app_name = "云枢·验证"` + 独立 `applicationIdSuffix .debug` | 仅 debug；与正式包并存不覆盖；不进入 release APK（release 审计确认 label 为「云枢」、包名 `com.quanlian.office`） | 通过 |
 
 ## 6. 残余风险
 

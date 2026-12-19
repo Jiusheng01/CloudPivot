@@ -1,21 +1,32 @@
 {
-  "name": "全链办公",
+  "name": "云枢",
+  "fullName": "云枢 CloudPivot",
+  "nameEn": "CloudPivot",
   "project": "cloudpivot-mobile-app",
   "packageId": "com.quanlian.office",
-  "versionName": "0.2.1",
-  "versionCode": 6,
+  "versionName": "0.3.0",
+  "versionCode": 7,
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "apk": "cloudpivot-mobile-v0.2.1.apk",
-  "apkSizeBytes": 4990105,
-  "apkSha256": "cdcf930daf92e264dd70907c415d2f526362872275ffa9c412000abd18013c71",
+  "apk": "cloudpivot-mobile-v0.3.0.apk",
+  "apkSizeBytes": 5285971,
+  "apkSha256": "690a1b57ffafd6b1dff0562402f70890a39a55928396f50073c5892d87e07ec1",
   "signing": {
     "scheme": "APK Signature Scheme v2",
     "certificateDn": "CN=Quanlian Office Internal Test, OU=Internal, O=Quanlian, L=Beijing, ST=Beijing, C=CN",
     "certificateSha256": "d0e0f3c3f8e2eac3005270e0f85ca05b946a0209b1e52bdcdba3f6b523775330",
     "type": "internal-test",
-    "note": "与 v0.1.0~v0.2.0 同一证书，可直接覆盖安装"
+    "note": "与 v0.1.0~v0.2.1 同一证书，可直接覆盖安装并保留登录会话"
+  },
+  "brand": {
+    "logoName": "云核 Cloud Core",
+    "master": "docs/brand/cloudpivot-logo-master-1024.png",
+    "masterSha256": "de76c16b31bebef33c052f7307dc471f9bc502c568c9bae9a42a2ac4c451c362",
+    "confirmedByUser": "2026-12-19",
+    "adaptiveIcon": true,
+    "monochromeIcon": true,
+    "nightIconBackground": true
   },
   "defaultServer": "https://zc.quanlianbao.cn",
   "defaultEntry": "/mobile/",
@@ -29,15 +40,32 @@
     "adb": "37.0.3"
   },
   "changelog": [
-    "方向纠偏：接口能力验证优先；回退 v0.2.0 原生底部 5 标签与多标签 WebView，删除通讯录占位页与原生「我的」，恢复单 H5 容器（唯一一级导航为云枢 H5 底部 4 标签）",
-    "清除会话联动修复：设置页退出登录并清除会话成功后返回 RESULT_SESSION_CLEARED，主界面清历史/缓存并重载入口回登录页",
-    "debug 构建使用独立应用名「全链办公·验证」（com.quanlian.office.debug），仅内部验证不发布",
-    "接口验证：385 条接口档案（L1 274 / L2 79 / L3 5 / L4 27），功能可行性矩阵 33 项；路径口径 /api/api/...、列表接口需 isMobile=true",
-    "报告：API 验证、功能可行性、通讯录可行性（BLOCKED）、登录会话、组织隔离、导航重设计",
-    "继承 v0.1.3 全部壳能力：扫码页方向/取景框/光波、文件选择/拍照、下载与 Blob 桥、设置/关于、超时兜底与兼容脚本",
-    "安全基线不变：严格 TLS、禁明文、最小权限（4 项）、最小 JS 桥、Release 关闭 WebView 调试"
+    "品牌升级：应用名、桌面名、权限弹窗、通知渠道、启动页、设置页、关于页、错误页、扫码页统一为「云枢 / 云枢 CloudPivot / CloudPivot」；包名 com.quanlian.office 不变",
+    "品牌视觉：定稿「云核 Cloud Core」Logo（云朵 + 45° 菱形枢轴 + 核心圆点）；完整色彩/字体/图标设计系统（docs/brand-design.md、docs/ui-design-system.md）；自适应图标、单色图标、深色背景图标与 Android 12+ 启动页",
+    "启动页重设计：浅色渐变背景、品牌轨道环、Logo + 云枢 + CloudPivot + 标语 + HTTPS 安全连接；600ms 平滑进入主界面",
+    "工具栏统一：60dp 品牌渐变；品牌图形导航/返回箭头语义化切换；登录页与错误页隐藏扫一扫；首页不显示返回箭头，按返回提示「再按一次退出云枢」而非退回登录页；业务子页标题与 H5 去重",
+    "加载与错误页重设计：品牌加载态（慢加载提示 4.5s、25s 超时）、断网/服务器不可达/超时/SSL/5xx 分类错误页与重试、网络恢复自动重试、错误态隐藏 WebView 自带错误页",
+    "登录体验修复：主界面窗口 adjustPan，软键盘不再压缩 WebView 视口，官方登录页「当前组织/切换组织」不再上浮遮挡表单；登录表单输入时补发原生 change 事件，密码输入过程即点亮「登录」按钮，收起键盘后单击一次即可登录",
+    "设置/关于/扫码页视觉统一：卡片化设置页与关于页、统一线性图标、扫码页品牌胶囊与渐变遮罩；保留扫码竖横屏自适应、绿色光波与相机释放",
+    "弹窗/菜单表面色统一为中性品牌表面（修正 Material 3 基线紫色调）；支持系统深色模式与固定浅色启动页",
+    "安全基线与单 H5 容器架构不变：严格 HTTPS 证书校验、可信域名限制、禁明文、最小权限、Release 关闭 WebView 调试、allowBackup=false、受限 JS 桥"
   ],
-  "builtAt": "2026-12-19T22:11:00+08:00",
+  "qa": {
+    "device": "Xiaomi 15 (24129PN74C), Android 17",
+    "serial": "5ac0e127",
+    "debugPackage": "com.quanlian.office.debug（云枢·验证，仅内部验证，不发布）",
+    "coldStartMs": 145,
+    "totalPssKb": 147431,
+    "verified": [
+      "正式版覆盖安装保留 v0.2.1 登录会话",
+      "桌面名称「云枢」与新图标（云核）",
+      "启动页 / 加载态 / 登录页 / 首页 / 业务工具栏 / 二级页返回 / 扫一扫",
+      "原生设置 / 关于 / 退出登录确认 / 错误页 / 网络恢复自动重试",
+      "登录键盘布局与按钮即时点亮修复（授权测试账号）",
+      "深色与浅色系统模式"
+    ]
+  },
+  "builtAt": "2026-12-19T23:55:00+08:00",
   "buildResult": "BUILD SUCCESSFUL",
   "history": [
     {
@@ -48,6 +76,15 @@
       "apkSha256": "10bf50c0d5541f34e91e3c40cc46aa853f8f407754543813172e160caf1fc9d7",
       "status": "reverted-snapshot",
       "note": "原生 5 标签 + 多标签 WebView；因双导航与无能力支撑的通讯录占位页，已于 v0.2.1 回退；实现保存在分支 backup/v0.2.0-snapshot"
+    },
+    {
+      "versionName": "0.2.1",
+      "versionCode": 6,
+      "apk": "cloudpivot-mobile-v0.2.1.apk",
+      "apkSizeBytes": 4990105,
+      "apkSha256": "cdcf930daf92e264dd70907c415d2f526362872275ffa9c412000abd18013c71",
+      "status": "stable-baseline",
+      "note": "单 H5 容器稳定基线；v0.3.0 起品牌统一为「云枢 CloudPivot」"
     }
   ]
 }

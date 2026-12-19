@@ -4,9 +4,9 @@ plugins {
 }
 
 def appId = (project.findProperty('APP_ID') ?: 'com.quanlian.office').toString()
-def appName = (project.findProperty('APP_NAME') ?: '全链办公').toString()
-def appVersionName = (project.findProperty('APP_VERSION_NAME') ?: '0.1.0').toString()
-def appVersionCode = (project.findProperty('APP_VERSION_CODE') ?: '1').toString().toInteger()
+def appName = (project.findProperty('APP_NAME') ?: '云枢').toString()
+def appVersionName = (project.findProperty('APP_VERSION_NAME') ?: '0.3.0').toString()
+def appVersionCode = (project.findProperty('APP_VERSION_CODE') ?: '7').toString().toInteger()
 def defaultServer = (project.findProperty('DEFAULT_SERVER_URL') ?: 'https://zc.quanlianbao.cn').toString()
 def defaultEntry = (project.findProperty('DEFAULT_ENTRY_PATH') ?: '/mobile/').toString()
 def keystoreFile = rootProject.file('keystore/internal-test.jks')

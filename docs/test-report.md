@@ -87,7 +87,7 @@ CPU acceleration status: Unable to open AEHD device: ERROR_ACCESS_DENIED
 |---|---|
 | 包名 / 版本 | `com.quanlian.office` / versionName `0.1.0` / versionCode `1` |
 | minSdk / targetSdk / compileSdk | 24 / 34 / 34 |
-| 应用名 | 全链办公 |
+| 应用名 | 云枢（v0.1.0 历史包使用早期内部名称；v0.3.0 起统一为「云枢 CloudPivot」） |
 | 启动 Activity | `com.quanlian.office.SplashActivity` |
 | 权限 | INTERNET、ACCESS_NETWORK_STATE、CAMERA、WRITE_EXTERNAL_STORAGE(maxSdk 28)、READ_EXTERNAL_STORAGE(maxSdk 28，zxing 合并)、DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION（AndroidX 内部） |
 | 签名 | `apksigner verify`：Verifies；v2 scheme=true；证书 DN `CN=Quanlian Office Internal Test`（内部测试签名） |
@@ -195,7 +195,7 @@ TEST_USER=... TEST_PWD=... APK=/d/AndroidProjects/cloudpivot-mobile-app/release/
 | 用例 | 结果 | 说明 / 证据截图 |
 |---|---|---|
 | APP 冷启动 | PASS | `am start -W` TotalTime 171ms（首次）/137ms；SplashActivity→MainActivity 正常 |
-| 启动页 | PASS（v0.1.1 品牌名乱码→v0.1.2 修复） | `real-13-splash.png`（乱码）→ `real-38-v012-splash.png`（全链办公） |
+| 启动页 | PASS（v0.1.1 品牌名乱码→v0.1.2 修复） | `real-13-splash.png`（乱码）→ `real-38-v012-splash.png`（v0.1.2 修复后名称） |
 | WebView 加载 | PASS | 加载 `https://zc.quanlianbao.cn/mobile/` 显示云枢登录页；首次因手机到 Cloudflare 链路差耗时较长，系统浏览器对照同样慢；重启后缓存命中加载很快（`real-01..07`，`real-12-loaded.png`） |
 | 登录页显示 | PASS | 「欢迎使用奥哲·云枢 / 请输入账号 / 请输入密码 / 登录 / 当前组织 美霖创服 / 切换组织」`real-12-loaded.png` |
 | 页面滚动 | PASS | 登录页内容未超出视口，上滑后节点位置不变（`[0,686][1200,816]` 前后一致），无异常 |
@@ -216,7 +216,7 @@ TEST_USER=... TEST_PWD=... APK=/d/AndroidProjects/cloudpivot-mobile-app/release/
 
 | 编号 | 缺陷 | 根因 | 修复 | 回归 |
 |---|---|---|---|---|
-| D-01 | 应用名乱码 `å¨é¾å·å`：启动页/标题栏/关于页/系统权限弹窗/APK label | `gradle.properties` 的 `APP_NAME=全链办公` 为 UTF-8，`java.util.Properties` 按 ISO-8859-1 读取，`resValue` 把乱码写入 `string/app_name` | `gradle.properties` 改用 Unicode 转义 `APP_NAME=\u5168\u94fe\u529e\u516c` | v0.1.2：`aapt2` label=全链办公；启动页/标题栏/关于页/权限弹窗均正常（`real-38/39/40/41`） |
+| D-01 | 应用名乱码 `å¨é¾å·å`：启动页/标题栏/关于页/系统权限弹窗/APK label | `gradle.properties` 的 `APP_NAME` 为 UTF-8 中文，`java.util.Properties` 按 ISO-8859-1 读取，`resValue` 把乱码写入 `string/app_name` | `gradle.properties` 改用 `\uXXXX` Unicode 转义（v0.3.0 为 `\u4e91\u67a2` 云枢） | v0.1.2：`aapt2` label 正常；启动页/标题栏/关于页/权限弹窗均正常（`real-38/39/40/41`） |
 | D-02 | 设置页提示显示字面量 `%1$s` | 布局直接 `@string/server_tip`，未做格式化 | 布局加 id `serverTip`，`SettingsActivity` 用 `getString(R.string.server_tip, AppPrefs.defaultServer())` | v0.1.2：显示「…可填写 https://zc.quanlianbao.cn」（`real-40-v012-settings.png`） |
 
 修复后构建 v0.1.2（versionCode 3），SHA256 `5b7a546af7dfa5088994dea504cdad666a9ea0ac4cfb7c612f4e617ea511728a`，覆盖安装并回归通过。
@@ -341,3 +341,71 @@ TEST_USER=... TEST_PWD=... APK=/d/AndroidProjects/cloudpivot-mobile-app/release/
 - 部分通过：应用详情二级页（U-08，内容区为空原因未确认）。
 - 未执行/阻塞：L5 多账号多组织、写操作、Token 过期/刷新/吊销、正式版清会话直接复测、断网/横竖屏/后台/进程重启复测。
 - 任何"已验证"结论仅限单账号单组织只读范围；详见 `docs/research/api-validation/API-VALIDATION-REPORT.md`。
+
+## 14. v0.3.0 品牌升级、UI 重构与真机回归（2026-12-19 23:00~次日 00:30 GMT+8）
+
+> 测试对象：`release/cloudpivot-mobile-v0.3.0.apk`（0.3.0/7，5,285,971 B，SHA256 `690a1b57ffafd6b1dff0562402f70890a39a55928396f50073c5892d87e07ec1`）与 debug 验证包 `com.quanlian.office.debug`（「云枢·验证」，不发布）。设备：Xiaomi 15（24129PN74C，Android 17，1200×2670，USB `5ac0e127`）。证据：`evidence/device-v0.3.0/`、`evidence/device-v0.3.0/debug/`、`evidence/logs/`。详细走查见 `docs/visual-review.md`。
+
+### 14.1 构建与发布校验
+
+| 用例 | 结果 | 证据 |
+|---|---|---|
+| B-01 正式版构建 `assembleRelease -x lint` | PASS | `evidence/logs/build-v0.3.0-release-1.log`：BUILD SUCCESSFUL，48 任务，2m58s |
+| B-02 APK 元数据 | PASS | `aapt2 dump badging`：`com.quanlian.office`、versionCode 7、versionName 0.3.0、label 云枢、minSdk 24 / targetSdk 34、权限 4 项（存储 maxSdk 28） |
+| B-03 清单关键属性 | PASS | `allowBackup=false`、`usesCleartextTraffic=false`、`roundIcon` 已声明、MainActivity `windowSoftInputMode=adjustPan(0x20)`、Release 无 debuggable |
+| B-04 签名校验 | PASS | `apksigner verify --print-certs`：v2 通过，证书 SHA256 `d0e0f3c3f8e2eac3005270e0f85ca05b946a0209b1e52bdcdba3f6b523775330`（与 v0.2.1 相同） |
+| B-05 校验和 | PASS | `690a1b57ffafd6b1dff0562402f70890a39a55928396f50073c5892d87e07ec1 *cloudpivot-mobile-v0.3.0.apk`，已写入 `release/SHA256SUMS.txt` |
+| B-06 Release 关闭 WebView 调试 | PASS | 正式版 CDP 转发（9224）无页面列表；debug 包 CDP 正常（9222） |
+
+### 14.2 品牌 / 图标 / 启动页
+
+| 用例 | 结果 | 证据 |
+|---|---|---|
+| BR-01 用户指定图标与母版一致 | PASS | 指定图与 `docs/brand/cloudpivot-logo-master-1024.png` 逐像素差异 0（PIL 对比 mean 0.0） |
+| BR-02 桌面名称与图标 | PASS | 正式版桌面显示「云枢」+ 云核图标；debug 包显示「云枢·验证」；`01-home-icon.png` |
+| BR-03 启动页（系统深色模式下） | PASS | 固定浅色渐变 + 轨道环 + 图标 + 云枢/CloudPivot/标语/HTTPS；无旧品牌；`02-splash-release.png` |
+| BR-04 图标资源完整性 | PASS | `mipmap-anydpi-v26` 自适应/单色、`mipmap-night-*`、5 密度 PNG、`ic_brand_nav`；`docs/brand/icon-preview.png` |
+| BR-05 应用内名称统一 | PASS | 权限弹窗、加载态、工具栏、设置、关于、错误页、扫码页均显示云枢/CloudPivot，无旧品牌（`40` 系列、`68~74`） |
+
+### 14.3 登录页键盘与按钮修复（用户反馈缺陷）
+
+| 用例 | 修复前 | 修复后 | 证据 |
+|---|---|---|---|
+| LG-01 键盘弹出视口高度 | 369×698 → 369×375（密码态 359） | 保持 369×698 | CDP `innerHeight`/`visualViewport` |
+| LG-02 底部组织栏位置 | y=636 → y=314，与「忘记密码」重叠 | 保持 y=636，不遮挡表单 | CDP `getBoundingClientRect`；`41` vs `46` |
+| LG-03 密码输入时登录按钮 | Vue `passWord` len=0，按钮保留 `--disabled`（半透明） | `input` 事件即补发 `change`，按钮立即移除 `--disabled`（实心高亮） | CDP `btnClass`；`44` vs `48-login-ready.png` |
+| LG-04 单击登录 | 需先收起/失焦或点两次 | 收起键盘后单击一次成功进入门户首页 | `49/50/56/57`；CDP URL `#/portal-page/defaultAppPortal/...` |
+| LG-05 兼容边界 | — | 仅对 `.login-account input` 补发原生 `change`；不增删/隐藏 DOM、不改样式、不改服务端 | `MainActivity.injectWebViewCompatShim` |
+| LG-06 系统密码保存弹窗 | — | 系统行为，已选择「取消」；应用不保存凭据 | `56-after-login-final.png` |
+
+### 14.4 正式版真机回归（Xiaomi 15 / Android 17）
+
+| 用例 | 结果 | 证据/说明 |
+|---|---|---|
+| R-01 覆盖安装 v0.2.1 | PASS | `adb install -r` 成功；versionCode 6→7；原登录会话保留并进入门户首页 |
+| R-02 启动页/加载态（深色系统） | PASS | `02-splash-release.png`、`03-loading-release.png` |
+| R-03 门户首页与单导航 | PASS | `04-after-load-release.png`：仅 H5 底部 4 标签，无原生底部导航 |
+| R-04 工具栏标题与图标 | PASS | 首页「云枢/CloudPivot」+ 图形标；业务页显示 H5 标题「我的流程」「应用」「设置」；二级页「机械租赁项目管理」+ 返回箭头（`59~63`） |
+| R-05 返回键 | PASS | 二级页系统返回/工具栏返回均回应用列表（`64/65`）；首页返回提示「再按一次退出云枢」（`57/58`） |
+| R-06 扫一扫 | PASS | `08-scan-dark-release.png`；退出后 `Device 0 is closed` |
+| R-07 设置页（浅/深色） | PASS | `68-settings-final.png`、`05-settings-dark-release.png`；版本/服务器/缓存/退出/关于分区清晰 |
+| R-08 关于页（浅/深色） | PASS | `69/70`、`06/07`；版本「0.3.0（Build 7）」、说明完整不截断 |
+| R-09 退出确认弹窗 | PASS（debug 实测确认流程） | `71-logout-dialog.png` 中性白底；debug 点击「退出并清除」回官方登录页（`72`）；正式版未退出以保留用户会话 |
+| R-10 断网错误页 | PASS | `09-error-offline-release.png`：品牌工具栏（无返回/无扫一扫）、离线图标、「网络连接不可用」、重新加载 |
+| R-11 网络恢复自动重试 | PASS | 恢复 Wi-Fi/数据后自动回到已登录首页，会话保持（`10-recovered-network-release.png`） |
+| R-12 不可达/其他错误页（debug） | PASS | `74-error-final.png`：`ERR_UNSAFE_PORT` 显示「页面加载失败」+ 详情；无障碍树无 WebView 自带错误页文本 |
+| R-13 深色/浅色系统模式 | PASS | 原生加载/错误/设置/关于在深色下正常；浅色首页 `11-home-light-release.png`；启动页恒浅色 |
+| R-14 应用详情二级页 | PARTIAL | `63-app-detail.png`：标题与返回正常、内容区仍为空（TD-03，H5 侧，非 v0.3.0 引入） |
+| R-15 卡片标题 i18n 异常（观察到） | 记录 | 快速连点时偶见 H5 标题返回键名 `languages.common.app-item`（官方 H5 i18n 加载时序）；正常加载后为中文应用名。原生不篡改标题 |
+| R-16 崩溃/ANR | PASS（无） | 全程无 FATAL/ANR |
+| R-17 性能 | PASS（记录） | 冷启动 `TotalTime 145ms`；首页完成 PSS 147,431 KB；1 WebView、60 Views（`release-coldstart.txt`、`release-meminfo.txt`） |
+
+### 14.5 未验证 / 阻塞（如实记录）
+
+- L5 多账号/多组织隔离：仍 BLOCKED（需第二普通账号 + 第二组织授权）。
+- 写操作（表单提交、审批、附件上传等）：未执行（需授权隔离实验应用）。
+- Token 过期/刷新/吊销：未主动制造失效。
+- 正式版「退出登录并清除会话」直接复测：未执行（会清除用户当前会话；debug 验证包同源代码已通过）。
+- 多机型/多系统版本（Android 7~15 各 OEM）矩阵：未执行；本次仅 Xiaomi 15 / Android 17 真机。
+- 密码框聚焦时设备隐私保护使 `screencap` 黑屏，该瞬间画面无法截图，以 CDP 量化数据与脱敏截图替代。
+- 应用详情二级页空内容（TD-03）与偶发 i18n 标题：属官方 H5/服务端范畴，原生未注入内容、未设占位。

@@ -101,7 +101,7 @@ class ScanViewfinderView(context: Context, attrs: AttributeSet?) : ViewfinderVie
         if (w <= 0f || h <= 0f) return
 
         // 居中正方形扫码区：竖屏约占宽度 78%；横屏充分利用屏幕高度（约占高度 68%），适配横屏取景
-        val side = if (h >= w) w * 0.78f else minOf(h * 0.68f, w * 0.6f)
+        val side = if (h >= w) w * 0.78f else minOf(h * 0.58f, w * 0.6f)
         val cx = w / 2f
         val cy = h / 2f
         val left = cx - side / 2f

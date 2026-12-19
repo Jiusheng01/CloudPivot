@@ -1,0 +1,7 @@
+  Native Heap    33083    33032       20      102    34760    46936    34994     7787
+           Java Heap:     9496                          24964
+         Native Heap:    33032                          34760
+            Graphics:    53316                          53320
+           TOTAL PSS:   147431            TOTAL RSS:   345236       TOTAL SWAP PSS:      364
+               Views:       60         ViewRootImpl:        2
+    Death Recipients:        6             WebViews:        1

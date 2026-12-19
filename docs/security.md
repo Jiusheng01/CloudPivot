@@ -18,7 +18,7 @@
 |---|---|
 | 可信域名限制 | `shouldOverrideUrlLoading` 仅允许 `AppPrefs.getServerUrl()` 的 host 在 WebView 内加载；其他 https 交系统浏览器；不可信 http 拒绝 |
 | HTTPS 证书校验 | 不重写 `TrustManager`；`onReceivedSslError` 一律 `handler.cancel()` + 错误页；`usesCleartextTraffic=false` + `network_security_config` 禁止明文 |
-| 不安全 JS Bridge | 仅 1 个桥接对象 `QuanlianDownload`，仅 1 个方法 `saveBase64(fileName, mimeType, base64)`；校验当前页面 host 为可信域名、单文件 ≤ 20MB、文件名过滤非法字符；不提供读取文件/执行命令/获取 Token/网络请求能力 |
+| 不安全 JS Bridge | 仅 1 个桥接对象 `CloudPivotDownload`（v0.3.0 起改名，原 `QuanlianDownload`），仅 1 个方法 `saveBase64(fileName, mimeType, base64)`；校验当前页面 host 为可信域名、单文件 ≤ 20MB、文件名过滤非法字符；不提供读取文件/执行命令/获取 Token/网络请求能力 |
 | 任意文件访问 | `allowFileAccess=false`；拦截 `file://`、`content://`、`intent://`、`javascript:`、`data:`、`blob:` 导航；`allowContentAccess=true` 仅用于系统文件选择器返回的 content URI |
 | 向非业务网站暴露设备能力 | 不会在非可信域名页面加载（因此桥接不会暴露给第三方页面）；`onPermissionRequest` 仅对可信来源且已授权相机时授予视频采集，其余拒绝 |
 | WebView 调试 | `App.onCreate` 与 `MainActivity.setupWebView` 均按 `BuildConfig.DEBUG` 开关；Release 关闭 |

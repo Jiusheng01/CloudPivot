@@ -126,7 +126,7 @@
 - 保护成果：`git checkout -b backup/v0.2.0-snapshot` 提交 `598228e`（v0.2.0 代码+研究+证据），master 快进合并后保持在 master 工作；不回退历史、不删除研究文档。
 - 登录：不尝试历史无效密码；请用户在真机 APP 内手动登录（正式版一次、debug 验证包一次）→ 用户确认为手动登录成功。判定以 `info_login` `errcode=0`、`admin=false` 为准。
 - 回退：`git checkout 53c6d71 -- MainActivity.kt SettingsActivity.kt activity_main.xml strings.xml`，删除 v0.2.0 专有文件（`MainTab.kt`、`ui/WebTabPage.kt`、5 个导航图标、`bg_pill.xml`、`nav_item.xml`、`view_tab_*.xml`、`menu_bottom_nav.xml`）；移植最小修复：`SettingsActivity.RESULT_SESSION_CLEARED=100` + `MainActivity.settingsLauncher`（清历史/缓存+重载入口）。
-- 版本：`gradle.properties` 0.2.1/6；debug 构建 `resValue app_name="全链办公·验证"`（`com.quanlian.office.debug`）。
+- 版本：`gradle.properties` 0.2.1/6；debug 构建 `resValue app_name="云枢·验证"`（`com.quanlian.office.debug`；v0.3.0 统一品牌后的名称）。
 - 构建：r1 `3a31aa19…`（4,989,609 B）→ 补清会话联动后 r2 `release/cloudpivot-mobile-v0.2.1.apk`（4,990,105 B，SHA256 `cdcf930daf92e264dd70907c415d2f526362872275ffa9c412000abd18013c71`）；debug 验证包 `evidence/api-validation/cloudpivot-mobile-v0.2.1-debug-validation.apk`（不发布）。
 - 探针：无凭据 HTTP 探针（`http-probes.json`/`http-probes-2.json`）：`/user/public/getKey`、`/user/public/relatedcorp/all_corp_info` 200；`/api/*` 无/无效 token 401；部分 `/mobile/config.js`、`/api/organization/*` 超时（记录为 timeout≠不存在）。
 - H5 静态扫描：1110 个 chunk 路径引用与调用名（`mobile_chunk_path_refs.json`、`mobile_call_name_scan.json`）→ L1/L2 证据。
@@ -142,3 +142,16 @@
 - apk-reverse 复审：v0.2.1（4,990,105 B，925 项，11 自有类，权限/组件同 v0.1.3；相对 v0.1.3 仅 5 项变更；相对 v0.2.0 移除 11 项资源与 2 个类）；复核 dex `evidence/audit/v0.2.1/classes.dex`（r2，SHA256 `457809f6…`）。
 - 文档：架构设计/路线图/需求/对照矩阵/审计 7 份/README/AGENTS/CHANGELOG/PROGRESS/test-report 同步；release 元数据更新（version-info 0.2.1、SHA256SUMS 追加、更新说明/安装说明/已知问题）。
 - 阻塞：L5 多账号/多组织隔离（需第二普通账号+第二组织）；写操作验证（需授权隔离实验应用）；TD-03 二级页空内容；正式版清会话直接复测。
+
+### 阶段二十三：v0.3.0 品牌升级与 UI 全面重构（2026-12-19 23:00~次日 00:30 GMT+8）
+- 需求：把功能可用但外观普通的 APP 升级为独立品牌「云枢 CloudPivot」v0.3.0；保持单 H5 容器与官方云枢 `/mobile/` 不变，不修改服务器/前端/数据库；覆盖品牌、图标、启动页、工具栏、登录页外层、加载/错误、设置/关于/扫码；真机回归；发布交付。
+- 品牌设计：三方案探索（`design/explore_logos.py`）→ 比较板 `docs/brand/concepts/logo-comparison.png` → 定稿「云核 Cloud Core」（实心云 + 45° 圆角菱形镂空 + 白色核心点；光学偏移 dx=-1.25/dy=3.0）；`design/generate_brand_assets.py` 生成 1024 母版 PNG/SVG、透明标志、组合、导出与 Android 资源（自适应/圆形/单色/深色背景/5 密度/`drawable-xxhdpi/ic_brand_nav.png`）。用户审阅确认以母版 `cloudpivot-logo-master-1024.png`（SHA256 `de76c16b…51c362`，与用户指定图逐像素一致）作为正式 APP 图标。
+- 设计规范：`docs/brand-design.md`（定位、Logo 三方案比较、构图安全区、色彩/字体、资产与复现）、`docs/ui-design-system.md`（设计 Token、组件与状态规范、单 H5 容器/双导航防线、深色模式、登录/键盘/返回语义、验收对照）。
+- 资源与主题：重写 `values/colors.xml` 品牌语义色、新增 `values-night/colors.xml`；`themes.xml` 浅色/深色 / `SplashBase` / `Toolbar` / `Scan`、8 级 `TextAppearance`；新增 `values-v31/themes.xml`（`windowSplashScreenBackground/AnimatedIcon`）；统一弹窗/菜单中性品牌表面（`colorSurfaceContainer*` + `elevationOverlayEnabled=false`）；16+ 线性图标与卡片/输入/胶囊/遮罩/启动页 drawable；strings 全量重写（`brand_name=云枢` 与 `app_name` 解耦，debug 桌面 label 为「云枢·验证」）。
+- 页面重构：`activity_main.xml`/`MainActivity.kt`（60dp 工具栏、品牌加载态、分类错误页、错误详情、重试、页脚、`slowLoad` 4.5s、`timeout` 25s、隐藏 WebView 错误页）；`activity_splash.xml`/`SplashActivity.kt`（浅色渐变 + 轨道环 + 160dp 图标 + 文字块动态定位，600ms）；`activity_settings.*`（Hero + 分组卡片 + IME 完成保存 + 退出确认）；`activity_about.*`（Hero/产品/隐私/安全/服务地址/声明）；`activity_scan.xml`/`ScanViewfinderView.kt`/`ScanActivity.kt`（品牌胶囊、顶部遮罩、横屏取景 0.58 与提示间距 10dp）。
+- 工具栏/返回：`updateToolbar` 标题去重（首页/登录/错误 → 云枢/CloudPivot；业务子页显示 H5 真实标题且无副标题）；`isPortalHomeUrl` 使首页与登录页用品牌图形标、业务子页用返回箭头；登录/错误隐藏扫一扫；首页返回「再按一次退出云枢」；错误态不返回过期历史（`loadStartPage` 清历史，Back 屏蔽回退）。
+- 登录体验修复（用户反馈）：复现 `adjustResize` 下键盘将 369×698 视口压至 375/359，组织栏由 y=636 跳到 314 与「忘记密码」重叠、登录按钮被裁切；Vue 模型密码态长度 0、按钮 `--disabled`。修复：主界面 `adjustPan`（键盘打开视口保持 698，组织栏 y=636 不变）；`injectWebViewCompatShim` 在 `.login-account input` 的 `input` 事件补发原生 `change`（复用 H5 既有校验，不改 DOM/样式）；WebView `importantForAutofill=noExcludeDescendants`。复测：密码输入后按钮立即移除 disabled 类、高亮，收起键盘单击一次登录成功（用户授权测试账号，凭据未落盘）。系统「保存账号密码」弹窗为 OS 行为，选择取消并记录于已知问题。
+- 构建：debug 共 7 轮（日志 `evidence/logs/build-v0.3.0-debug-1~7.log`）；正式版 `gradle --offline assembleRelease -x lint` BUILD SUCCESSFUL（48 任务，2m58s，`build-v0.3.0-release-1.log`）；`release/cloudpivot-mobile-v0.3.0.apk` 5,285,971 B，SHA256 `690a1b57ffafd6b1dff0562402f70890a39a55928396f50073c5892d87e07ec1`，versionCode 7 / 0.3.0；v2 签名证书 SHA256 `d0e0f3c3…775330` 与 v0.2.1 一致；aapt2 校验 label 云枢、roundIcon、adjustPan、allowBackup=false、usesCleartextTraffic=false、权限 4 项。
+- 真机（Xiaomi 15 / Android 17）：正式版直接覆盖 v0.2.1 成功并保留登录态；桌面显示「云枢」+ 云核图标（`01-home-icon.png`）；启动页（深色系统下仍浅色 `02`）、加载态（`03`）、首页（`04`/`11`）、H5 标签（`59~61`）、应用详情与返回（`63~65`）、首页返回 Toast（`57/58`）、扫一扫（`08`、`66`）、设置/关于/退出确认（`68~71`、`05~07`）、断网错误页与恢复自动重试（`09/10`）、generic 错误页（`74`）、深浅色切换均通过；冷启动 `TotalTime 145ms`、PSS ≈ 144 MB、1 WebView/60 View（`evidence/logs/release-coldstart.txt`、`release-meminfo.txt`）；Release CDP 不可用；全程无崩溃/ANR。
+- 文档与发布：`docs/visual-review.md`、`docs/brand-design.md`、`docs/ui-design-system.md`；更新 README、AGENTS、CHANGELOG、PROGRESS、test-report（第 14 节）、development-log、release 安装说明/更新说明/已知问题/version-info/SHA256SUMS。
+- 遗留：TD-03 应用详情二级页内容为空（H5 侧，复现）；L5 多组织隔离与写操作未验证；正式版清会话未直接复测（保留用户会话）。

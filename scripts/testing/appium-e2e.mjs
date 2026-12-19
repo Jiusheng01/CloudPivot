@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 全链办公 - Android 真机自动化业务测试（Appium 2 + UiAutomator2）
+ * 云枢 CloudPivot - Android 真机自动化业务测试（Appium 2 + UiAutomator2）
  * 前置：手机已连接并授权 USB 调试（adb devices 可见）；Appium Server 已启动；
  *      驱动 appium-uiautomator2-driver 已安装。
  *

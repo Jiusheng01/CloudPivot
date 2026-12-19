@@ -14,34 +14,71 @@
         app:zxing_scanner_layout="@layout/view_scan_scanner"
         app:zxing_use_texture_view="false" />
 
-    <!-- 顶部标题栏：左上角返回按钮 + 「扫一扫」 -->
+    <!-- 顶部深色渐变，保证相机取景上的标题可读 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="136dp"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_scan_top_gradient" />
+
+    <!-- 顶部标题栏：返回 + 「扫一扫」 + 品牌标识 -->
     <LinearLayout
         android:id="@+id/scan_top_bar"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="60dp"
         android:layout_gravity="top"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="4dp"
+        android:paddingStart="12dp"
         android:paddingEnd="16dp">
 
         <ImageButton
             android:id="@+id/scan_back"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_scan_icon_button"
             android:contentDescription="@string/action_back"
-            android:scaleType="centerInside"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
             android:src="@drawable/ic_arrow_back" />
 
         <TextView
             android:id="@+id/scan_title"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
             android:text="@string/scan_title"
             android:textColor="@android:color/white"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textSize="18sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_scan_brand_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="5dp">
+
+            <ImageView
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_brand_nav" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.04"
+                android:text="@string/scan_brand"
+                android:textColor="@android:color/white"
+                android:textSize="12sp" />
+        </LinearLayout>
     </LinearLayout>
 </FrameLayout>

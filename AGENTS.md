@@ -4,7 +4,7 @@
 
 ## 1. 项目定位
 
-- 工程：`D:/AndroidProjects/cloudpivot-mobile-app`（Android 客户端「全链办公」**v0.2.1**，单 H5 容器）
+- 工程：`D:/AndroidProjects/cloudpivot-mobile-app`（Android 客户端「云枢 CloudPivot」**v0.3.0**，单 H5 容器）
 - 勘察依据：`D:/AndroidProjects/mobile-client-research/`（云枢 8.6.51 移动端 H5，40 路由、370 接口）
 - 接口验证档案：`docs/research/api-validation/`（385 条）+ `docs/research/FUNCTION-API-FEASIBILITY.md`
 - 目标系统：`https://zc.quanlianbao.cn`，移动端入口 `/mobile/`
@@ -17,7 +17,7 @@
 3. 账号密码、Token、Cookie 不写入代码、资源、日志、截图、测试结果、Git；不要尝试历史无效密码；登录由用户在真机手动完成。
 4. **不能凭页面标题/URL/Cookie 判断登录成功**；以 `GET /api/organization/user/info_login` 返回 `errcode=0` 为会话有效依据。
 5. 业务写操作仅限已授权隔离实验应用；正式业务数据只读；不越权、不批量抓取。
-6. 不把厂商专有前端资源打包进 APK；不冒充奥哲官方应用；不用 CSS 注入/JS 篡改隐藏云枢 H5 组件。
+6. 不把厂商专有前端资源打包进 APK；不冒充奥哲官方应用；不用 CSS 注入/JS 篡改隐藏云枢 H5 组件（仅允许已记录的最小兼容脚本：缺失 viewport 补齐、长按菜单拦截、登录表单输入时补发原生 `change` 事件、blob 下载桥）。
 7. **接口优先**：任何功能进入正式 APP 前须完成 `docs/research/api-validation/` 的 L0~L4（组织/敏感类需 L5）验证并写入档案；不得先设入口再找接口；无能力不设入口、不留空白占位、不做假数据。
 8. 测试失败/阻塞如实记录，不伪造通过、不删失败用例；报告区分"已发现/已验证/普通员工可用/已完成权限验收"。
 9. 不破坏 `backup/v0.2.0-snapshot` 分支与历史 APK；禁止 `git reset --hard` 丢弃成果。
@@ -41,20 +41,22 @@
 source D:/android-dev/env.sh
 cd /d/AndroidProjects/cloudpivot-mobile-app
 /d/android-dev/gradle/gradle-8.7/bin/gradle --no-daemon assembleRelease -x lint
-# 真机/验证调试包（包名 com.quanlian.office.debug，label 全链办公·验证）
+# 真机/验证调试包（包名 com.quanlian.office.debug，label 云枢·验证）
 /d/android-dev/gradle/gradle-8.7/bin/gradle --no-daemon assembleDebug
 ```
 
-## 4. 当前进度与阻塞（v0.2.1）
+## 4. 当前进度与阻塞（v0.3.0）
 
-- 已完成：方向纠偏；v0.2.0 双导航回退（分支 `backup/v0.2.0-snapshot`）；v0.2.1 构建（`release/cloudpivot-mobile-v0.2.1.apk`，4,990,105 B，SHA256 `cdcf930daf92e264dd70907c415d2f526362872275ffa9c412000abd18013c71`，0.2.1/6，同证书 v2）；真机（Xiaomi 15 / Android 17）测试；接口只读验证 4 波（27 个 L4，单账号 `admin=false`）；385 条接口档案；33 项功能可行性矩阵；导航重设计；通讯录/组织隔离/会话报告；apk-reverse 复审；文档同步。
+- 当前版本：**v0.3.0（versionCode 7）**，`release/cloudpivot-mobile-v0.3.0.apk`（5,285,971 B，SHA256 `690a1b57ffafd6b1dff0562402f70890a39a55928396f50073c5892d87e07ec1`，同证书 v2，可覆盖 v0.2.1 保留登录态）。品牌「云枢 CloudPivot」，图标「云核 Cloud Core」（用户确认，母版 `docs/brand/cloudpivot-logo-master-1024.png`）。
+- v0.3.0 新增：品牌视觉/设计系统（`docs/brand-design.md`、`docs/ui-design-system.md`、`docs/visual-review.md`）；启动页/加载/错误/设置/关于/扫码视觉统一；深色模式；登录页键盘与按钮修复（`adjustPan` + 登录表单 `input` 补发 `change`，不修改 H5 DOM/样式）；首页返回不再退回登录页。
+- 历史：v0.2.1 单 H5 容器稳定基线；v0.2.0 原生 5 标签已回退（分支 `backup/v0.2.0-snapshot`）；v0.1.0~v0.1.3 壳能力与扫码验证保留。
 - 当前形态：单 H5 容器，唯一一级导航 = H5 底部 4 标签；无原生底部导航；通讯录/消息不设入口。
 - 阻塞：
   - L5 多账号/多组织隔离（需第二普通账号 + 第二组织授权）→ 通讯录仍 BLOCKED；
   - 写操作验证（需授权隔离实验应用）；
-  - TD-03 应用详情二级页内容区为空（原因未确认）；
-  - 正式版清除会话联动未直接复测（debug 验证包同源代码已通过）。
-- 真机环境要点（HyperOS）：需开启「USB 安装」与「USB 调试（安全设置）」；Appium 需 `appium:ignoreHiddenApiPolicyError=true`。
+  - TD-03 应用详情二级页内容区为空（H5 侧，原因未确认）。
+- 本轮真机验证（Xiaomi 15 / Android 17）：正式版覆盖安装保留登录态；桌面图标/启动页/加载/首页/H5 标签/应用详情/返回/扫一扫/设置/关于/退出确认/断网错误页与恢复自动重试/深浅色均通过；登录流程用用户授权测试账号在 debug 验证包验证（凭据不落盘）。证据 `evidence/device-v0.3.0/`。
+- 真机环境要点（HyperOS）：需开启「USB 安装」与「USB 调试（安全设置）」；Appium 需 `appium:ignoreHiddenApiPolicyError=true`；`adb exec-out screencap` 在密码框聚焦时因系统隐私保护为黑屏；`adb shell` 路径前设 `MSYS_NO_PATHCONV=1`。
 
 ## 5. 接口验证要点（速查）
 
@@ -73,17 +75,20 @@ node scripts/testing/api-smoke.mjs
 ADB=/d/android-dev/sdk/platform-tools/adb.exe bash scripts/testing/adb-device-test.sh
 # APK 校验
 source D:/android-dev/env.sh
-/d/android-dev/sdk/build-tools/34.0.0/aapt2.exe dump badging release/cloudpivot-mobile-v0.2.1.apk
-/d/android-dev/sdk/build-tools/34.0.0/apksigner.bat verify --verbose --print-certs release/cloudpivot-mobile-v0.2.1.apk
+/d/android-dev/sdk/build-tools/34.0.0/aapt2.exe dump badging release/cloudpivot-mobile-v0.3.0.apk
+/d/android-dev/sdk/build-tools/34.0.0/apksigner.bat verify --verbose --print-certs release/cloudpivot-mobile-v0.3.0.apk
 python /c/Users/Ben/.agents/skills/apk-reverse/scripts/apk_diff.py --summary release/<old>.apk release/<new>.apk
 python /c/Users/Ben/.agents/skills/apk-reverse/scripts/dex_strings.py evidence/audit/<ver>/classes.dex --urls
 ```
 
 ## 7. 代码结构速查
 
-- `MainActivity.kt`：单 WebView 容器、URL 白名单、SSL 校验、文件选择/相机、下载、blob 桥接、扫码、返回键、网络错误页、`settingsLauncher`（接收 `RESULT_SESSION_CLEARED` → 清历史/缓存 + 重载入口）。
-- `SettingsActivity.kt`：服务器、清缓存、退出登录（清 Cookie+WebStorage，成功后 `setResult(RESULT_SESSION_CLEARED)`）。
+- `MainActivity.kt`：单 WebView 容器、URL 白名单、SSL 校验、文件选择/相机、下载、blob 桥接、扫码、返回键、加载/错误态、`settingsLauncher`（接收 `RESULT_SESSION_CLEARED` → 清历史/缓存 + 重载入口）；`updateToolbar` 标题去重与首页/错误态导航语义；`injectWebViewCompatShim` 最小兼容脚本；`MainActivity` 窗口 `adjustPan`（错误页/首页不退回过期历史）。
+- `SettingsActivity.kt`：品牌 Hero 卡、服务器（仅 HTTPS，IME 完成保存）、清缓存、退出登录（清 Cookie+WebStorage，成功后 `setResult(RESULT_SESSION_CLEARED)`）、关于；`adjustResize`。
+- `AboutActivity.kt`：品牌 Hero、版本、产品介绍、隐私与数据、安全特性、服务地址、声明。
+- `SplashActivity.kt`：浅色品牌启动页，600ms 后进入主界面（`values-v31` 系统启动页）。
 - `AppPrefs.kt`：服务器地址（默认 `BuildConfig.DEFAULT_SERVER_URL` + `/mobile/`）、HTTPS 校验、可信域名判断。
 - `NetworkMonitor.kt`：网络状态监听（错误页自动重试）。
-- `scan/ScanActivity.kt` + `ScanViewfinderView.kt`：扫码页与取景框/光波。
-- `gradle.properties`：品牌/包名/版本/服务器/入口配置。
+- `scan/ScanActivity.kt` + `ScanViewfinderView.kt`：品牌扫码页、横竖屏自适应取景框与绿色光波。
+- `gradle.properties`：品牌（`APP_NAME=\u4e91\u67a2`）/包名/版本/服务器/入口配置（中文必须 `\uXXXX` 转义）。
+- 设计资产：`docs/brand/`（Logo 母版/SVG/导出/预览）、`design/explore_logos.py` 与 `design/generate_brand_assets.py` 可复现生成；主题 `res/values{,-night}/themes.xml`、`values/colors.xml`、`values-v31/themes.xml`。

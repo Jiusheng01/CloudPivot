@@ -1,5 +1,21 @@
 # 变更记录（CHANGELOG）
 
+## v0.3.0（2026-12-19）
+
+**主题：品牌升级与 UI 全面重构——「云枢 CloudPivot」**
+
+- **品牌统一**：应用名/桌面名/APK label/权限弹窗/通知渠道/启动页/工具栏/设置/关于/错误页/扫码页全部改为「云枢 / 云枢 CloudPivot / CloudPivot」；包名 `com.quanlian.office` 不变；debug 验证包 label「云枢·验证」。
+- **品牌视觉**：Logo 三方案探索后定稿「云核 Cloud Core」（云朵 + 45° 菱形枢纽 + 核心圆点），用户确认作为 APP 图标；母版 `docs/brand/cloudpivot-logo-master-1024.png`、SVG、导出、比较板与 `docs/brand/` 齐备；新增 `docs/brand-design.md`、`docs/ui-design-system.md`、`docs/visual-review.md`。
+- **图标体系**：Android 自适应图标（前景/背景）、圆形、Android 13+ 单色、深色背景、全密度 PNG；启动页兼容 `values-v31` 系统启动页。
+- **主题与组件**：重构 `colors.xml` 浅色/深色语义 Token、`themes.xml` 浅色/深色/启动/工具栏/扫码主题、8 级字体样式、16+ 线性图标与卡片/输入框/胶囊/遮罩 drawable；弹窗/菜单使用中性品牌表面（修正 Material 3 紫色调）。
+- **启动页/加载/错误**：浅色渐变启动页（Logo + 云枢 + CloudPivot + 标语 + HTTPS 安全连接，600ms）；品牌加载态（慢加载 4.5s、超时 25s）；六类错误页 + 重试 + 详情 + 网络恢复自动重试，错误态隐藏 WebView 错误页。
+- **工具栏**：60dp 品牌渐变；首页/登录/错误页图形标，业务子页返回箭头；标题与 H5 去重；登录/错误页隐藏扫一扫；首页按返回「再按一次退出云枢」不退回登录页；错误态不返回过期历史。
+- **设置/关于/扫码**：卡片化重设计；扫码保留 v0.1.3 能力并统一品牌胶囊/顶部遮罩/提示胶囊，横屏取景框 0.58、提示间距 10dp。
+- **登录页修复**（官方 H5 原样保留）：`MainActivity` 使用 `adjustPan`，软键盘不再压缩 WebView，组织栏不随键盘上浮；兼容脚本在登录表单 `input` 时补发原生 `change` 事件，登录按钮随输入即时点亮、收起键盘后单击一次登录；WebView `importantForAutofill=noExcludeDescendants`。
+- **真机（Xiaomi 15 / Android 17）**：正式版覆盖安装 v0.2.1 保留登录态；桌面图标、启动页、加载、首页、H5 标签、应用详情、返回、扫一扫、设置、关于、退出确认、断网错误页与恢复自动重试、深浅色通过；冷启动 `TotalTime 145ms`，PSS ≈ 144 MB；登录流程用授权测试账号在 debug 验证包实测通过（凭据不落盘）。
+- **交付**：版本 0.3.0（versionCode 7）；`release/cloudpivot-mobile-v0.3.0.apk` 5,285,971 bytes；SHA256 `690a1b57ffafd6b1dff0562402f70890a39a55928396f50073c5892d87e07ec1`；同证书 v2 可覆盖 v0.1.x~v0.2.1；证据 `evidence/device-v0.3.0/`、`evidence/logs/`。
+- 遗留：TD-03 应用详情二级页内容为空（H5 侧）；L5 多组织隔离与写操作待授权验收。
+
 ## v0.2.1（2026-12-19）
 
 **主题：方向纠偏——接口能力验证优先，回退双导航，回到单 H5 容器**
@@ -7,7 +23,7 @@
 - **架构回退**：删除原生底部 5 标签（`MainTab`）、多标签 WebView（`ui/WebTabPage`）、5 标签布局/图标/颜色选择器/菜单、通讯录占位页、原生「我的」；`MainActivity`/`activity_main.xml`/`strings.xml` 恢复单 WebView 容器。原 v0.2.0 实现保留在分支 `backup/v0.2.0-snapshot`（`598228e`），`release/cloudpivot-mobile-v0.2.0.apk` 保留作历史。
 - **双导航消除**：唯一一级导航为云枢 H5 底部 4 标签（首页/流程中心/应用列表/设置）；原生仅保留工具栏（标题/返回/扫一扫/刷新/更多→设置/关于）。未登录仅显示官方登录页。
 - **清除会话联动修复**（r2）：`SettingsActivity` 清除会话成功后 `setResult(RESULT_SESSION_CLEARED)`；`MainActivity` 用 `registerForActivityResult` 接收 → `clearHistory` + `clearCache(false)` + `loadStartPage()` 回登录页（debug 验证包真机通过）。
-- **debug 验证包**：debug 构建 `resValue app_name = 全链办公·验证`（`com.quanlian.office.debug`，开启 WebView 调试，仅内部验证，不发布）。
+- **debug 验证包**：debug 构建 `resValue app_name = 云枢·验证`（`com.quanlian.office.debug`，开启 WebView 调试，仅内部验证，不发布；v0.3.0 起品牌统一为云枢·验证）。
 - **接口能力验证**：
   - 无凭据探针（公开接口 200、未认证 401）；
   - 用户真机手动登录（不提供/不写入凭据）→ debug 验证包 CDP 只读 4 波 → **27 个接口 L4**（普通账号 `admin=false`，单账号单组织）；
@@ -33,7 +49,7 @@
   - 首页 = `/mobile/`；工作台 = `/mobile/#/apps`；待办 = `/mobile/#/my-instances/workitems`。
   - 每标签独立 WebView、下拉刷新、进度条、加载态、错误/重试、25s 超时、各自返回栈；懒加载 + 切走 `onPause` + `onDestroy` 销毁。
   - 过期登录页标签：其他标签已进入业务页时，切回自动重载目标路由。
-- 原生「我的」：服务器地址、会话状态（推断展示，非权限依据）、设置、关于全链办公、清除缓存、退出登录并清除会话、版本号。
+- 原生「我的」：服务器地址、会话状态（推断展示，非权限依据）、设置、关于云枢、清除缓存、退出登录并清除会话、版本号。
 - 通讯录：明确未开放占位页（云枢 H5 无独立通讯录路由），不放假数据。
 - 退出登录联动：我的/设置页退出 → 清 Cookie + WebStorage → 全部网页标签重置并回到登录页（设置页返回 `RESULT_SESSION_CLEARED`）。
 - 返回键：WebView 可后退优先；否则非首页标签回首页；首页双击退出。

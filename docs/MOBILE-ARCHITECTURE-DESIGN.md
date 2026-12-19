@@ -77,7 +77,7 @@
 | 项 | 设计 |
 |---|---|
 | TLS | 严格校验，`onReceivedSslError` 一律 `cancel()`；`mixedContentMode=NEVER_ALLOW`；`usesCleartextTraffic=false` |
-| WebView | `allowFileAccess=false`；Release 关闭 `WebContentsDebuggingEnabled`（仅 debug 验证包开启）；单 JS 桥 `QuanlianDownload.saveBase64`（可信域名 + ≤20MB） |
+| WebView | `allowFileAccess=false`；Release 关闭 `WebContentsDebuggingEnabled`（仅 debug 验证包开启）；单 JS 桥 `CloudPivotDownload.saveBase64`（v0.3.0 起改名，原 `QuanlianDownload`；可信域名 + ≤20MB） |
 | 权限 | INTERNET、ACCESS_NETWORK_STATE、CAMERA、WRITE_EXTERNAL_STORAGE(maxSdk28) 仅 4 项 |
 | 凭据 | 代码/资源/日志/截图/Git 中无账号密码、Token、Cookie；接口验证只存结构摘要，不存原始响应 |
 | 多组织安全 | 不做原生组织切换；不持久化组织数据；原生若展示组织信息必须来自 `info_login` 且不缓存（见 `ORGANIZATION-ISOLATION-REPORT.md`） |

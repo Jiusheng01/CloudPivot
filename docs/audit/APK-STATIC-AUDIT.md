@@ -3,7 +3,7 @@
 > 工具：`apk-reverse` 流程（`apksigner`、`aapt2`、`dex_strings.py`、`apk_diff.py`）+ Android SDK build-tools 34.0.0。
 > 环境说明（G2）：`doctor.py` 静态 dex 能力可用（Python 3.13 + 自带脚本）；`jadx/apktool/zipalign` 不在 PATH，`frida` 未安装且设备未 Root（不做动态/Root 分析）。
 > 证据标签：`observed` / `inferred` / `unverified`。
-> 审计对象：**当前版本 v0.2.1**（回退 v0.2.0 原生 5 标签后的单 H5 容器）；v0.2.0 快照审计保留在文末历史章节。
+> 审计对象：**v0.2.1**（回退 v0.2.0 原生 5 标签后的单 H5 容器）；v0.2.0 快照审计保留在文末历史章节。v0.3.0 的构建/签名/清单/权限校验见 `docs/visual-review.md` 第 4 节与 `release/version-info.json`（品牌升级未改动安全基线）。
 
 ## 1. v0.2.1 产物身份（observed）
 
@@ -15,7 +15,7 @@
 | 包名 | `com.quanlian.office` |
 | versionName / versionCode | `0.2.1` / `6` |
 | minSdk / targetSdk / compileSdk | 24 / 34 / 34 |
-| 应用名（label） | 全链办公 |
+| 应用名（label） | 早期内部名称（v0.3.0 已统一为「云枢」） |
 | 签名 | APK Signature Scheme v2（v1/v3 未启用）；证书 SHA256 `d0e0f3c3f8e2eac3005270e0f85ca05b946a0209b1e52bdcdba3f6b523775330`（与 v0.1.0~v0.2.0 同一内部测试证书，可覆盖安装） |
 | 证书 DN | `CN=Quanlian Office Internal Test, OU=Internal, O=Quanlian, L=Beijing, ST=Beijing, C=CN`（RSA 2048） |
 | 提取的 dex | `evidence/audit/v0.2.1/classes.dex`，SHA256 `457809f63f13483800820923a6dba11d60e69840a7ac84f1a0192682640dfa3d`（与 APK 内 `classes.dex` 一致） |
