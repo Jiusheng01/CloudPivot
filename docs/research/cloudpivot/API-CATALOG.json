@@ -1,0 +1,3346 @@
+{
+  "summary": {
+    "generated_at": "2026-12-19",
+    "source": "mobile-client-research/evidence/raw (CloudPivot 8.6.51 /mobile H5 JS chunks)",
+    "total_paths": 370,
+    "names_with_paths": 277,
+    "method_entries": 465,
+    "verification_legend": {
+      "verified_runtime": "带有效会话调用并验证响应（当前 0 条，B-01 凭据阻塞）",
+      "probed_401_unauthenticated": "未认证调用已实测返回 HTTP 401 errcode 401",
+      "unverified_authenticated": "仅静态提取，未带认证调用"
+    }
+  },
+  "catalog": [
+    {
+      "name": "addAgent",
+      "method": "POST",
+      "path": "/api/ai/agent/add",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteAgent",
+      "method": "GET",
+      "path": "/api/ai/agent/delete",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "disableAgent",
+      "method": "GET",
+      "path": "/api/ai/agent/disable",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "enableAgent",
+      "method": "GET",
+      "path": "/api/ai/agent/enable",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getAgentDetail",
+      "method": "GET",
+      "path": "/api/ai/agent/get",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listAgent",
+      "method": "POST",
+      "path": "/api/ai/agent/list",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "publishAgent",
+      "method": "POST",
+      "path": "/api/ai/agent/publish",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "savePermission",
+      "method": null,
+      "path": "/api/ai/agent/save_permission",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "saveAgent",
+      "method": "POST",
+      "path": "/api/ai/agent/update",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteAgentInBot",
+      "method": "GET",
+      "path": "/api/ai/bot/delete_agent",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getYunshuBotSetting",
+      "method": "GET",
+      "path": "/api/ai/bot/get",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listAgentPublishToBot",
+      "method": "GET",
+      "path": "/api/ai/bot/list_agent",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "publishYunshuBotSetting",
+      "method": "POST",
+      "path": "/api/ai/bot/publish",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "saveYunshuBotSetting",
+      "method": "POST",
+      "path": "/api/ai/bot/save",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "updateAgentInBot",
+      "method": "POST",
+      "path": "/api/ai/bot/update_agent",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getAiPlugin",
+      "method": "GET",
+      "path": "/api/ai/get_ai_plugin",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getAsrConfig",
+      "method": "GET",
+      "path": "/api/ai/get_asr_config",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getDbInfo",
+      "method": "GET",
+      "path": "/api/ai/get_db_info",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "addKnowledge",
+      "method": "POST",
+      "path": "/api/ai/knowledge/add",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteKnowledge",
+      "method": "GET",
+      "path": "/api/ai/knowledge/delete",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "addKnowledgeDirectory",
+      "method": "POST",
+      "path": "/api/ai/knowledge/directory/add",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteKnowledgeDirectory",
+      "method": "GET",
+      "path": "/api/ai/knowledge/directory/delete",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listKnowledgeDirectory",
+      "method": "GET",
+      "path": "/api/ai/knowledge/directory/list",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "sortKnowledgeDirectory",
+      "method": "POST",
+      "path": "/api/ai/knowledge/directory/sort",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "updateKnowledgeDirectory",
+      "method": "POST",
+      "path": "/api/ai/knowledge/directory/update",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "disableKnowledgeBase",
+      "method": "GET",
+      "path": "/api/ai/knowledge/disable",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "addKnowledgeDocument",
+      "method": "POST",
+      "path": "/api/ai/knowledge/document/add",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "readTableFile",
+      "method": null,
+      "path": "/api/ai/knowledge/document/read_table",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "renameDocument",
+      "method": "POST",
+      "path": "/api/ai/knowledge/document/rename",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "enableKnowledgeBase",
+      "method": "GET",
+      "path": "/api/ai/knowledge/enable",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getKnowledgeDetail",
+      "method": "GET",
+      "path": "/api/ai/knowledge/get",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getKnowledgeScheduler",
+      "method": "GET",
+      "path": "/api/ai/knowledge/get_scheduler",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listKnowledgeBase",
+      "method": "POST",
+      "path": "/api/ai/knowledge/list",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "setKnowledgeScheduler",
+      "method": "POST",
+      "path": "/api/ai/knowledge/set_scheduler",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "addSlice",
+      "method": "POST",
+      "path": "/api/ai/knowledge/slice/add",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteSlice",
+      "method": "GET",
+      "path": "/api/ai/knowledge/slice/delete",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "updateSlice",
+      "method": "POST",
+      "path": "/api/ai/knowledge/slice/edit",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listKnowledgeSlice",
+      "method": "POST",
+      "path": "/api/ai/knowledge/slice/list",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "mergeSlice",
+      "method": "POST",
+      "path": "/api/ai/knowledge/slice/merge",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "previewKnowledgeSlice",
+      "method": "POST",
+      "path": "/api/ai/knowledge/slice/preview",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "redoSlice",
+      "method": "POST",
+      "path": "/api/ai/knowledge/slice/redo",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "updateKnowledge",
+      "method": "POST",
+      "path": "/api/ai/knowledge/update",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listAiPlugin",
+      "method": "GET",
+      "path": "/api/ai/list_ai_plugin",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "addMcpServer",
+      "method": "POST",
+      "path": "/api/ai/mcp/add_server",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteMcpServer",
+      "method": "POST",
+      "path": "/api/ai/mcp/delete_server",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getMcpServerConfig",
+      "method": "GET",
+      "path": "/api/ai/mcp/get_server",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getMcpServerList",
+      "method": "POST",
+      "path": "/api/ai/mcp/list_servers",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "mcpListTools",
+      "method": "POST",
+      "path": "/api/ai/mcp/list_tools",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getMcpTemplateDetail",
+      "method": null,
+      "path": "/api/ai/mcp/market/get",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listMcpMarket",
+      "method": "POST",
+      "path": "/api/ai/mcp/market/list",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "testMcpConnection",
+      "method": "POST",
+      "path": "/api/ai/mcp/test_connection",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "updateMcpServer",
+      "method": "POST",
+      "path": "/api/ai/mcp/update_server",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "addAiModel",
+      "method": null,
+      "path": "/api/ai/model/add",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteAiModel",
+      "method": "GET",
+      "path": "/api/ai/model/delete",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "disableAiModel",
+      "method": "GET",
+      "path": "/api/ai/model/disable",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "enableAiModel",
+      "method": "GET",
+      "path": "/api/ai/model/enable",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listAiModel",
+      "method": "POST",
+      "path": "/api/ai/model/list",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getAiModelSetting",
+      "method": "POST",
+      "path": "/api/ai/model/model_types",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "setDefaultModel",
+      "method": "GET",
+      "path": "/api/ai/model/setDefault",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "testModel",
+      "method": "POST",
+      "path": "/api/ai/model/test_connection",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "updateAiModel",
+      "method": "POST",
+      "path": "/api/ai/model/update",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "saveAiPlugin",
+      "method": "POST",
+      "path": "/api/ai/save_ai_plugin",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "saveAsrConfig",
+      "method": "POST",
+      "path": "/api/ai/save_asr_config",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "saveDbInfo",
+      "method": "POST",
+      "path": "/api/ai/save_db_info",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "addSkill",
+      "method": "POST",
+      "path": "/api/ai/skill/add",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteSkill",
+      "method": "GET",
+      "path": "/api/ai/skill/delete",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "disableSkill",
+      "method": "GET",
+      "path": "/api/ai/skill/disable",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "enableSkill",
+      "method": "GET",
+      "path": "/api/ai/skill/enable",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getSkillDetail",
+      "method": "GET",
+      "path": "/api/ai/skill/get",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listSkill",
+      "method": "POST",
+      "path": "/api/ai/skill/list",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listBizMethodSkill",
+      "method": "POST",
+      "path": "/api/ai/skill/list_biz_method_skill",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listBizObjectSkill",
+      "method": "POST",
+      "path": "/api/ai/skill/list_biz_object_skill",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getMcpSkillList",
+      "method": "POST",
+      "path": "/api/ai/skill/list_mcp_skills",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listUniversalSkill",
+      "method": "POST",
+      "path": "/api/ai/skill/list_universal_skills",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "updateSkill",
+      "method": "POST",
+      "path": "/api/ai/skill/update",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "updateCallConfig",
+      "method": "POST",
+      "path": "/api/ai/skill/update_call_config",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getAIWorkflow",
+      "method": "GET",
+      "path": "/api/ai/workflow/get",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "publishAIWorkflow",
+      "method": "GET",
+      "path": "/api/ai/workflow/publish",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "updateAIWorkflow",
+      "method": "POST",
+      "path": "/api/ai/workflow/update",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "validateAIWorkflow",
+      "method": "GET",
+      "path": "/api/ai/workflow/validate",
+      "group": "ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "exist",
+      "method": "GET",
+      "path": "/api/aliyun/exist",
+      "group": "aliyun",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "upload",
+      "method": null,
+      "path": "/api/aliyun/uploadImageForDingtalk",
+      "group": "aliyun",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getAppPackage",
+      "method": "GET",
+      "path": "/api/app/apppackage/appPackage",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appPackageGetSingleInfo",
+      "method": null,
+      "path": "/api/app/apppackage/get",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "exportApplicationLanguage",
+      "method": null,
+      "path": "/api/app/apppackage/langPack/export",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "importApplicationLanguage",
+      "method": null,
+      "path": "/api/app/apppackage/langPack/import",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getModelAncestors",
+      "method": "GET",
+      "path": "/api/app/apppackage/metadata/get_parents",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appPackageSearch",
+      "method": null,
+      "path": "/api/app/apppackage/search",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appAndFolderSearch",
+      "method": "GET",
+      "path": "/api/app/apppackage/search2",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appPackageTree",
+      "method": null,
+      "path": "/api/app/apppackage/trees",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getBusinessRuleEnable",
+      "method": null,
+      "path": "/api/app/bizmodels/getBusinessRuleEnable",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "searchBizModels",
+      "method": null,
+      "path": "/api/app/bizmodels/search",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "setBusinessRuleEnable",
+      "method": null,
+      "path": "/api/app/bizmodels/setBusinessRuleEnable",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getBizpropertyList",
+      "method": null,
+      "path": "/api/app/bizproperty/list",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "sortkeys",
+      "method": "POST",
+      "path": "/api/app/bizproperty/sortkeys",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "get",
+      "method": null,
+      "path": "/api/app/bizsheet/get",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getShortCode",
+      "method": null,
+      "path": "/api/app/bizsheet/getShortCode",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "list",
+      "method": null,
+      "path": "/api/app/bizsheet/list",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "updateSortkey",
+      "method": null,
+      "path": "/api/app/bizsheet/updateSortkey",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "verifyPersonSelectMapping",
+      "method": null,
+      "path": "/api/app/bizsheet/verifyPersonSelectMapping",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "changeDevelopmentMode",
+      "method": null,
+      "path": "/api/app/businessrule/change_development_mode",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "create",
+      "method": null,
+      "path": "/api/app/businessrule/create",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "downloadErrorFile",
+      "method": null,
+      "path": "/api/app/businessrule/decision/download/error_file",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "exportDecision",
+      "method": null,
+      "path": "/api/app/businessrule/decision/export",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "downloadDecisionTemplate",
+      "method": null,
+      "path": "/api/app/businessrule/decision/export_template",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "importDecision",
+      "method": null,
+      "path": "/api/app/businessrule/decision/import",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "listDecision",
+      "method": null,
+      "path": "/api/app/businessrule/decision/list",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "publishDecision",
+      "method": null,
+      "path": "/api/app/businessrule/decision/publish",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "simulateDecision",
+      "method": null,
+      "path": "/api/app/businessrule/decision/simulate",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "delete",
+      "method": null,
+      "path": "/api/app/businessrule/delete",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "disable",
+      "method": null,
+      "path": "/api/app/businessrule/disable",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "enable",
+      "method": null,
+      "path": "/api/app/businessrule/enable",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "get",
+      "method": null,
+      "path": "/api/app/businessrule/get",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getNodeRunMaps",
+      "method": null,
+      "path": "/api/app/businessrule/getNodeRunMaps",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getRuleByCode",
+      "method": null,
+      "path": "/api/app/businessrule/getRuleByCode",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getBusinessRuleDraft",
+      "method": null,
+      "path": "/api/app/businessrule/get_draft",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "listBySchemacode",
+      "method": null,
+      "path": "/api/app/businessrule/list_by_schemacode",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "historyList",
+      "method": null,
+      "path": "/api/app/businessrule/list_history_exclude_content",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "quote",
+      "method": null,
+      "path": "/api/app/businessrule/list_quote",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getCleanConfig",
+      "method": null,
+      "path": "/api/app/businessrule/log/clean/config",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "bizRuleLogDetail",
+      "method": null,
+      "path": "/api/app/businessrule/log/node/query",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "bizRuleLogs",
+      "method": null,
+      "path": "/api/app/businessrule/log/query",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "postNodeRunMaps",
+      "method": null,
+      "path": "/api/app/businessrule/node_run_map",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "publish",
+      "method": null,
+      "path": "/api/app/businessrule/publish",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "updata",
+      "method": null,
+      "path": "/api/app/businessrule/update",
+      "group": "app",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getAppCodeByModelCode",
+      "method": "GET",
+      "path": "/api/app/folders/getByCode",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appQueryGet",
+      "method": null,
+      "path": "/api/app/query/get",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getBizModelName",
+      "method": null,
+      "path": "/api/app/query/getBizModelName",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appQueryList",
+      "method": null,
+      "path": "/api/app/query/list",
+      "group": "app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getFormMarkingDetail",
+      "method": "GET",
+      "path": "/api/bizdata_track/getBizDataTrackByBizId",
+      "group": "bizdata_track",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getFormMarkingList",
+      "method": "POST",
+      "path": "/api/bizdata_track/searchBizDataTrack",
+      "group": "bizdata_track",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getFormMarkingSheet",
+      "method": "POST",
+      "path": "/api/bizdata_track/searchBizDataTrackChild",
+      "group": "bizdata_track",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteExportTaskList",
+      "method": "GET",
+      "path": "/api/export_task/query/delete",
+      "group": "export_task",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getExportTaskList",
+      "method": "POST",
+      "path": "/api/export_task/query/list",
+      "group": "export_task",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "workflowInstanceErr",
+      "method": null,
+      "path": "/api/log/detail_exception_by_wfInstId",
+      "group": "log",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getUserCorpName",
+      "method": "GET",
+      "path": "/api/organization/department/get_corp_root_dept_info",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getDepartmentInfo",
+      "method": null,
+      "path": "/api/organization/department/get_dept_info",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "orgLevel",
+      "method": null,
+      "path": "/api/organization/department/get_parent_departments",
+      "group": "organization",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "orgLevel",
+      "method": null,
+      "path": "/api/organization/department/get_user_parent_depts",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "departmentListUser",
+      "method": null,
+      "path": "/api/organization/department/list_user",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "verifyPersonIsMapping",
+      "method": null,
+      "path": "/api/organization/department/orgRelationCheck",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "departmentTree",
+      "method": null,
+      "path": "/api/organization/department/tree",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "roleUsersByGroupid",
+      "method": null,
+      "path": "/api/organization/role/childs",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "roleGroupById",
+      "method": null,
+      "path": "/api/organization/role/get",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "searchRoleByName",
+      "method": null,
+      "path": "/api/organization/role/get_role_by_name",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "roleGroupByCode",
+      "method": null,
+      "path": "/api/organization/role/get_rolegroup_by_code",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "roleImportProgress",
+      "method": null,
+      "path": "/api/organization/role/import_progress",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "roleTree",
+      "method": null,
+      "path": "/api/organization/role/list",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getRolesByGroupParams",
+      "method": "GET",
+      "path": "/api/organization/role/page/childs",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "departments",
+      "method": null,
+      "path": "/api/organization/user/departments",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getDeptLeader",
+      "method": null,
+      "path": "/api/organization/user/getDeptLeaderInfoByUserId",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getInfo",
+      "method": null,
+      "path": "/api/organization/user/info",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "userTreeSearch",
+      "method": null,
+      "path": "/api/organization/user/tree/search",
+      "group": "organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "generateQrcode",
+      "method": "GET",
+      "path": "/api/qrcode/generate_qrcode",
+      "group": "qrcode",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getReport",
+      "method": "GET",
+      "path": "/api/report/frontget",
+      "group": "report",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listAppAgents",
+      "method": "GET",
+      "path": "/api/runtime/ai/agent/list_app_agents",
+      "group": "runtime/ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getPublishedYunshuBotSetting",
+      "method": null,
+      "path": "/api/runtime/ai/bot/get",
+      "group": "runtime/ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "revokeSkill",
+      "method": "POST",
+      "path": "/api/runtime/ai/call_function",
+      "group": "runtime/ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "cancelFavoriteAgent",
+      "method": "POST",
+      "path": "/api/runtime/ai/cancel_favorite",
+      "group": "runtime/ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "enrichBizObject",
+      "method": "POST",
+      "path": "/api/runtime/ai/enrich_biz_object",
+      "group": "runtime/ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "favoriteAgent",
+      "method": "POST",
+      "path": "/api/runtime/ai/favorite",
+      "group": "runtime/ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getFavoriteAgentList",
+      "method": "GET",
+      "path": "/api/runtime/ai/favorites",
+      "group": "runtime/ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getRuntimeAgent",
+      "method": "GET",
+      "path": "/api/runtime/ai/get_agent",
+      "group": "runtime/ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listRuntimeAgent",
+      "method": "POST",
+      "path": "/api/runtime/ai/list",
+      "group": "runtime/ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "readFile",
+      "method": "POST",
+      "path": "/api/runtime/ai/read_file",
+      "group": "runtime/ai",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appPackageGetInfo",
+      "method": null,
+      "path": "/api/runtime/app/get",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getPagedAppsInGroup",
+      "method": "GET",
+      "path": "/api/runtime/app/list_app_by_group",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listAppGroups",
+      "method": null,
+      "path": "/api/runtime/app/list_app_groups",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListApps",
+      "method": null,
+      "path": "/api/runtime/app/list_apps",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListAppsForTrust",
+      "method": null,
+      "path": "/api/runtime/app/list_apps_for_trust",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListAppsByGroup",
+      "method": null,
+      "path": "/api/runtime/app/list_apps_group",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListAppsByGroupFind",
+      "method": null,
+      "path": "/api/runtime/app/list_apps_group_find",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListFunctionsByCode",
+      "method": null,
+      "path": "/api/runtime/app/list_functions_by_appcode",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListFunctionsByCodeFind",
+      "method": null,
+      "path": "/api/runtime/app/list_functions_by_appcode_find",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListFunctionsById",
+      "method": null,
+      "path": "/api/runtime/app/list_functions_by_id",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListAppsByGroupPage",
+      "method": null,
+      "path": "/api/runtime/app/list_page_apps_group",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListAppsByGroupPageV2",
+      "method": null,
+      "path": "/api/runtime/app/list_page_apps_group_v2",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListRecentBizModels",
+      "method": null,
+      "path": "/api/runtime/app/list_recent_bizModel",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appSearchBizModels",
+      "method": null,
+      "path": "/api/runtime/app/search_bizModels",
+      "group": "runtime/app",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getListBySchemacode",
+      "method": "GET",
+      "path": "/api/runtime/business_rule/list_by_schemacode",
+      "group": "runtime/business_rule",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteCommonComment",
+      "method": "POST",
+      "path": "/api/runtime/common_comment/deleteCommonComment",
+      "group": "runtime/common_comment",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getCommonCommentList",
+      "method": "GET",
+      "path": "/api/runtime/common_comment/getCommonCommentList",
+      "group": "runtime/common_comment",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "saveCommonComment",
+      "method": "POST",
+      "path": "/api/runtime/common_comment/save",
+      "group": "runtime/common_comment",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "updateCommonComment",
+      "method": "POST",
+      "path": "/api/runtime/common_comment/updateSort",
+      "group": "runtime/common_comment",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "pdf",
+      "method": null,
+      "path": "/api/runtime/convert/pdf",
+      "group": "runtime/convert",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "toHtml",
+      "method": null,
+      "path": "/api/runtime/convert/tohtml",
+      "group": "runtime/convert",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "appListCreateFavorite",
+      "method": null,
+      "path": "/api/runtime/favorites/create_favorites_app",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "createFavoritesInstance",
+      "method": "POST",
+      "path": "/api/runtime/favorites/create_favorites_instance",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "createFavoriteWorkflow",
+      "method": null,
+      "path": "/api/runtime/favorites/create_favorites_workflow",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListDeleteFavorite",
+      "method": null,
+      "path": "/api/runtime/favorites/delete_favorites_app",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteFavoriteWorkflow",
+      "method": "POST",
+      "path": "/api/runtime/favorites/delete_favorites_workflow",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "enabledInstanceNotify",
+      "method": "POST",
+      "path": "/api/runtime/favorites/enabled_instance_notify",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getLatestHandSign",
+      "method": "GET",
+      "path": "/api/runtime/favorites/latest_hand_sign",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListFavorite",
+      "method": null,
+      "path": "/api/runtime/favorites/list_favorites_app",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listFavoritesWorkflow",
+      "method": null,
+      "path": "/api/runtime/favorites/list_favorites_workflow",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getWorkflowHistory",
+      "method": null,
+      "path": "/api/runtime/favorites/list_favorites_workflow_recently_used",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListRecentlyUsedApp",
+      "method": null,
+      "path": "/api/runtime/favorites/list_recently_used_app",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryFavoritesInstance",
+      "method": "POST",
+      "path": "/api/runtime/favorites/query_favorites_instance",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "removeFavoritesInstance",
+      "method": "POST",
+      "path": "/api/runtime/favorites/remove_favorites_instance",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "appListSearchFavorite",
+      "method": null,
+      "path": "/api/runtime/favorites/search_favorite",
+      "group": "runtime/favorites",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "add",
+      "method": null,
+      "path": "/api/runtime/form/add",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getFormAiCheckResult",
+      "method": "POST",
+      "path": "/api/runtime/form/ai/check/execute",
+      "group": "runtime/form",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getAiCheckPreview",
+      "method": "POST",
+      "path": "/api/runtime/form/ai/check/preview",
+      "group": "runtime/form",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "batchUnfinishWorkItem",
+      "method": null,
+      "path": "/api/runtime/form/batchSubmit",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "checkAttachRelation",
+      "method": null,
+      "path": "/api/runtime/form/checkAttachRelation",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "delete",
+      "method": null,
+      "path": "/api/runtime/form/delete",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "exportData",
+      "method": null,
+      "path": "/api/runtime/form/export_data",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "exportTemplate",
+      "method": null,
+      "path": "/api/runtime/form/export_template",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getActivitiesInfo",
+      "method": null,
+      "path": "/api/runtime/form/getActivitiesInfo",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getConfigRelevanceFormColumn",
+      "method": "GET",
+      "path": "/api/runtime/form/getConfigRelevanceFormColumn",
+      "group": "runtime/form",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getReplayToken",
+      "method": null,
+      "path": "/api/runtime/form/getReplayToken",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getWorkFlowNode",
+      "method": null,
+      "path": "/api/runtime/form/getWorkItems",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getFormUrl",
+      "method": "GET",
+      "path": "/api/runtime/form/get_form_url",
+      "group": "runtime/form",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getMessageFormUrl",
+      "method": null,
+      "path": "/api/runtime/form/get_message_form_url",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "importData",
+      "method": null,
+      "path": "/api/runtime/form/import_data",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "importDataLimit",
+      "method": null,
+      "path": "/api/runtime/form/import_limit",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "load",
+      "method": null,
+      "path": "/api/runtime/form/load",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "batchLoad",
+      "method": null,
+      "path": "/api/runtime/form/loadPrintDatas",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "loadChild",
+      "method": null,
+      "path": "/api/runtime/form/load_child",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "save",
+      "method": null,
+      "path": "/api/runtime/form/save",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "submit",
+      "method": null,
+      "path": "/api/runtime/form/submit",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "workItemExist",
+      "method": null,
+      "path": "/api/runtime/form/workitem_exist",
+      "group": "runtime/form",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "runtimeGetDepartmentInfo",
+      "method": null,
+      "path": "/api/runtime/organization/department/get_dept_info",
+      "group": "runtime/organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getParticipantTree",
+      "method": null,
+      "path": "/api/runtime/organization/department/get_participant_tree",
+      "group": "runtime/organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "runtimeDepartmentDisplayList",
+      "method": null,
+      "path": "/api/runtime/organization/department/list_display_dept",
+      "group": "runtime/organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "runtimeDepartmentListUser",
+      "method": null,
+      "path": "/api/runtime/organization/department/list_user",
+      "group": "runtime/organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "runtimeDepartmentTree",
+      "method": null,
+      "path": "/api/runtime/organization/department/tree",
+      "group": "runtime/organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getSelectorRange",
+      "method": null,
+      "path": "/api/runtime/organization/user/getSelectorRange",
+      "group": "runtime/organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "runtimeUserDisplayList",
+      "method": null,
+      "path": "/api/runtime/organization/user/list_display_user",
+      "group": "runtime/organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "modifyUserInfo",
+      "method": "POST",
+      "path": "/api/runtime/organization/user/modifyUserInfo",
+      "group": "runtime/organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getSimpleInfo",
+      "method": null,
+      "path": "/api/runtime/organization/user/simple_info",
+      "group": "runtime/organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "runtimeUserTreeSearch",
+      "method": null,
+      "path": "/api/runtime/organization/user/tree/search",
+      "group": "runtime/organization",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "validateInvokePermission",
+      "method": "GET",
+      "path": "/api/runtime/permission/validateInvokePermission",
+      "group": "runtime/permission",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "contractSign",
+      "method": null,
+      "path": "/api/runtime/plugin/contractSign",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getDocumentProcess",
+      "method": null,
+      "path": "/api/runtime/plugin/documentProcess",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "createStandardModel",
+      "method": null,
+      "path": "/api/runtime/plugin/kingDee/createStandardModel",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "deleteSingleSyncRule",
+      "method": null,
+      "path": "/api/runtime/plugin/kingDee/deleteSingleSyncRule",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getDataSyncRules",
+      "method": null,
+      "path": "/api/runtime/plugin/kingDee/getDataSyncRules",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getExternalSystemAndTableCategories",
+      "method": null,
+      "path": "/api/runtime/plugin/kingDee/getExternalSystemAndTableCategories",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getFieldDetail",
+      "method": null,
+      "path": "/api/runtime/plugin/kingDee/getFieldDetail",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getKingdeeInfo",
+      "method": null,
+      "path": "/api/runtime/plugin/kingDee/getModelLists",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "loadRule",
+      "method": null,
+      "path": "/api/runtime/plugin/kingDee/loadRule",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "manualSyncData",
+      "method": null,
+      "path": "/api/runtime/plugin/kingDee/manualSyncData",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "saveDataSyncRule",
+      "method": null,
+      "path": "/api/runtime/plugin/kingDee/saveDataSyncRule",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "temporarySaveSyncRule",
+      "method": null,
+      "path": "/api/runtime/plugin/kingDee/temporarySaveSyncRule",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getSignInfo",
+      "method": null,
+      "path": "/api/runtime/plugin/sign/getSignInfo",
+      "group": "runtime/plugin",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "batchUpdate",
+      "method": "POST",
+      "path": "/api/runtime/query/batchUpdate",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "batchUpdateLog",
+      "method": null,
+      "path": "/api/runtime/query/batchUpdate/record",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "bizobjects",
+      "method": null,
+      "path": "/api/runtime/query/bizobjects",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "objectIds",
+      "method": null,
+      "path": "/api/runtime/query/check/objectIds",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "checkDeleteItem",
+      "method": null,
+      "path": "/api/runtime/query/checkForRemoveBizObject",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryImportField",
+      "method": null,
+      "path": "/api/runtime/query/check_data",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryCheckProgressAttachment",
+      "method": "GET",
+      "path": "/api/runtime/query/check_progress/attachment",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getExistItem",
+      "method": "POST",
+      "path": "/api/runtime/query/data_exist",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteListData",
+      "method": "POST",
+      "path": "/api/runtime/query/delete_data",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteTemporaryFile",
+      "method": "POST",
+      "path": "/api/runtime/query/delete_temporary_file",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "downloadResult",
+      "method": null,
+      "path": "/api/runtime/query/download_import_error_info",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryDownloadResult",
+      "method": null,
+      "path": "/api/runtime/query/download_result",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryExportData",
+      "method": null,
+      "path": "/api/runtime/query/export_data",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryAsyncExportData",
+      "method": null,
+      "path": "/api/runtime/query/export_data/async",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getExportData",
+      "method": null,
+      "path": "/api/runtime/query/export_data/async/export_file",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryExportProgress",
+      "method": null,
+      "path": "/api/runtime/query/export_data/async/process",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryAsyncExportDataAttachment",
+      "method": null,
+      "path": "/api/runtime/query/export_data/attachment/async",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryExportTemplate",
+      "method": null,
+      "path": "/api/runtime/query/export_template",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "sheetSecondImportData",
+      "method": "POST",
+      "path": "/api/runtime/query/form/second_import_data",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryGanttList",
+      "method": null,
+      "path": "/api/runtime/query/gantt/list",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "genShortCodes",
+      "method": "POST",
+      "path": "/api/runtime/query/genShortCodes",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getBizFormPrint",
+      "method": null,
+      "path": "/api/runtime/query/getBizFormPrint",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryHeaders",
+      "method": null,
+      "path": "/api/runtime/query/getHeaders",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryImportData",
+      "method": null,
+      "path": "/api/runtime/query/import_data",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryImportAttachment",
+      "method": "POST",
+      "path": "/api/runtime/query/import_data/attachment",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryImportAttachmentCheck",
+      "method": "POST",
+      "path": "/api/runtime/query/import_data/attachment/check",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryImportProgress",
+      "method": null,
+      "path": "/api/runtime/query/import_progress",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryList",
+      "method": null,
+      "path": "/api/runtime/query/list",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "probed_401_unauthenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listSkipQueryList",
+      "method": null,
+      "path": "/api/runtime/query/listSkipQueryList",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listSkipQueryListV2",
+      "method": null,
+      "path": "/api/runtime/query/listSkipQueryListV2",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryListReverseSheet",
+      "method": null,
+      "path": "/api/runtime/query/list_reverse_sheet",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "secondImportData",
+      "method": "POST",
+      "path": "/api/runtime/query/second_import_data",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryUserImportProgress",
+      "method": null,
+      "path": "/api/runtime/query/user_import_progress",
+      "group": "runtime/query",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "saveDing",
+      "method": null,
+      "path": "/api/runtime/urge/saveDing",
+      "group": "runtime/urge",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getTodoUsers",
+      "method": null,
+      "path": "/api/runtime/urge/todoUser",
+      "group": "runtime/urge",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "abortInstance",
+      "method": "POST",
+      "path": "/api/runtime/workflow/abort_instance",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "abortInstanceByPost",
+      "method": null,
+      "path": "/api/runtime/workflow/abort_instance_by_post",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "activateActivity",
+      "method": "GET",
+      "path": "/api/runtime/workflow/activate_activity",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "adjustParticipantors",
+      "method": "POST",
+      "path": "/api/runtime/workflow/adjust_participantors",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "adjustWorkitemParticipators",
+      "method": null,
+      "path": "/api/runtime/workflow/adjust_workItem_participators",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getWorkCount",
+      "method": null,
+      "path": "/api/runtime/workflow/archive/get_work_count",
+      "group": "runtime/workflow",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "listFinishedCirculates",
+      "method": null,
+      "path": "/api/runtime/workflow/archive/list_finished_circulates",
+      "group": "runtime/workflow",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "listFinishedWorkitems",
+      "method": null,
+      "path": "/api/runtime/workflow/archive/list_finished_workitems",
+      "group": "runtime/workflow",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "listInstances",
+      "method": null,
+      "path": "/api/runtime/workflow/archive/list_instances",
+      "group": "runtime/workflow",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "listMyInstances",
+      "method": null,
+      "path": "/api/runtime/workflow/archive/list_my_instances",
+      "group": "runtime/workflow",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "listParticipationInstances",
+      "method": null,
+      "path": "/api/runtime/workflow/archive/list_participation_instances",
+      "group": "runtime/workflow",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "listWorkitems",
+      "method": null,
+      "path": "/api/runtime/workflow/archive/list_workitems",
+      "group": "runtime/workflow",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "queryFavoritesInstance",
+      "method": null,
+      "path": "/api/runtime/workflow/archive/query_favorites_instance",
+      "group": "runtime/workflow",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "searchCirculates",
+      "method": null,
+      "path": "/api/runtime/workflow/archive/search_circulates",
+      "group": "runtime/workflow",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "updateCirculateReaded",
+      "method": null,
+      "path": "/api/runtime/workflow/archive/update_circulate_readed",
+      "group": "runtime/workflow",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "assistWorkitem",
+      "method": null,
+      "path": "/api/runtime/workflow/assist_workItem",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "cancelActivity",
+      "method": "GET",
+      "path": "/api/runtime/workflow/cancel_activity",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "circulateWorkitem",
+      "method": null,
+      "path": "/api/runtime/workflow/circulate_workItem",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteCanceledWorkflowInstances",
+      "method": "POST",
+      "path": "/api/runtime/workflow/deleteCanceledWorkflowInstances",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteInstance",
+      "method": "POST",
+      "path": "/api/runtime/workflow/delete_instance",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "finishInstance",
+      "method": "POST",
+      "path": "/api/runtime/workflow/finish_instance",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "finishInstanceByPost",
+      "method": null,
+      "path": "/api/runtime/workflow/finish_instance_by_post",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "forwardWorkitem",
+      "method": null,
+      "path": "/api/runtime/workflow/forward_workItem",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getActivityPreprocessors",
+      "method": "GET",
+      "path": "/api/runtime/workflow/get_activity_preprocessors",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getComment",
+      "method": "GET",
+      "path": "/api/runtime/workflow/get_comment",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "workflowFormDepartments",
+      "method": null,
+      "path": "/api/runtime/workflow/get_departments_by_workflow_permisson",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getInstanceBaseInfo",
+      "method": null,
+      "path": "/api/runtime/workflow/get_instance_baseinfo",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "myInstanceCount",
+      "method": null,
+      "path": "/api/runtime/workflow/get_instance_count",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getParticipants",
+      "method": "GET",
+      "path": "/api/runtime/workflow/get_participants",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getWorkflowListByAppCode",
+      "method": "GET",
+      "path": "/api/runtime/workflow/get_template_tree_by_app",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getActivitiesBySchemaCode",
+      "method": null,
+      "path": "/api/runtime/workflow/get_wfActivity_bySchemaCode",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getWorkCount",
+      "method": "GET",
+      "path": "/api/runtime/workflow/get_work_count",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "probed_401_unauthenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getWorkflowtemplateChart",
+      "method": null,
+      "path": "/api/runtime/workflow/get_workflowtemplate_chart",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getWorkitemByInstanceid",
+      "method": "GET",
+      "path": "/api/runtime/workflow/get_workitem_by_instanceid",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "isRetrieve",
+      "method": "GET",
+      "path": "/api/runtime/workflow/is_retrieve",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listMyWorkflowGroup",
+      "method": null,
+      "path": "/api/runtime/workflow/list_app_groups",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listMyWorkflowPage",
+      "method": "GET",
+      "path": "/api/runtime/workflow/list_apps_by_group",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listFinishedCirculates",
+      "method": null,
+      "path": "/api/runtime/workflow/list_finished_circulates",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listFinishedWorkitems",
+      "method": "GET",
+      "path": "/api/runtime/workflow/list_finished_workitems",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listInstanceLogs",
+      "method": null,
+      "path": "/api/runtime/workflow/list_instance_logs",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listInstances",
+      "method": "GET",
+      "path": "/api/runtime/workflow/list_instances",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listMyInstances",
+      "method": null,
+      "path": "/api/runtime/workflow/list_my_instances",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listMyWorkflow",
+      "method": null,
+      "path": "/api/runtime/workflow/list_my_workflow",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listMyWorkflowByFolderId",
+      "method": null,
+      "path": "/api/runtime/workflow/list_my_workflow_by_folder_id",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listMyWorkflowByName",
+      "method": null,
+      "path": "/api/runtime/workflow/list_my_workflow_by_name",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listOperation",
+      "method": null,
+      "path": "/api/runtime/workflow/list_operation",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listParticipationInstances",
+      "method": "GET",
+      "path": "/api/runtime/workflow/list_participation_instances",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getPermissionAppGroupList",
+      "method": null,
+      "path": "/api/runtime/workflow/list_permission_app_groups",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listRejectActivities",
+      "method": null,
+      "path": "/api/runtime/workflow/list_reject_activities",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getPermissionAppList",
+      "method": "GET",
+      "path": "/api/runtime/workflow/list_template_tree",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listTrustOriginator",
+      "method": null,
+      "path": "/api/runtime/workflow/list_trust_originator",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listWorkflowByName",
+      "method": null,
+      "path": "/api/runtime/workflow/list_workflow_by_name",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listWorkflowInstanceActivity",
+      "method": null,
+      "path": "/api/runtime/workflow/list_workflow_instance_activity",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listWorkitemApprovals",
+      "method": null,
+      "path": "/api/runtime/workflow/list_workitem_approvals",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "listWorkitems",
+      "method": "GET",
+      "path": "/api/runtime/workflow/list_workitems",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "pauseInstance",
+      "method": "POST",
+      "path": "/api/runtime/workflow/pause_instance",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "workflowPredict",
+      "method": "POST",
+      "path": "/api/runtime/workflow/predict",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "rejectWorkitem",
+      "method": null,
+      "path": "/api/runtime/workflow/reject_workItem",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "resumeInstance",
+      "method": "POST",
+      "path": "/api/runtime/workflow/resume_instance",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "revokeWorkitem",
+      "method": null,
+      "path": "/api/runtime/workflow/revoke_workitem",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "searchCirculates",
+      "method": "GET",
+      "path": "/api/runtime/workflow/search_circulates",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "searchWorkflowByName",
+      "method": "GET",
+      "path": "/api/runtime/workflow/search_workflow_by_name",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "searchWorkitems",
+      "method": "GET",
+      "path": "/api/runtime/workflow/search_workitems",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "updateCirculateReaded",
+      "method": "POST",
+      "path": "/api/runtime/workflow/update_circulate_readed",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "consultComment",
+      "method": null,
+      "path": "/api/runtime/workflow/workitem/get_consult_detail",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "customOperation",
+      "method": "POST",
+      "path": "/api/runtime/workflow/workitem_action",
+      "group": "runtime/workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "createWorkflowTrust",
+      "method": "POST",
+      "path": "/api/runtime/workflowTrust/createWorkflowTrust",
+      "group": "runtime/workflowTrust",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "deleteWorkflowTrust",
+      "method": "POST",
+      "path": "/api/runtime/workflowTrust/deleteWorkflowTrust",
+      "group": "runtime/workflowTrust",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "getWorkflowTrust",
+      "method": "GET",
+      "path": "/api/runtime/workflowTrust/getWorkflowTrust",
+      "group": "runtime/workflowTrust",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "queryWorkflowTrust",
+      "method": null,
+      "path": "/api/runtime/workflowTrust/queryWorkflowTrust",
+      "group": "runtime/workflowTrust",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "updateWorkflowTrust",
+      "method": "POST",
+      "path": "/api/runtime/workflowTrust/updateWorkflowTrust",
+      "group": "runtime/workflowTrust",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "editLocaleConfig",
+      "method": null,
+      "path": "/api/system/editLocaleConfig",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getLocaleConfig",
+      "method": null,
+      "path": "/api/system/getLocaleConfig",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "downloadLangPack",
+      "method": null,
+      "path": "/api/system/langPack/export",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "importLanguage",
+      "method": null,
+      "path": "/api/system/langPack/import",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "checkPluginPermission",
+      "method": null,
+      "path": "/api/system/plugin/checkPluginPermission",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getSignTemplateDetail",
+      "method": null,
+      "path": "/api/system/plugin/getSignTemplateDetail",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getSignTemplates",
+      "method": null,
+      "path": "/api/system/plugin/getSignTemplates",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getSystemPlugin",
+      "method": null,
+      "path": "/api/system/plugin/getSystemPlugin",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "addTemplate",
+      "method": null,
+      "path": "/api/system/style/add_biz_form_style",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "checkTemplate",
+      "method": null,
+      "path": "/api/system/style/check_in_use",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "deleteTemplate",
+      "method": null,
+      "path": "/api/system/style/delete_biz_form_style",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getTemplateList",
+      "method": null,
+      "path": "/api/system/style/get",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getTemplate",
+      "method": null,
+      "path": "/api/system/style/get_biz_form_style",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getDefaultStyleByClient",
+      "method": null,
+      "path": "/api/system/style/get_default_style_by_client",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "updateTemplate",
+      "method": null,
+      "path": "/api/system/style/update_biz_form_style",
+      "group": "system",
+      "auth": "Bearer token (inferred)",
+      "verification": "unverified_authenticated",
+      "note": "仅路径提取，未关联方法名/方法"
+    },
+    {
+      "name": "getWorkflowTemplate",
+      "method": "GET",
+      "path": "/api/workflow/get_header",
+      "group": "workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "workflowList",
+      "method": null,
+      "path": "/api/workflow/list",
+      "group": "workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    },
+    {
+      "name": "workflowListTrust",
+      "method": null,
+      "path": "/api/workflow/list_trust",
+      "group": "workflow",
+      "auth": "Bearer token in localStorage.token; X-LowCode-Corpid/X-LowCode-Enginecode headers when present",
+      "verification": "unverified_authenticated",
+      "note": "候选接口：仅静态提取，未带认证调用"
+    }
+  ]
+}

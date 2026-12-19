@@ -19,6 +19,11 @@ import com.quanlian.office.util.AppPrefs
  */
 class SettingsActivity : AppCompatActivity() {
 
+    companion object {
+        /** 设置页内已清除登录会话，返回主界面后需重置所有网页标签。 */
+        const val RESULT_SESSION_CLEARED = 100
+    }
+
     private lateinit var serverInput: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -75,6 +80,8 @@ class SettingsActivity : AppCompatActivity() {
                     CookieManager.getInstance().flush()
                     WebStorage.getInstance().deleteAllData()
                     Toast.makeText(this, R.string.clear_cookies_done, Toast.LENGTH_SHORT).show()
+                    setResult(RESULT_SESSION_CLEARED)
+                    finish()
                 } catch (e: Exception) {
                     Toast.makeText(this, R.string.clear_cookies_done, Toast.LENGTH_SHORT).show()
                 }

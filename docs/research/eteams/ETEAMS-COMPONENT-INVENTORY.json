@@ -1,0 +1,548 @@
+{
+  "generated_at": "2026-12-19",
+  "target": {
+    "package": "com.weaver.teams",
+    "app_label": "eteams",
+    "versionName": "4.0.245.20261030",
+    "versionCode": 496,
+    "minSdk": 26,
+    "targetSdk": 35,
+    "compileSdk": 35,
+    "apk_size_bytes": 217163111,
+    "abi": [
+      "arm64-v8a"
+    ],
+    "source": "真机 /data/app 拉取的 base.apk（用户授权，非侵入静态分析）"
+  },
+  "protection": {
+    "application_class": "com.weaver.app.businesskit.application.AppApplication",
+    "own_application_class": true,
+    "packer_shell_observed": "none observed in manifest/dex (classes readable, own Application)",
+    "appComponentFactory": "androidx.core.app.CoreComponentFactory",
+    "notes": [
+      "存在 libbaiduprotect_sdk / libbaidusec 原生库（归属百度地图/人脸SDK可能性高，未验证）",
+      "未做动态注入/Root/Frida 分析"
+    ]
+  },
+  "dex": {
+    "file_count": 11,
+    "uncompressed_total_bytes": 87920140
+  },
+  "manifest_flags": {
+    "allowBackup": false,
+    "largeHeap": true,
+    "extractNativeLibs": true,
+    "usesCleartextTraffic": true,
+    "networkSecurityConfig": true,
+    "requestLegacyExternalStorage": true,
+    "debuggable": false
+  },
+  "processes": [
+    ":pushservice",
+    ":webview",
+    ":remote",
+    ":filedownloader",
+    ":dexopt"
+  ],
+  "components_count": {
+    "activity": 193,
+    "service": 42,
+    "receiver": 10,
+    "provider": 20
+  },
+  "components_sample": {
+    "activity": [
+      {
+        "name": "com.weaver.app.businesskit.module.login.StartActivity",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.weaver.app.businesskit.activity.EmptyActivity",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.weaver.app.businesskit.module.message.ui.ShareActivity",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.weaver.app.businesskit.module.message.ui.SearchChatHistoryActivity",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.alipay.sdk.app.AlipayResultActivity",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.alipay.sdk.app.PayResultActivity",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.xiaomi.mipush.sdk.NotificationClickedActivity",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.weaver.teams.wxapi.WXEntryActivity",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.weaver.emobile10.wxapi.WXEntryActivity",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.weaver.emb10.wxapi.WXEntryActivity",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.weaver.teems.wxapi.WXEntryActivity",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.weaver.weapp.wxapi.WXEntryActivity",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.tencent.tauth.AuthActivity",
+        "exported": true,
+        "process": null
+      }
+    ],
+    "service": [
+      {
+        "name": "com.weaver.app.callkit.CallService",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.weaver.app.callkit.CallVoipService",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.heytap.msp.push.service.CompatibleDataMessageCallbackService",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.heytap.msp.push.service.DataMessageCallbackService",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.weaver.app.oppopush.CallkitPushMessageService",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.vivo.push.sdk.service.CommandClientService",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.xiaomi.mipush.sdk.PushMessageHandler",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.huawei.hms.support.api.push.service.HmsMsgService",
+        "exported": true,
+        "process": ":pushservice"
+      },
+      {
+        "name": "com.heytap.msp.push.service.DataMessageReceivingService",
+        "exported": true,
+        "process": null
+      }
+    ],
+    "receiver": [
+      {
+        "name": "com.huawei.hms.support.api.push.PushMsgReceiver",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.huawei.hms.support.api.push.PushReceiver",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "com.weaver.app.xiaomi.push.xiaomi.XiaoMiMessageReceiver",
+        "exported": true,
+        "process": null
+      },
+      {
+        "name": "androidx.profileinstaller.ProfileInstallReceiver",
+        "exported": true,
+        "process": null
+      }
+    ],
+    "provider": [
+      {
+        "name": "com.huawei.hms.support.api.push.PushProvider",
+        "exported": true,
+        "process": null
+      }
+    ]
+  },
+  "components_all_names": {
+    "activity": [
+      "com.weaver.app.businesskit.activity.DemoTestActivity",
+      "com.weaver.app.businesskit.module.employee.fake.PickUserActivity",
+      "com.weaver.app.businesskit.activity.GuideActivity",
+      "com.weaver.app.businesskit.module.login.StartActivity",
+      "com.weaver.app.businesskit.module.main.MainActivity",
+      "com.weaver.app.businesskit.activity.SplashActivity",
+      "com.weaver.app.util.crash.activity.CrashActivity",
+      "com.weaver.app.businesskit.media.VideoPlayActivity",
+      "com.weaver.app.businesskit.media.AudioPlayActivity",
+      "com.weaver.app.businesskit.search.activity.SearchDetailActivity",
+      "com.weaver.app.businesskit.search.activity.SearchMoreActivity",
+      "com.weaver.app.businesskit.search.activity.SearchTagMoreActivity",
+      "com.weaver.app.businesskit.search.activity.SearchResultActivity",
+      "com.weaver.app.businesskit.search.activity.SearchAttributeActivity",
+      "com.weaver.app.businesskit.share.activity.GroupShareDetailActivity",
+      "com.weaver.app.businesskit.module.message.ui.GroupMarkDetailActivity",
+      "com.weaver.app.businesskit.module.message.ui.GroupCardActivity",
+      "com.weaver.app.businesskit.activity.CheckPatternActivity",
+      "com.weaver.app.businesskit.activity.ColorPickActivity",
+      "com.weaver.app.businesskit.module.me.ui.activity.SettingContainActivity",
+      "com.weaver.app.businesskit.activity.TextSizeSettingActivity",
+      "com.weaver.app.businesskit.module.me.ui.activity.ContactRemindSettingActivity",
+      "com.weaver.app.businesskit.module.me.ui.activity.OrganizationSettingActivity",
+      "com.weaver.app.businesskit.module.me.ui.activity.SecuritySettingChildActivity",
+      "com.weaver.app.businesskit.module.me.ui.activity.SetPatternActivity",
+      "com.weaver.app.businesskit.module.scan.ui.ScanResultActivity",
+      "com.weaver.app.businesskit.module.scan.ui.ScanConfirmLoginActivity",
+      "com.weaver.app.businesskit.module.scan.ui.CalendarSubscribeActivity",
+      "com.weaver.app.businesskit.floatView.activity.FloatPermissionActivity",
+      "com.weaver.app.businesskit.floatView.activity.FloatListActivity",
+      "com.weaver.app.businesskit.activity.EmptyActivity",
+      "com.weaver.app.businesskit.file.activity.FileDownLoadActivity",
+      "com.weaver.app.businesskit.util.OnePixelActivity",
+      "com.weaver.app.businesskit.test.TestGoogleLocationActivity",
+      "com.weaver.app.businesskit.test.TestSyncScheduleActivity",
+      "com.weaver.app.businesskit.test.TestNotificationActivity",
+      "com.weaver.app.businesskit.activity.ServerActivity",
+      "com.weaver.app.businesskit.activity.NetVertifyActivity",
+      "com.weaver.app.businesskit.activity.NetworkDiagnosticsActivity",
+      "com.weaver.app.businesskit.activity.ImCenterUseJsActivity",
+      "com.weaver.app.businesskit.activity.H5LoginActivity",
+      "com.weaver.app.businesskit.activity.LoginActivity",
+      "com.weaver.app.businesskit.handwrite.activity.AnnotationWithZoneActivity",
+      "com.weaver.app.businesskit.module.message.ui.ConversationRelTopicGroupListActivity",
+      "com.weaver.app.businesskit.module.message.conversation.JsapiGroupSettingActivity",
+      "com.weaver.app.businesskit.test.TestColorPickActivity",
+      "com.weaver.app.businesskit.module.employee.SearchEmployeeActivity",
+      "com.weaver.app.businesskit.module.message.ui.TopConversationConfigActivity",
+      "com.weaver.app.businesskit.module.message.ui.ShareActivity",
+      "com.weaver.app.businesskit.module.message.ui.ConversationActivity",
+      "com.weaver.app.businesskit.module.message.ui.SystemMsgActivity",
+      "com.weaver.app.businesskit.module.message.ui.OtherLoginClientActivity",
+      "com.weaver.app.businesskit.module.message.ui.GroupInfoActivity",
+      "com.weaver.app.businesskit.module.message.ui.TopicDetailActivity",
+      "com.weaver.app.businesskit.module.message.ui.BurnMessagePreviewActivity",
+      "com.weaver.app.businesskit.module.message.ui.MsgReadStatusActivity",
+      "com.weaver.app.businesskit.module.message.ui.GroupMemberListActivity",
+      "com.weaver.app.businesskit.module.message.ui.AssociatedTopicGroupListActivity",
+      "com.weaver.app.businesskit.module.message.ui.SingleChatInfoActivity",
+      "com.weaver.app.businesskit.module.message.ui.ChatRecordMsgActivity",
+      "com.weaver.app.businesskit.module.message.ui.SearchImActivity",
+      "com.weaver.app.businesskit.module.message.ui.SearchChatHistoryActivity",
+      "com.weaver.app.businesskit.module.message.ui.SubConversationListActivity",
+      "com.weaver.app.businesskit.module.message.ui.SearchImTypeActivity",
+      "com.weaver.app.businesskit.module.message.ui.SearchMessageMainActivity",
+      "com.weaver.app.businesskit.module.message.conversation.ShareSelectedActivity",
+      "com.weaver.app.businesskit.module.message.conversation.TopicShareGroupSelectActivity",
+      "com.weaver.app.businesskit.module.message.ui.MessageForwardActivity",
+      "com.weaver.app.businesskit.module.message.conversation.CreateGroupChatWithExistGroupActivity",
+      "com.weaver.app.businesskit.module.message.conversation.CreateGroupSettingActivity",
+      "com.weaver.app.businesskit.module.message.ui.TypedMessageActivity",
+      "com.weaver.app.businesskit.module.message.ui.EmojiReplyListActivity",
+      "com.weaver.app.businesskit.module.message.ui.ReplyUserListActivity",
+      "com.weaver.app.businesskit.module.message.ui.GrayUserListActivity",
+      "com.weaver.app.businesskit.module.message.ui.OperateTopicGroupsActivity",
+      "com.weaver.app.businesskit.module.message.ui.CustomGroupTypeActivity",
+      "com.weaver.app.businesskit.picture.ImageEditActivity",
+      "com.weaver.app.businesskit.picture.avatar.AvatarCropActivity",
+      "com.weaver.app.businesskit.picture.PictureSelectorActivity",
+      "com.weaver.app.businesskit.picture.PictureSelectorCameraEmptyActivity",
+      "com.weaver.app.businesskit.picture.PicturePreviewActivity",
+      "com.weaver.app.businesskit.picture.PictureVideoPlayActivity",
+      "com.weaver.app.businesskit.picture.PictureExternalPreviewActivity",
+      "com.weaver.app.businesskit.picture.PicturePlayAudioActivity",
+      "com.weaver.app.businesskit.module.employee.select.SelectUserActivity",
+      "com.weaver.app.businesskit.takephoto.VideoRecordActivity",
+      "com.weaver.app.businesskit.file.activity.FileManageActivity",
+      "com.weaver.app.businesskit.file.activity.SDCardActivity",
+      "com.weaver.app.businesskit.file.activity.ImagePreviewActivity",
+      "com.weaver.app.businesskit.file.activity.FileManagerSearchActivity",
+      "com.weaver.app.businesskit.module.app.AppContainerActivity",
+      "com.weaver.app.businesskit.module.lbs.SelectLocationActivity",
+      "com.weaver.app.businesskit.activity.TestActivity",
+      "com.alipay.sdk.app.AlipayResultActivity",
+      "com.alipay.sdk.app.H5OpenAuthActivity",
+      "com.weaver.app.businesskit.handwrite.activity.HandWriteActivity",
+      "com.weaver.app.businesskit.test.TestHandWriteActivity",
+      "com.weaver.app.businesskit.module.language.activity.MultiLanguageActivity",
+      "com.weaverim.imkit.activity.AnnotationWithZoneActivity",
+      "com.weaver.app.businesskit.module.message.ui.GroupQrCodeActivity",
+      "com.weaver.app.businesskit.module.message.ui.SelectImBgFromSystemActivity",
+      "com.weaver.app.businesskit.fileTransfer.activity.FileTransferActivity",
+      "com.alipay.sdk.app.H5PayActivity",
+      "com.alipay.sdk.app.H5AuthActivity",
+      "com.alipay.sdk.app.PayResultActivity",
+      "com.alipay.sdk.app.APayEntranceActivity",
+      "com.weaver.app.web.WebViewActivity",
+      "com.weaver.app.web.im.ImWebViewActivity",
+      "com.weaver.app.web.SecurityWebViewActivity",
+      "com.weaver.app.web.WebAttendActivity",
+      "com.ecology.view.VoiceActivity",
+      "com.weaver.app.web.SingleWebVIewActivity",
+      "com.weaver.app.web.NFCActivity",
+      "com.weaver.app.callkit.view.PreCallActivity",
+      "com.weaver.app.callkit.view.CallActivity",
+      "com.weaver.app.imkit.utils.PermissionUtils$PermissionActivity",
+      "com.weaver.app.imkit.CameraActivity",
+      "com.weaver.app.imkit.QuickPreviewActivity",
+      "com.weaver.app.imkit.ContainerActivity",
+      "com.weaver.app.imkit.TextPreviewActivity",
+      "com.weaver.app.imkit.ui.GroupManageActivity",
+      "com.weaver.app.imkit.ExpressionShowActivity",
+      "com.weaver.app.imkit.ExpressionManagerActivity",
+      "com.weaver.app.imkit.ui.GroupSearchEnableActivity",
+      "com.weaver.app.imkit.ui.GroupMemberLimitActivity",
+      "com.weaver.app.imkit.ui.GroupChatRecordLimitActivity",
+      "com.weaver.app.imkit.VoiceToTextActivity",
+      "com.weaver.app.businesskit.module.message.ui.SelectImBgActivity",
+      "com.weaver.app.imkit.ui.RichTextActivity",
+      "com.weaver.app.imagepreview.view.ImagePreviewActivity",
+      "com.weaver.app.imagepreview.view.ItRecognitionActivity",
+      "com.baidu.idl.face.platform.activity.BaiduLivenessActivity",
+      "com.baidu.idl.face.platform.activity.BaiduFaceDetectActivity",
+      "com.weaver.maplocation.activity.WeaverLocationActivity",
+      "com.weaver.maplocation.selectlocation.activity.ActivityMapMainIndex",
+      "com.weaver.maplocation.activity.LocationContainActivity",
+      "com.weaver.scan.ScanningActivity",
+      "com.weaver.scan.ScanByHwBitmapActivity",
+      "com.weaver.scan.multiscan.CommonActivity",
+      "mlkitscanner.ui.ScanPreviewActivity",
+      "com.weaver.scan.wcqrcode.WCQRCodeCaptureActivity",
+      "com.weaver.library.mlkitface.ui.FaceDetectActivity",
+      "com.weaver.library.mlkitface.ui.FaceLiveNessActivity",
+      "com.weaver.app.googlelocation.api.activity.GoogleContainActivity",
+      "com.weaver.app.basekit.base.PlaceholderActivity",
+      "com.weaver.app.basekit.base.HwMacWindowTransActivity",
+      "com.samuel.videomeetingjitsi.videocall.JitsiMeetActivity",
+      "com.samuel.videomeetingjitsi.autoservice.MainActivity",
+      "com.xiaomi.mipush.sdk.NotificationClickedActivity",
+      "com.weaver.app.thirdlogin.TestLoginActivity",
+      "com.weaver.teams.wxapi.WXEntryActivity",
+      "com.weaver.emobile10.wxapi.WXEntryActivity",
+      "com.weaver.emb10.wxapi.WXEntryActivity",
+      "com.weaver.teems.wxapi.WXEntryActivity",
+      "com.weaver.weapp.wxapi.WXEntryActivity",
+      "com.tencent.tauth.AuthActivity",
+      "com.tencent.connect.common.AssistActivity",
+      "com.sina.weibo.sdk.component.WeiboSdkBrowser",
+      "com.cmic.gen.sdk.view.GenLoginAuthActivity",
+      "com.weaver.app.util.test.TestDialogActivity",
+      "com.weaver.app.util.takePhoto.TakePhotoActivity",
+      "com.readystatesoftware.chuck.internal.ui.MainActivity",
+      "com.readystatesoftware.chuck.internal.ui.TransactionActivity",
+      "org.jitsi.meet.sdk.JitsiMeetActivity",
+      "com.google.android.libraries.places.widget.AutocompleteActivity",
+      "com.google.android.gms.auth.api.signin.internal.SignInHubActivity",
+      "com.google.android.gms.common.api.GoogleApiActivity",
+      "com.tapadoo.android.MockActivity",
+      "com.blankj.utilcode.util.UtilsTransActivity4MainProcess",
+      "com.blankj.utilcode.util.UtilsTransActivity",
+      "com.qysbluetoothseal.sdk.ui.QYSSealHandlerFinishActivity",
+      "com.qysbluetoothseal.sdk.ui.zhangin.QYSZhanginGridPreviewActivity",
+      "com.qysbluetoothseal.sdk.ui.zhangin.QYSZhanginSealUseActivity",
+      "com.qysbluetoothseal.sdk.ui.zhangin.QYSSealManagerActivity",
+      "com.qysbluetoothseal.sdk.ui.QYSWebviewActivity",
+      "com.qysbluetoothseal.sdk.ui.QYSBluetoothSealActivity",
+      "com.qysbluetoothseal.sdk.ui.QYSPhotoPreviewActivity",
+      "com.qysbluetoothseal.sdk.ui.huilang.QYSHuiLangSealUseActivity",
+      "com.qiyuesuo.sdk.mobilecert.ui.QCommonWebView",
+      "com.qiyuesuo.sdk.mobilecert.ui.QMobileCertActiviActivity",
+      "com.qiyuesuo.sdk.mobilecert.ui.QMobileCertDetailActivity",
+      "com.qiyuesuo.sdk.mobilecert.ui.QysCertHelpActivity",
+      "com.qiyuesuo.sdk.mobilecert.ui.QMobileCertPwdSettingActivity",
+      "com.qiyuesuo.sdk.mobilecert.ui.QMobileCertManagerActivity",
+      "com.qiyuesuo.sdk.mobilecert.ui.QMobileCertSignActivity",
+      "com.qiyuesuo.sdk.mobilecert.ui.QMobileCertThirdLoginActivity",
+      "com.qiyuesuo.sdk.mobilecert.ui.QMobileCertArithmeticActivity",
+      "com.qiyuesuo.sdk.mobilecert.ui.QMobileReactiviTransparentActivity",
+      "com.huawei.hms.support.api.push.TransActivity",
+      "com.huawei.hms.hmsscankit.ScanKitActivity",
+      "io.agora.rtc2.extensions.MediaProjectionMgr$LocalScreenCaptureAssistantActivity",
+      "com.huawei.hms.activity.BridgeActivity",
+      "com.huawei.hms.activity.EnableServiceActivity"
+    ],
+    "service": [
+      "com.weaver.app.businesskit.service.HideService",
+      "com.weaver.app.businesskit.task.TaskService",
+      "com.tencent.smtt.export.external.DexClassLoaderProviderService",
+      "com.zlw.main.recorderlib.recorder.RecordService",
+      "com.huawei.hwmconf.sdk.ScreenRecorderService",
+      "com.weaver.app.businesskit.service.SilentDownloadService",
+      "com.inuker.bluetooth.library.BluetoothService",
+      "com.google.android.gms.auth.api.signin.RevocationBoundService",
+      "com.weaver.app.callkit.CallService",
+      "com.weaver.app.callkit.CallSoundService",
+      "com.weaver.app.callkit.CallVoipService",
+      "com.amap.api.location.APSService",
+      "com.baidu.location.f",
+      "org.jitsi.meet.sdk.ConnectionService",
+      "com.weaver.app.huawei.push.huawei.HuaweiPushService",
+      "com.weaver.app.honor.push.honor.MyHonorMsgService",
+      "com.heytap.msp.push.service.CompatibleDataMessageCallbackService",
+      "com.heytap.msp.push.service.DataMessageCallbackService",
+      "com.weaver.app.oppopush.CallkitPushMessageService",
+      "com.vivo.push.sdk.service.CommandClientService",
+      "com.weaver.app.imlib.ipc.WeaverService",
+      "com.weaver.app.util.downloadmanager.service.DownloadService",
+      "com.readystatesoftware.chuck.internal.support.ClearTransactionsService",
+      "org.jitsi.meet.sdk.JitsiMeetOngoingConferenceService",
+      "com.oney.WebRTCModule.MediaProjectionService",
+      "androidx.camera.core.impl.MetadataHolderService",
+      "com.google.mlkit.common.internal.MlKitComponentDiscoveryService",
+      "androidx.room.MultiInstanceInvalidationService",
+      "com.blankj.utilcode.util.MessengerUtils$ServerService",
+      "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery",
+      "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService",
+      "com.liulishuo.filedownloader.services.FileDownloadService$SharedMainProcessService",
+      "com.liulishuo.filedownloader.services.FileDownloadService$SeparateProcessService",
+      "com.ble.ble.BleService",
+      "com.xiaomi.push.service.XMPushService",
+      "com.xiaomi.push.service.XMJobService",
+      "com.xiaomi.mipush.sdk.PushMessageHandler",
+      "com.xiaomi.mipush.sdk.MessageHandleService",
+      "com.huawei.hms.support.api.push.service.HmsMsgService",
+      "com.heytap.msp.push.service.DataMessageReceivingService",
+      "io.agora.rtc2.extensions.MediaProjectionMgr$LocalScreenSharingService",
+      "com.huawei.agconnect.core.ServiceDiscovery"
+    ],
+    "receiver": [
+      "com.huawei.hms.support.api.push.PushMsgReceiver",
+      "com.huawei.hms.support.api.push.PushReceiver",
+      "com.weaver.app.businesskit.widget.WeAppWidget",
+      "com.weaver.app.businesskit.widget.WeAppWebWidget",
+      "com.weaver.app.xiaomi.push.xiaomi.XiaoMiMessageReceiver",
+      "com.weaver.app.vivopush.PushMessageReceiverImpl",
+      "com.weaver.app.util.notification.util.NotificationBroadcastReceiver",
+      "androidx.profileinstaller.ProfileInstallReceiver",
+      "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
+      "com.xiaomi.push.service.receivers.PingReceiver"
+    ],
+    "provider": [
+      "androidx.core.content.FileProvider",
+      "com.weaver.app.businesskit.module.message.IMFileProvider",
+      "androidx.core.content.FileProvider",
+      "androidx.core.content.FileProvider",
+      "androidx.core.content.FileProvider",
+      "androidx.core.content.FileProvider",
+      "com.tencent.smtt.utils.FileProvider",
+      "com.weaver.app.businesskit.picture.PictureFileProvider",
+      "com.weaver.app.silicompressorr.provider.GenericFileProvider",
+      "com.readystatesoftware.chuck.internal.data.ChuckContentProvider",
+      "com.reactnativecommunity.webview.RNCWebViewFileProvider",
+      "androidx.startup.InitializationProvider",
+      "com.oblador.performance.StartTimeProvider",
+      "com.google.mlkit.common.internal.MlKitInitProvider",
+      "com.blankj.utilcode.util.UtilsFileProvider",
+      "razerdp.basepopup.BasePopupInitializer",
+      "com.huawei.hms.support.api.push.PushProvider",
+      "com.huawei.hms.aaid.InitProvider",
+      "com.huawei.hms.mlsdk.common.provider.MLInitializerProvider",
+      "com.huawei.agconnect.core.provider.AGConnectInitializeProvider"
+    ]
+  },
+  "own_class_prefixes": {
+    "com/weaver/app/businesskit": 5093,
+    "com/weaver/app/imlib": 2941,
+    "com/weaver/app/imkit": 2300,
+    "com/weaver/app/util": 964,
+    "com/weaver/app/web": 495,
+    "com/weaver/app/widget": 345,
+    "com/weaver/app/callkit": 239,
+    "com/weaver/app/businesslib": 193,
+    "com/weaver/app/imagepreview": 159,
+    "com/weaver/app/network": 120,
+    "com/weaver/app/basekit": 89,
+    "com/weaver/app/handwrite": 45,
+    "com/weaver/app/glide": 42,
+    "com/weaver/app/iflytek": 41,
+    "com/weaver/app/subscaleview": 33,
+    "com/weaver/app/thirdlogin": 29,
+    "com/weaver/app/selecttextlibrary": 29,
+    "com/weaver/app/silicompressorr": 24
+  },
+  "frameworks": {
+    "react_native": {
+      "classes_prefix": "com/facebook/react",
+      "count": 1392,
+      "bundle": "assets/index.android.bundle (10,573,697 B, plain JS, header __BUNDLE_START_TIME__)"
+    },
+    "embedded_react_web": {
+      "path": "assets/react/",
+      "files": [
+        "index.html",
+        "main.cc96a788.js (1,837,693 B)",
+        "jem.js (105,510 B)",
+        "static/css/main...css",
+        "static/js/600...chunk.js"
+      ],
+      "note": "内置 React 构建的 Web 资源（含 em_mark_down 与 emoji 资源），用途推断为 IM 富文本/表情 WebView"
+    },
+    "native_web": "com/weaver/app/web (WebViewActivity/WebViewFragment + addJavascriptInterface)",
+    "osgi": {
+      "evidence": "APK 根目录含 OSGI-OPT(579)/aQute(84)/org.osgi 类包",
+      "note": "推测为内嵌 OSGi 运行时/模块化容器（未验证具体用途）"
+    }
+  },
+  "third_party_sdks": {
+    "amap": "com/amap/api 1408 + libAMapSDK_MAP_v10_0_900/v9_8_3 (36MB)",
+    "tencent_map": "com/tencent/mapsdk 1301 + assets/tencentmap",
+    "agora_rtc": "io/agora 459+388 + libagora-rtc-sdk(28MB)+extensions",
+    "baidu": "libbaiduprotect_sdk/libbaiduface/libbarhopper + models_bundled(人脸/tflite)",
+    "push": "huawei hms(xiaomi/vivo/oppo/honor push classes + :pushservice)",
+    "alipay": "com/alipay/sdk 316",
+    "firebase/mlkit": "com/google/firebase 3913, google/android 9902, mlkit barcode models",
+    "camera": "androidx/camera 970",
+    "pdf": "org/bouncycastle 1445 / com/itextpdf 801",
+    "other": "com/qysbluetoothseal 553, com/giphy 522, io/noties/markwon 424, com/airbnb/lottie 298, com/dropbox/core 4856, cn/hutool 1371, com/alibaba/fastjson 281, net/fortuna/ical4j 470, libduktape/libEsGmAPI"
+  },
+  "assets_summary": {
+    "total_files": 866,
+    "buckets": {
+      "emoji": 375,
+      "tencentmap": 165,
+      "map_assets": 100,
+      "sounds": 44,
+      "react": 18,
+      "map_custom": 16,
+      "models_bundled": 14,
+      "mlkit_barcode_models": 3
+    }
+  },
+  "permissions_count_lines": 96,
+  "verification_legend": {
+    "observed": "命令输出/真机抓取",
+    "inferred": "由观察推断",
+    "unverified": "未验证",
+    "unknown": "未知"
+  }
+}

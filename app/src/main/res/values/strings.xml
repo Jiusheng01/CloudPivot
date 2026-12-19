@@ -49,4 +49,23 @@
     <string name="server_tip">仅支持 https:// 开头的地址；修改后将重新加载登录页。如需恢复默认，可填写 %1$s</string>
     <string name="action_save">保存并重新加载</string>
     <string name="splash_slogan">企业移动办公客户端</string>
+    <!-- v0.2.0 底部导航与原生页面 -->
+    <string name="tab_home">首页</string>
+    <string name="tab_workbench">工作台</string>
+    <string name="tab_todo">待办</string>
+    <string name="tab_contacts">通讯录</string>
+    <string name="tab_me">我的</string>
+    <string name="contacts_placeholder_desc">当前版本尚未开放通讯录。\n云枢移动端 H5 未提供独立的通讯录页面，后续版本将基于云枢组织架构接口提供部门树与同事搜索。</string>
+    <string name="contacts_placeholder_status">状态：未开放（规划于 v0.5.0）</string>
+    <string name="profile_session_label">当前会话</string>
+    <string name="profile_session_desc">登录与业务数据均由云枢服务端管理，客户端不保存账号密码。</string>
+    <string name="profile_session_checking">检测中…</string>
+    <string name="profile_session_logged_out">未登录（当前显示云枢登录页）</string>
+    <string name="profile_session_logged_in">已进入云枢（会话由服务端校验）</string>
+    <string name="about_title_full">关于全链办公</string>
+    <string name="profile_server_prefix">服务器：%1$s</string>
+    <string name="profile_version_fmt">全链办公 v%1$s（%2$d）· 云枢移动端</string>
+    <string name="cache_cleared">缓存已清除</string>
+    <string name="logout_done">已清除登录会话，请重新登录</string>
+    <string name="logout_confirm_title">退出登录</string>
 </resources>
