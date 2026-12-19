@@ -113,3 +113,32 @@
   - 实扫（本地展示二维码，真机对准扫描）：普通文本 `HELLO-QUANLIAN-2026` 被拦截提示不可信（`real-57`）；`https://example.com/quanlian-scan-test` 被拦截不跳转（`real-58`）；`https://zc.quanlianbao.cn/mobile/?from=scan-test` 日志 `scan result accepted, loading trusted host=zc.quanlianbao.cn` 并加载登录页（`real-59`）；噪点无效码不误识别、页面保持（`real-60`）；随后切换可信 URL `https://zc.quanlianbao.cn/mobile/` 连续扫码成功（`real-61`）；全程无 FATAL/ANR。
 - 文档与交付：README、PROGRESS、开发日志、测试报告（第 12 节）、`release/` 更新说明/安装说明/已知问题/version-info/SHA256SUMS 同步；证据 `evidence/screenshots/real-42/43/55~63-v013-*.png`、`evidence/logs/scan-v013-logcat.txt`、`evidence/qr-test/`（测试二维码与展示页）。
 - 遗留：B-01 有效测试账号未提供，登录与业务流程测试仍 BLOCKED；测试后已恢复设备旋转设置并关闭测试浏览器窗口与本地服务。
+
+### 阶段二十一：v0.2.0 原生多标签框架（2026-12-19 14:15~16:40 GMT+8）——后被回退
+- 实现：原生底部 5 标签（首页/工作台/待办/通讯录/我的）、多标签 WebView（`MainTab`、`ui/WebTabPage`、`view_tab_*.xml`、5 个导航图标）、通讯录未开放占位页、原生「我的」、退出登录联动全标签重置、过期登录页自动重载、返回栈；会话清理 `RESULT_SESSION_CLEARED`。
+- 构建：`release/cloudpivot-mobile-v0.2.0.apk`（5,010,765 B，SHA256 `10bf50c0…af1fc9d7`，0.2.0/5，同证书 v2）。
+- 真机：覆盖安装、启动登录页、5 标签、工作台/待办标签加载（未登录跳登录页）、通讯录占位、我的、设置、清缓存、退出登录→状态刷新→回登录页、返回键回首页；无崩溃。
+- 研究：eTeams 静态分析（217 MB、11 dex、116 `.so`、RN 1,392 类）与体验采集；云枢移动端研究（40 路由/370 接口）；对照矩阵、架构设计、需求、路线图、审计 7 份。
+- 遗留：B-01 未解除；登录后业务 BLOCKED。文档同步与 Git 提交未完成，随后用户要求"暂停"。
+
+### 阶段二十二：方向纠偏（接口能力验证优先）+ v0.2.1 回退与交付（2026-12-19 17:00~23:00 GMT+8）
+- 用户指令：停止在 v0.2.0 双导航上继续堆原生页面；原则"eTeams 决定体验参考方向，云枢决定实际功能范围，真实接口验证决定是否进入开发"；先验证接口再决定入口；优先解决真实登录；通讯录专项；建立 L0~L5 档案与功能可行性矩阵；重设计导航；修复登录状态与双导航。
+- 保护成果：`git checkout -b backup/v0.2.0-snapshot` 提交 `598228e`（v0.2.0 代码+研究+证据），master 快进合并后保持在 master 工作；不回退历史、不删除研究文档。
+- 登录：不尝试历史无效密码；请用户在真机 APP 内手动登录（正式版一次、debug 验证包一次）→ 用户确认为手动登录成功。判定以 `info_login` `errcode=0`、`admin=false` 为准。
+- 回退：`git checkout 53c6d71 -- MainActivity.kt SettingsActivity.kt activity_main.xml strings.xml`，删除 v0.2.0 专有文件（`MainTab.kt`、`ui/WebTabPage.kt`、5 个导航图标、`bg_pill.xml`、`nav_item.xml`、`view_tab_*.xml`、`menu_bottom_nav.xml`）；移植最小修复：`SettingsActivity.RESULT_SESSION_CLEARED=100` + `MainActivity.settingsLauncher`（清历史/缓存+重载入口）。
+- 版本：`gradle.properties` 0.2.1/6；debug 构建 `resValue app_name="全链办公·验证"`（`com.quanlian.office.debug`）。
+- 构建：r1 `3a31aa19…`（4,989,609 B）→ 补清会话联动后 r2 `release/cloudpivot-mobile-v0.2.1.apk`（4,990,105 B，SHA256 `cdcf930daf92e264dd70907c415d2f526362872275ffa9c412000abd18013c71`）；debug 验证包 `evidence/api-validation/cloudpivot-mobile-v0.2.1-debug-validation.apk`（不发布）。
+- 探针：无凭据 HTTP 探针（`http-probes.json`/`http-probes-2.json`）：`/user/public/getKey`、`/user/public/relatedcorp/all_corp_info` 200；`/api/*` 无/无效 token 401；部分 `/mobile/config.js`、`/api/organization/*` 超时（记录为 timeout≠不存在）。
+- H5 静态扫描：1110 个 chunk 路径引用与调用名（`mobile_chunk_path_refs.json`、`mobile_call_name_scan.json`）→ L1/L2 证据。
+- 实时只读验证（cdp）：`adb forward tcp:9223 localabstract:webview_devtools_remote_<pid>`；`live_validate.mjs` 在页面上下文 `fetch` 只读 GET，token 仅内存读取组头；输出 status/errcode/errmsg/bytes/结构摘要（不落盘原始响应）；4 波 `wave1~4_input.json` → `live-session-wave1~4.json`。
+  - 首波大量 404 → 定位实际 URL 为 `/api` + 模块路径（`/api/api/...`）；修正后重跑成功。
+  - `list_apps`/`list_app_groups`/`list_recent_bizModel` 缺 `isMobile` 10005；`favorites/list_favorites_app` 缺 `isMobile` 50000；补齐后成功。
+  - `get_dept_info` 需 `deptId`、`get_parent_departments` 需 `departmentId`、`departments` 需 `id`（首测参数名错→10005→改正后成功）。
+  - `favorites/list_recently_used_app` 始终 404（记录不可用）；`get_corp_root_dept_info` 40005；`search_bizModels` 缺 searchKey 10005；`get_participant_tree` 缺 workItemId 10005；`getSelectorRange` 40007/10009。
+  - 结果：27 个接口 L4（普通账号单账号单组织）；L3 5 条。
+- 档案：`gen_catalog.py`（370 模块路径 + 13 auth/组织补充，385 条）→ `apply_live.py` 合并实时结果；`gen_feasibility.py` 生成 33 项功能矩阵（H5_READY 12 / NATIVE_READY 10 / BLOCKED 4 / UNVERIFIED 3 / UNSUPPORTED 4）。
+- 报告：`API-VALIDATION-REPORT.md`、`CONTACTS-FEASIBILITY.md`（结论：暂不开发原生通讯录、不纳入导航、BLOCKED 等 L5）、`AUTH-SESSION-VALIDATION.md`、`ORGANIZATION-ISOLATION-REPORT.md`、`NAVIGATION-REDESIGN.md`。
+- 真机 v0.2.1（Xiaomi 15 / Android 17）：覆盖安装正式版与 debug 验证包；单导航确认（仅 H5 底部 4 标签）；登录后门户首页、应用列表（默认/众创两分组，应用「机械租赁项目管理」）、工具栏菜单、设置页（0.2.1）、返回键；应用详情二级页无 H5 底栏但内容区为空（原因未确认，TD-03）；debug 包设置清除会话→确认→回官方登录页（截图 23）；`logcat -b crash` 无记录。证据 `evidence/device-v0.2.1/`。
+- apk-reverse 复审：v0.2.1（4,990,105 B，925 项，11 自有类，权限/组件同 v0.1.3；相对 v0.1.3 仅 5 项变更；相对 v0.2.0 移除 11 项资源与 2 个类）；复核 dex `evidence/audit/v0.2.1/classes.dex`（r2，SHA256 `457809f6…`）。
+- 文档：架构设计/路线图/需求/对照矩阵/审计 7 份/README/AGENTS/CHANGELOG/PROGRESS/test-report 同步；release 元数据更新（version-info 0.2.1、SHA256SUMS 追加、更新说明/安装说明/已知问题）。
+- 阻塞：L5 多账号/多组织隔离（需第二普通账号+第二组织）；写操作验证（需授权隔离实验应用）；TD-03 二级页空内容；正式版清会话直接复测。

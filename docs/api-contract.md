@@ -1,6 +1,8 @@
 # 接口契约（App 依赖面）
 
 > 本 App 首期不直接调用云枢业务 API（业务请求由官方 H5 同源发出），但客户端的可用性依赖以下接口/资源。验证等级：static_verified（勘察静态分析）/ http_verified（本次实际请求）/ runtime_verified（带有效账号运行验证）/ pending。
+>
+> **2026-12-19 更新**：接口验证已统一为 L0~L5 等级并建立逐条档案，见 `docs/research/api-validation/API-VALIDATION-REPORT.md` 与 `api-validation-results.json`（本文件为 v0.1.x 初始契约，保留作历史）。业务接口实际口径为 `{server}/api` + 模块路径（`/api/api/...`），列表接口多需 `isMobile=true`；未认证统一 401。
 
 ## 1. 直接依赖（客户端与测试脚本）
 

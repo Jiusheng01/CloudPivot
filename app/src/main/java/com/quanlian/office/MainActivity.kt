@@ -4,16 +4,17 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.DownloadManager
 import android.content.ActivityNotFoundException
-import android.content.Context
+import android.content.ClipData
 import android.content.ContentValues
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.os.Environment
 import android.os.Handler
 import android.os.Looper
+import android.os.Environment
 import android.provider.MediaStore
 import android.util.Base64
 import android.util.Log
@@ -29,10 +30,12 @@ import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
-import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import android.widget.FrameLayout
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.ProgressBar
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
@@ -41,56 +44,61 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.view.isVisible
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.google.android.material.appbar.MaterialToolbar
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.button.MaterialButton
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
 import com.quanlian.office.scan.ScanActivity
-import com.quanlian.office.ui.WebTabPage
 import com.quanlian.office.util.AppPrefs
 import com.quanlian.office.util.NetworkMonitor
 import java.io.File
 import java.io.FileOutputStream
 
 /**
- * 主界面（v0.2.0 原生多标签框架）：
- * - 底部导航：首页 / 工作台 / 待办（承载云枢官方移动端 H5 对应路由）+ 通讯录（明确未开放状态）+ 我的（原生个人中心）。
- * - 每个网页标签拥有独立 WebView、加载/错误/重试状态与返回栈；共享同一套 Cookie/WebStorage 会话。
- * - 原生壳能力（文件选择、拍照、下载、blob 桥接、扫码、外链策略、严格 TLS）延续 v0.1.3，不降低安全基线。
- * - 不保存、不伪造任何账号密码或业务数据；所有业务页面与权限均由云枢服务端提供。
+ * 主界面：以 WebView 承载公司云枢移动端 H5（/mobile/），并提供原生文件选择、拍照、
+ * 下载、扫码、设置、错误重试、返回键协调等壳能力。不向网页暴露任何可绕过认证的桥接。
  */
 class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val TAG = "QuanlianOffice"
+        private const val REQ_FILE_CHOOSER = 1001
         private const val MAX_BRIDGE_DOWNLOAD_BYTES = 20 * 1024 * 1024
-        private const val LOAD_TIMEOUT_MS = 25_000L
+        private const val PREFS_LAST_SERVER = "last_server"
     }
 
     private lateinit var toolbar: MaterialToolbar
-    private lateinit var tabContent: FrameLayout
-    private lateinit var bottomNav: BottomNavigationView
+    private lateinit var webView: WebView
+    private lateinit var swipeRefresh: SwipeRefreshLayout
+    private lateinit var progress: ProgressBar
+    private lateinit var loadingView: View
+    private lateinit var errorView: View
+    private lateinit var errorIcon: ImageView
+    private lateinit var errorTitle: TextView
+    private lateinit var errorMessage: TextView
+    private lateinit var retryButton: MaterialButton
+
     private lateinit var networkMonitor: NetworkMonitor
-
-    private val webPages = mutableMapOf<MainTab, WebTabPage>()
-    private val nativeViews = mutableMapOf<MainTab, View>()
-    private var currentTab: MainTab = MainTab.HOME
-    private var lastLoadedBase: String = ""
-    private var lastBackPressTime = 0L
-
-    private val mainHandler = Handler(Looper.getMainLooper())
-
-    private var chooserPage: WebTabPage? = null
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
-    private var pendingChooserParams: WebChromeClient.FileChooserParams? = null
     private var pendingCameraUri: Uri? = null
     private var pendingDownload: (() -> Unit)? = null
+    private var lastLoadedBase: String = ""
+    private var firstPageFinished = false
+    private var lastErrorTime = 0L
+    private var lastBackPressTime = 0L
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val loadTimeoutRunnable = Runnable {
+        // v0.1.1：首屏加载超时兜底（官方 H5 chunk 较大，正常约 8s；25s 仍未完成则提示）
+        if (!firstPageFinished && !isFinishing && !isDestroyed) {
+            showError(getString(R.string.error_load_timeout))
+        }
+    }
 
-    // ---------- ActivityResult 启动器（必须在 onCreate 前/中注册） ----------
+    // ---------- ActivityResult 启动器（必须在 onCreate 中注册） ----------
     private val fileChooserLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val callback = filePathCallback
         filePathCallback = null
-        chooserPage = null
         val uris: Array<Uri>? = when {
             result.resultCode != RESULT_OK -> null
             result.data?.clipData != null -> {
@@ -119,10 +127,12 @@ class MainActivity : AppCompatActivity() {
         if (!content.isNullOrBlank()) handleScanResult(content)
     }
 
+    // 设置页清除会话后，主界面回到登录入口（单 H5 容器，不保留旧页面状态）
     private val settingsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == SettingsActivity.RESULT_SESSION_CLEARED) {
-            resetAndReloadWebPages()
-            updateProfileView()
+            webView.clearHistory()
+            webView.clearCache(false)
+            loadStartPage()
         }
     }
 
@@ -132,236 +142,81 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         bindViews()
         setupToolbar()
-        setupBottomNav()
+        setupWebView()
         setupBackHandler()
         networkMonitor = NetworkMonitor(this, onAvailable = {
             runOnUiThread {
-                val page = activeWebPage()
-                if (page != null && page.errorView.isVisible) retryPage(page)
+                if (errorView.isVisible) retryLoad()
             }
         }, onLost = {})
-        lastLoadedBase = AppPrefs.getServerUrl(this)
-        switchTab(MainTab.HOME, forceReload = true)
+        loadStartPage()
     }
 
     private fun bindViews() {
         toolbar = findViewById(R.id.toolbar)
-        tabContent = findViewById(R.id.tabContent)
-        bottomNav = findViewById(R.id.bottomNav)
+        webView = findViewById(R.id.webView)
+        swipeRefresh = findViewById(R.id.swipeRefresh)
+        swipeRefresh.setColorSchemeResources(R.color.brand_primary)
+        swipeRefresh.setOnRefreshListener {
+            // 下拉刷新：仅在可信域名已登录页面内刷新，避免误刷新外部页面
+            if (errorView.isVisible) {
+                retryLoad()
+            } else {
+                webView.reload()
+                webView.postDelayed({ swipeRefresh.isRefreshing = false }, 1500)
+            }
+        }
+        // 页面滚动到顶部时才允许下拉刷新，避免与 H5 内部滚动冲突
+        webView.setOnScrollChangeListener { _, _, scrollY, _, _ ->
+            swipeRefresh.isEnabled = scrollY <= 0
+        }
+        progress = findViewById(R.id.progress)
+        loadingView = findViewById(R.id.loadingView)
+        errorView = findViewById(R.id.errorView)
+        errorIcon = findViewById(R.id.errorIcon)
+        errorTitle = findViewById(R.id.errorTitle)
+        errorMessage = findViewById(R.id.errorMessage)
+        retryButton = findViewById(R.id.retryButton)
+        retryButton.setOnClickListener { retryLoad() }
     }
 
     private fun setupToolbar() {
         toolbar.setOnMenuItemClickListener { item: MenuItem -> onMenuItem(item) }
-        toolbar.setNavigationOnClickListener {
-            activeWebPage()?.let { page -> if (page.webView.canGoBack()) page.webView.goBack() }
-        }
+        toolbar.setNavigationOnClickListener { if (webView.canGoBack()) webView.goBack() }
     }
 
-    private fun setupBottomNav() {
-        bottomNav.setOnItemSelectedListener { item ->
-            val tab = MainTab.fromMenuId(item.itemId) ?: return@setOnItemSelectedListener false
-            if (tab != currentTab) switchTab(tab)
-            true
-        }
-    }
-
-    // ---------- 标签切换与页面管理 ----------
-    private fun activeWebPage(): WebTabPage? = webPages[currentTab]
-
-    private fun routeUrl(tab: MainTab): String {
-        val base = AppPrefs.startUrl(this)
-        val route = tab.route ?: return base
-        return if (route.isEmpty()) base else base + route
-    }
-
-    private fun switchTab(tab: MainTab, forceReload: Boolean = false) {
-        val previous = currentTab
-        currentTab = tab
-        if (bottomNav.selectedItemId != tab.menuId) bottomNav.selectedItemId = tab.menuId
-        toolbar.title = getString(tab.titleRes)
-        if (previous != tab) webPages[previous]?.webView?.onPause()
-        tabContent.removeAllViews()
-        val view: View = if (tab.isWeb) {
-            val page = ensureWebPage(tab)
-            // 其他标签已进入云枢业务页（说明会话有效），而本标签仍停留在过期登录页时，重新加载目标路由
-            val otherLoggedIn = webPages.any { (key, p) ->
-                key != tab && p.loadStarted && !p.isLoginPage && !p.webView.url.isNullOrBlank()
+    private fun onMenuItem(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_refresh -> {
+                if (errorView.isVisible) retryLoad() else webView.reload()
+                true
             }
-            val staleLogin = page.loadStarted && page.isLoginPage && otherLoggedIn
-            if (!page.loadStarted || forceReload || staleLogin) loadRoute(page)
-            page.webView.onResume()
-            page.root
-        } else {
-            val native = ensureNativeView(tab)
-            if (tab == MainTab.PROFILE) updateProfileView()
-            native
-        }
-        tabContent.addView(
-            view,
-            FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
-        )
-        updateNavigationIcon()
-    }
-
-    private fun ensureWebPage(tab: MainTab): WebTabPage {
-        webPages[tab]?.let { return it }
-        val page = WebTabPage(this, tab)
-        configureWebView(page)
-        webPages[tab] = page
-        return page
-    }
-
-    private fun ensureNativeView(tab: MainTab): View {
-        nativeViews[tab]?.let { return it }
-        val view = when (tab) {
-            MainTab.PROFILE -> layoutInflater.inflate(R.layout.view_tab_profile, null, false).also { bindProfileView(it) }
-            else -> layoutInflater.inflate(R.layout.view_tab_contacts, null, false)
-        }
-        nativeViews[tab] = view
-        return view
-    }
-
-    private fun loadRoute(page: WebTabPage) {
-        page.loadStarted = true
-        page.firstPageFinished = false
-        hideError(page)
-        if (!networkMonitor.isOnline()) {
-            showError(page, getString(R.string.error_network))
-            return
-        }
-        page.webView.loadUrl(routeUrl(page.tab))
-    }
-
-    private fun retryPage(page: WebTabPage) {
-        hideError(page)
-        if (!networkMonitor.isOnline()) {
-            showError(page, getString(R.string.error_network))
-            return
-        }
-        val current = page.webView.url
-        if (current.isNullOrBlank() || current.startsWith("about:")) loadRoute(page) else page.webView.loadUrl(current)
-    }
-
-    private fun showError(page: WebTabPage, message: String) {
-        val now = System.currentTimeMillis()
-        if (now - page.lastErrorTime < 300) return
-        page.lastErrorTime = now
-        page.progress.isVisible = false
-        page.loadingView.isVisible = false
-        page.errorView.isVisible = true
-        page.errorTitle.setText(R.string.error_title)
-        page.errorMessage.text = message
-        page.errorIcon.setImageResource(if (!networkMonitor.isOnline()) R.drawable.ic_cloud_off else R.drawable.ic_error_outline)
-    }
-
-    private fun hideError(page: WebTabPage) {
-        page.errorView.isVisible = false
-        page.loadingView.isVisible = false
-    }
-
-    private fun updateNavigationIcon() {
-        val page = activeWebPage()
-        val canBack = page != null && page.webView.canGoBack()
-        if (canBack) toolbar.setNavigationIcon(R.drawable.ic_arrow_back) else toolbar.navigationIcon = null
-    }
-
-    private fun updateSessionFromUrl(page: WebTabPage, url: String?) {
-        if (url.isNullOrBlank()) return
-        val host = try {
-            Uri.parse(url).host
-        } catch (e: Exception) {
-            null
-        }
-        if (!AppPrefs.isTrustedHost(this, host)) return
-        page.isLoginPage = url.contains("/login", ignoreCase = true)
-        if (currentTab == MainTab.PROFILE) updateProfileView()
-    }
-
-    /** 会话状态推断（仅用于“我的”页展示，不作为任何权限依据）：任一标签进入非登录的云枢页面即视为已进入会话。 */
-    private fun inferSessionState(): Boolean? {
-        val pages = webPages.values
-        if (pages.isEmpty()) return null
-        val loaded = pages.filter { it.loadStarted && !it.webView.url.isNullOrBlank() }
-        if (loaded.isNotEmpty()) return loaded.any { !it.isLoginPage }
-        // 无已加载页面时：被重置为登录页（如刚退出登录）视为未登录，否则尚未检测
-        return if (pages.any { it.isLoginPage }) false else null
-    }
-
-    private fun resetAndReloadWebPages() {
-        webPages.values.forEach { page ->
-            page.loadStarted = false
-            page.firstPageFinished = false
-            page.isLoginPage = true
-            hideError(page)
-        }
-        val page = webPages[currentTab]
-        if (page != null) loadRoute(page)
-    }
-
-    // ---------- 原生“我的”页 ----------
-    private fun bindProfileView(view: View) {
-        view.findViewById<View>(R.id.rowSettings).setOnClickListener {
-            settingsLauncher.launch(Intent(this, SettingsActivity::class.java))
-        }
-        view.findViewById<View>(R.id.rowAbout).setOnClickListener {
-            startActivity(Intent(this, AboutActivity::class.java))
-        }
-        view.findViewById<View>(R.id.rowClearCache).setOnClickListener { clearAllCaches() }
-        view.findViewById<View>(R.id.rowLogout).setOnClickListener { confirmLogout() }
-    }
-
-    private fun updateProfileView() {
-        val view = nativeViews[MainTab.PROFILE] ?: return
-        view.findViewById<android.widget.TextView>(R.id.profileServer).text =
-            getString(R.string.profile_server_prefix, AppPrefs.getServerUrl(this))
-        val sessionText = when (inferSessionState()) {
-            true -> R.string.profile_session_logged_in
-            false -> R.string.profile_session_logged_out
-            null -> R.string.profile_session_checking
-        }
-        view.findViewById<android.widget.TextView>(R.id.profileSession).setText(sessionText)
-        view.findViewById<android.widget.TextView>(R.id.profileVersion).text =
-            getString(R.string.profile_version_fmt, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)
-    }
-
-    private fun clearAllCaches() {
-        try {
-            WebView(this).clearCache(true)
-            cacheDir?.listFiles()?.forEach { it.deleteRecursively() }
-        } catch (e: Exception) {
-            Log.w(TAG, "clear cache failed", e)
-        }
-        Toast.makeText(this, R.string.cache_cleared, Toast.LENGTH_SHORT).show()
-    }
-
-    private fun confirmLogout() {
-        AlertDialog.Builder(this)
-            .setTitle(R.string.logout_confirm_title)
-            .setMessage(R.string.clear_cookies_confirm)
-            .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(R.string.confirm) { _, _ ->
-                clearSession()
-                Toast.makeText(this, R.string.logout_done, Toast.LENGTH_SHORT).show()
+            R.id.action_scan -> {
+                val options = ScanOptions()
+                    .setDesiredBarcodeFormats(ScanOptions.ALL_CODE_TYPES)
+                    .setCaptureActivity(ScanActivity::class.java)
+                    .setPrompt(getString(R.string.scan_hint))
+                    .setBeepEnabled(false)
+                    .setOrientationLocked(false)
+                    .addExtra("SHOW_MISSING_CAMERA_PERMISSION_DIALOG", true)
+                    .addExtra("MISSING_CAMERA_PERMISSION_DIALOG_MESSAGE", getString(R.string.scan_camera_permission_message))
+                scanLauncher.launch(options)
+                true
             }
-            .show()
-    }
-
-    private fun clearSession() {
-        try {
-            CookieManager.getInstance().removeAllCookies(null)
-            CookieManager.getInstance().flush()
-            WebStorage.getInstance().deleteAllData()
-        } catch (e: Exception) {
-            Log.w(TAG, "clear session failed", e)
+            R.id.action_settings -> {
+                settingsLauncher.launch(Intent(this, SettingsActivity::class.java))
+                true
+            }
+            R.id.action_about -> {
+                startActivity(Intent(this, AboutActivity::class.java))
+                true
+            }
+            else -> false
         }
-        resetAndReloadWebPages()
-        updateProfileView()
     }
 
-    // ---------- WebView 配置（逐标签） ----------
     @SuppressLint("SetJavaScriptEnabled")
-    private fun configureWebView(page: WebTabPage) {
-        val webView = page.webView
+    private fun setupWebView() {
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
         val settings: WebSettings = webView.settings
         settings.javaScriptEnabled = true
@@ -387,83 +242,55 @@ class MainActivity : AppCompatActivity() {
             setAcceptThirdPartyCookies(webView, false)
         }
 
-        page.swipeRefresh.setColorSchemeResources(R.color.brand_primary)
-        page.swipeRefresh.setOnRefreshListener {
-            if (page.errorView.isVisible) {
-                retryPage(page)
-            } else {
-                webView.reload()
-                page.swipeRefresh.postDelayed({ page.swipeRefresh.isRefreshing = false }, 1500)
-            }
-        }
-        webView.setOnScrollChangeListener { _, _, scrollY, _, _ ->
-            page.swipeRefresh.isEnabled = scrollY <= 0
-        }
-        page.retryButton.setOnClickListener { retryPage(page) }
-
-        webView.addJavascriptInterface(DownloadBridge(page), "QuanlianDownload")
+        webView.addJavascriptInterface(DownloadBridge(), "QuanlianDownload")
         webView.setDownloadListener { url, userAgent, contentDisposition, mimeType, _ ->
             handleDownload(url, userAgent, contentDisposition, mimeType)
         }
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                return handleUri(page, request.url)
+                return handleUri(request.url)
             }
 
             override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
                 super.onPageStarted(view, url, favicon)
-                if (!page.firstPageFinished) {
-                    page.loadingView.isVisible = true
-                    page.loadingText.setText(R.string.loading)
-                    page.timeoutRunnable?.let { mainHandler.removeCallbacks(it) }
-                    val timeout = Runnable {
-                        if (!page.firstPageFinished && page.tab == currentTab) {
-                            showError(page, getString(R.string.error_load_timeout))
-                        }
-                    }
-                    page.timeoutRunnable = timeout
-                    mainHandler.postDelayed(timeout, LOAD_TIMEOUT_MS)
+                if (!firstPageFinished) {
+                    loadingView.isVisible = true
+                    loadingText().text = getString(R.string.loading)
+                    mainHandler.postDelayed(loadTimeoutRunnable, 25_000)
                 }
-                page.progress.isVisible = true
+                progress.isVisible = true
             }
 
             override fun onPageFinished(view: WebView, url: String?) {
                 super.onPageFinished(view, url)
-                page.firstPageFinished = true
-                page.timeoutRunnable?.let { mainHandler.removeCallbacks(it) }
-                page.loadingView.isVisible = false
-                page.progress.isVisible = false
-                page.swipeRefresh.isRefreshing = false
-                updateSessionFromUrl(page, url)
-                if (page.tab == currentTab) updateNavigationIcon()
+                firstPageFinished = true
+                mainHandler.removeCallbacks(loadTimeoutRunnable)
+                loadingView.isVisible = false
+                progress.isVisible = false
+                swipeRefresh.isRefreshing = false
+                updateToolbar()
                 injectWebViewCompatShim(view)
                 injectBlobDownloadShim(view)
-            }
-
-            override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) {
-                super.doUpdateVisitedHistory(view, url, isReload)
-                updateSessionFromUrl(page, url)
-                if (page.tab == currentTab) updateNavigationIcon()
             }
 
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
                 super.onReceivedError(view, request, error)
                 if (request.isForMainFrame) {
-                    showError(page, getString(R.string.error_generic) + "\n" + getString(R.string.error_detail, error.description?.toString() ?: ""))
+                    showError(getString(R.string.error_generic) + "\n" + getString(R.string.error_detail, error.description?.toString() ?: ""))
                 }
             }
 
             override fun onReceivedHttpError(view: WebView, request: WebResourceRequest, errorResponse: WebResourceResponse) {
                 super.onReceivedHttpError(view, request, errorResponse)
                 if (request.isForMainFrame && errorResponse.statusCode >= 500) {
-                    showError(page, getString(R.string.error_generic) + "\nHTTP " + errorResponse.statusCode)
+                    showError(getString(R.string.error_generic) + "\nHTTP " + errorResponse.statusCode)
                 }
             }
 
             override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, error: android.net.http.SslError) {
                 // 严格证书校验：任何证书异常都终止加载，不做 bypass。
                 handler.cancel()
-                showError(page, getString(R.string.error_detail, "SSL 证书校验失败"))
+                showError(getString(R.string.error_detail, "SSL 证书校验失败"))
             }
 
             override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
@@ -475,14 +302,17 @@ class MainActivity : AppCompatActivity() {
         }
         webView.webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView, newProgress: Int) {
-                page.progress.progress = newProgress
-                if (newProgress >= 100) page.progress.isVisible = false
+                progress.progress = newProgress
+                if (newProgress >= 100) progress.isVisible = false
+            }
+
+            override fun onReceivedTitle(view: WebView, title: String?) {
+                if (!title.isNullOrBlank()) toolbar.title = title else toolbar.title = getString(R.string.app_name)
             }
 
             override fun onShowFileChooser(webView: WebView, filePathCallback: ValueCallback<Array<Uri>>, fileChooserParams: FileChooserParams): Boolean {
                 this@MainActivity.filePathCallback?.onReceiveValue(null)
                 this@MainActivity.filePathCallback = filePathCallback
-                chooserPage = page
                 pendingChooserParams = fileChooserParams
                 val hasCamera = ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
                 if (!hasCamera) {
@@ -498,7 +328,9 @@ class MainActivity : AppCompatActivity() {
                 val trusted = AppPrefs.isTrustedHost(this@MainActivity, host)
                 val cameraGranted = ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
                 if (trusted && cameraGranted) {
-                    val allowed = request.resources.filter { it == android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE }.toTypedArray()
+                    val allowed = request.resources.filter {
+                        it == android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE
+                    }.toTypedArray()
                     if (allowed.isNotEmpty()) request.grant(allowed) else request.deny()
                 } else {
                     request.deny()
@@ -507,13 +339,20 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private var pendingChooserParams: WebChromeClient.FileChooserParams? = null
+
+    private fun loadingText(): TextView = findViewById(R.id.loadingText)
+
     private fun launchFileChooser(cameraAllowed: Boolean) {
-        if (chooserPage == null) return
         val params = pendingChooserParams
         val mimeTypes = params?.acceptTypes?.filter { it.isNotBlank() } ?: emptyList()
         val content = Intent(Intent.ACTION_GET_CONTENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
-            type = "*/*"
+            type = when {
+                mimeTypes.isEmpty() -> "*/*"
+                mimeTypes.any { it == "*/*" } -> "*/*"
+                else -> "*/*"
+            }
             if (mimeTypes.isNotEmpty() && mimeTypes.none { it == "*/*" }) {
                 putExtra(Intent.EXTRA_MIME_TYPES, mimeTypes.toTypedArray())
             }
@@ -543,13 +382,12 @@ class MainActivity : AppCompatActivity() {
         } catch (e: ActivityNotFoundException) {
             filePathCallback?.onReceiveValue(null)
             filePathCallback = null
-            chooserPage = null
         }
     }
 
     // ---------- URL 处理与安全边界 ----------
     /** @return true 表示由本方法处理（不交给 WebView 加载）。 */
-    private fun handleUri(page: WebTabPage, uri: Uri): Boolean {
+    private fun handleUri(uri: Uri): Boolean {
         val scheme = uri.scheme?.lowercase() ?: return true
         return when (scheme) {
             "https" -> {
@@ -564,7 +402,7 @@ class MainActivity : AppCompatActivity() {
                 // 禁止明文 HTTP：可信域名升级为 HTTPS 重新加载；其他域名不加载
                 if (AppPrefs.isTrustedHost(this, uri.host)) {
                     val upgraded = uri.buildUpon().scheme("https").build()
-                    page.webView.loadUrl(upgraded.toString())
+                    webView.loadUrl(upgraded.toString())
                 } else {
                     Toast.makeText(this, R.string.error_generic, Toast.LENGTH_SHORT).show()
                 }
@@ -576,7 +414,7 @@ class MainActivity : AppCompatActivity() {
             }
             "intent", "file", "content", "javascript", "data", "blob" -> true // 一律拦截
             else -> {
-                // 第三方 App scheme（如 weixin://、dingtalk://）尝试交给系统处理
+                // 第三方 App scheme（如 weixin://、dingtalk://、alipays://）尝试交给系统处理
                 openExternal(uri)
                 true
             }
@@ -591,29 +429,13 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun launchScan() {
-        val options = ScanOptions()
-            .setDesiredBarcodeFormats(ScanOptions.ALL_CODE_TYPES)
-            .setCaptureActivity(ScanActivity::class.java)
-            .setPrompt(getString(R.string.scan_hint))
-            .setBeepEnabled(false)
-            .setOrientationLocked(false)
-            .addExtra("SHOW_MISSING_CAMERA_PERMISSION_DIALOG", true)
-            .addExtra("MISSING_CAMERA_PERMISSION_DIALOG_MESSAGE", getString(R.string.scan_camera_permission_message))
-        scanLauncher.launch(options)
-    }
-
     private fun handleScanResult(content: String) {
-        val page = activeWebPage() ?: run {
-            switchTab(MainTab.HOME)
-            webPages[MainTab.HOME]
-        } ?: return
         val uri = try { Uri.parse(content) } catch (e: Exception) { null }
         val scheme = uri?.scheme?.lowercase()
         if (uri != null && (scheme == "https" || scheme == "http") && AppPrefs.isTrustedHost(this, uri.host)) {
             val target = if (scheme == "http") uri.buildUpon().scheme("https").build() else uri
             Log.i(TAG, "scan result accepted, loading trusted host=" + uri.host)
-            page.webView.loadUrl(target.toString())
+            webView.loadUrl(target.toString())
         } else {
             Log.i(TAG, "scan result rejected: untrusted or non-http(s) content")
             AlertDialog.Builder(this)
@@ -655,8 +477,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
-        ) {
+            ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
             pendingDownload = action
             storagePermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
         } else {
@@ -666,14 +487,14 @@ class MainActivity : AppCompatActivity() {
 
     /**
      * 仅暴露“保存用户主动触发的 blob 下载”能力，不提供任何读取/执行/认证相关方法。
-     * 调用前校验发起页面域名必须为可信域名，并限制单文件大小。
+     * 调用前校验当前页面域名必须为可信域名，并限制单文件大小。
      */
-    private inner class DownloadBridge(private val page: WebTabPage) {
+    private inner class DownloadBridge {
         @JavascriptInterface
         fun saveBase64(fileName: String, mimeType: String, base64: String) {
             runOnUiThread {
                 try {
-                    val host = Uri.parse(page.webView.url ?: "").host
+                    val host = Uri.parse(webView.url ?: "").host
                     if (!AppPrefs.isTrustedHost(this@MainActivity, host)) return@runOnUiThread
                     val bytes = Base64.decode(base64, Base64.DEFAULT)
                     if (bytes.size > MAX_BRIDGE_DOWNLOAD_BYTES) {
@@ -711,7 +532,13 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** WebView 兼容脚本（viewport 兜底 + 屏蔽图片/链接长按菜单），幂等注入，不修改服务器资源。 */
+    /**
+     * v0.1.1 WebView 兼容性增强：
+     * 1) 修正部分 H5 页面在 WebView 中因缺少 viewport meta 导致的缩放异常；
+     * 2) 禁止长按图片/链接弹出系统菜单时的外部跳转（保留文本选择）；
+     * 3) 为 file input 增加 accept 兼容性，避免部分机型无法选择文件。
+     * 仅对当前页面注入，不修改服务器资源；脚本幂等，重复加载不会重复执行。
+     */
     private fun injectWebViewCompatShim(view: WebView) {
         val js = "(function(){" +
             "if(window.__qlCompatHooked)return;window.__qlCompatHooked=true;" +
@@ -725,7 +552,7 @@ class MainActivity : AppCompatActivity() {
         view.evaluateJavascript(js, null)
     }
 
-    /** 拦截 blob: 下载点击，转为原生保存（受 DownloadBridge 域名校验与大小限制保护）。 */
+    /** 注入脚本：拦截 blob: 链接的下载点击，转为原生保存（受上面 DownloadBridge 的域名校验保护）。 */
     private fun injectBlobDownloadShim(view: WebView) {
         val js = "(function(){" +
             "if(window.__qlDownloadHooked)return;window.__qlDownloadHooked=true;" +
@@ -742,26 +569,50 @@ class MainActivity : AppCompatActivity() {
         view.evaluateJavascript(js, null)
     }
 
-    // ---------- 顶部菜单 ----------
-    private fun onMenuItem(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            R.id.action_refresh -> {
-                activeWebPage()?.let { page -> if (page.errorView.isVisible) retryPage(page) else page.webView.reload() }
-                true
-            }
-            R.id.action_scan -> {
-                launchScan()
-                true
-            }
-            R.id.action_settings -> {
-                settingsLauncher.launch(Intent(this, SettingsActivity::class.java))
-                true
-            }
-            R.id.action_about -> {
-                startActivity(Intent(this, AboutActivity::class.java))
-                true
-            }
-            else -> false
+    // ---------- 页面加载与错误处理 ----------
+    private fun loadStartPage() {
+        lastLoadedBase = AppPrefs.getServerUrl(this)
+        firstPageFinished = false
+        hideError()
+        if (!networkMonitor.isOnline()) {
+            showError(getString(R.string.error_network))
+            return
+        }
+        webView.loadUrl(AppPrefs.startUrl(this))
+    }
+
+    private fun retryLoad() {
+        hideError()
+        if (!networkMonitor.isOnline()) {
+            showError(getString(R.string.error_network))
+            return
+        }
+        val current = webView.url
+        if (current.isNullOrBlank() || current.startsWith("about:")) loadStartPage() else webView.loadUrl(current)
+    }
+
+    private fun showError(message: String) {
+        val now = System.currentTimeMillis()
+        if (now - lastErrorTime < 300) return
+        lastErrorTime = now
+        progress.isVisible = false
+        loadingView.isVisible = false
+        errorView.isVisible = true
+        errorTitle.setText(R.string.error_title)
+        errorMessage.text = message
+        errorIcon.setImageResource(if (!networkMonitor.isOnline()) R.drawable.ic_cloud_off else R.drawable.ic_error_outline)
+    }
+
+    private fun hideError() {
+        errorView.isVisible = false
+        loadingView.isVisible = false
+    }
+
+    private fun updateToolbar() {
+        if (webView.canGoBack()) {
+            toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+        } else {
+            toolbar.navigationIcon = null
         }
     }
 
@@ -769,13 +620,8 @@ class MainActivity : AppCompatActivity() {
     private fun setupBackHandler() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                val page = activeWebPage()
-                if (page != null && page.webView.canGoBack()) {
-                    page.webView.goBack()
-                    return
-                }
-                if (currentTab != MainTab.HOME) {
-                    switchTab(MainTab.HOME)
+                if (webView.canGoBack()) {
+                    webView.goBack()
                     return
                 }
                 val now = System.currentTimeMillis()
@@ -801,39 +647,29 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onPause() {
-        activeWebPage()?.webView?.onPause()
+        webView.onPause()
         CookieManager.getInstance().flush()
         super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
-        activeWebPage()?.webView?.onResume()
-        // 设置页修改服务器地址后返回：重置所有网页标签并重新加载入口
+        webView.onResume()
+        // 设置页修改服务器地址后返回：重新加载入口
         val currentBase = AppPrefs.getServerUrl(this)
-        if (currentBase != lastLoadedBase) {
-            lastLoadedBase = currentBase
-            webPages.values.forEach {
-                it.loadStarted = false
-                it.firstPageFinished = false
-                it.isLoginPage = false
-            }
-            if (currentTab.isWeb) switchTab(currentTab, forceReload = true) else updateProfileView()
+        if (currentBase != lastLoadedBase && firstPageFinished) {
+            loadStartPage()
         }
     }
 
     override fun onDestroy() {
-        mainHandler.removeCallbacksAndMessages(null)
-        webPages.values.forEach { page ->
-            try {
-                page.webView.removeJavascriptInterface("QuanlianDownload")
-                page.webView.stopLoading()
-                page.webView.destroy()
-            } catch (e: Exception) {
-                // 忽略销毁阶段异常
-            }
+        mainHandler.removeCallbacks(loadTimeoutRunnable)
+        try {
+            webView.removeJavascriptInterface("QuanlianDownload")
+            webView.stopLoading()
+            webView.destroy()
+        } catch (e: Exception) {
         }
-        webPages.clear()
         super.onDestroy()
     }
 }

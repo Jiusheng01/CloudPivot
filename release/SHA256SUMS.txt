@@ -3,3 +3,4 @@ b846de2ec09e56c107a68e35fddec45d5fedbfe732b88ac989510ec382df4f15 *cloudpivot-mob
 5b7a546af7dfa5088994dea504cdad666a9ea0ac4cfb7c612f4e617ea511728a *cloudpivot-mobile-v0.1.2.apk
 8c1bba43411165e4b6185cd33277a014293cf64a2d203e925efca6f79e5f4b57 *cloudpivot-mobile-v0.1.3.apk
 10bf50c0d5541f34e91e3c40cc46aa853f8f407754543813172e160caf1fc9d7 *cloudpivot-mobile-v0.2.0.apk
+cdcf930daf92e264dd70907c415d2f526362872275ffa9c412000abd18013c71 *cloudpivot-mobile-v0.2.1.apk

@@ -20,7 +20,7 @@ import com.quanlian.office.util.AppPrefs
 class SettingsActivity : AppCompatActivity() {
 
     companion object {
-        /** 设置页内已清除登录会话，返回主界面后需重置所有网页标签。 */
+        /** 设置页内已清除登录会话，返回主界面后需回到登录页。 */
         const val RESULT_SESSION_CLEARED = 100
     }
 

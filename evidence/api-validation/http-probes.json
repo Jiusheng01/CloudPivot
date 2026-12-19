@@ -1,0 +1,127 @@
+{
+  "probed_at": "2026-12-19T21:45:00+08:00",
+  "target": "https://zc.quanlianbao.cn",
+  "note": "只读、无业务写操作；不含任何真实凭据；响应体已按 token/password/cookie 关键字脱敏",
+  "probes": [
+    {
+      "method": "GET",
+      "path": "/mobile/config.js",
+      "auth": "public",
+      "http_status": null,
+      "content_type": "",
+      "elapsed_ms": 23831,
+      "body_snippet": "The read operation timed out",
+      "body_bytes_sampled": 28
+    },
+    {
+      "method": "GET",
+      "path": "/user/public/getKey",
+      "auth": "public",
+      "http_status": 200,
+      "content_type": "application/json",
+      "elapsed_ms": 4146,
+      "body_snippet": "{\"index\":\"c5e2c6bee916d8fa45619de5e7179c16\",\"key\":\"MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDrpmrbXLRocVQiKhmSdZs+P94ZcOw+/cczWJjPFCNq5CNK1NJd8t9fImdPVrjeRHvEJ/YeVAPFYPcmrdEHNie3S2NK/HR+Z+EtDMh0H0Xlrl94mTitwmeceqGP6hC9nbqGdqurA30N8QtIb3vCNvSxe9AywVbRrJwpmvkb+1RLG",
+      "body_bytes_sampled": 269
+    },
+    {
+      "method": "GET",
+      "path": "/user/public/relatedcorp/all_corp_info",
+      "auth": "public",
+      "http_status": 200,
+      "content_type": "application/json",
+      "elapsed_ms": 4163,
+      "body_snippet": "{\"errcode\":0,\"errmsg\":\"查询组织列表成功\",\"data\":[{\"corpId\":\"***\",\"scanAppId\":null,\"pcServerUrl\":\"http://192.168.1.141\",\"mobileServerUrl\":\"http://192.168.1.141/mobile\",\"orgType\":\"MAIN\",\"relatedType\":\"OTHER\",\"name\":\"美霖创服\",\"agentId\":\"\",\"syncType\":\"PUSH\",\"appCode\":null,\"s",
+      "body_bytes_sampled": 1389
+    },
+    {
+      "method": "GET",
+      "path": "/api/organization/user/info_login",
+      "auth": "no_token",
+      "http_status": null,
+      "content_type": "",
+      "elapsed_ms": 20746,
+      "body_snippet": "The read operation timed out",
+      "body_bytes_sampled": 28
+    },
+    {
+      "method": "GET",
+      "path": "/api/organization/user/info_login",
+      "auth": "invalid_token",
+      "http_status": null,
+      "content_type": "",
+      "elapsed_ms": 18302,
+      "body_snippet": "[WinError 10053] 你的主机中的软件中止了一个已建立的连接。",
+      "body_bytes_sampled": 77
+    },
+    {
+      "method": "GET",
+      "path": "/api/organization/department/tree",
+      "auth": "no_token",
+      "http_status": null,
+      "content_type": "",
+      "elapsed_ms": 21011,
+      "body_snippet": "The read operation timed out",
+      "body_bytes_sampled": 28
+    },
+    {
+      "method": "GET",
+      "path": "/api/runtime/organization/department/tree",
+      "auth": "no_token",
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "elapsed_ms": 2648,
+      "body_snippet": "{\"errcode\":401,\"errmsg\":\"Full authentication is required to access this resource\",\"data\":{\"path\":\"/api/runtime/organization/department/tree\",\"time\":\"2026-12-19T13:44:57.498\"}}",
+      "body_bytes_sampled": 175
+    },
+    {
+      "method": "GET",
+      "path": "/api/runtime/organization/department/list_user",
+      "auth": "no_token",
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "elapsed_ms": 1454,
+      "body_snippet": "{\"errcode\":401,\"errmsg\":\"Full authentication is required to access this resource\",\"data\":{\"path\":\"/api/runtime/organization/department/list_user\",\"time\":\"2026-12-19T13:44:59.016\"}}",
+      "body_bytes_sampled": 180
+    },
+    {
+      "method": "GET",
+      "path": "/api/organization/user/tree/search",
+      "auth": "no_token",
+      "http_status": null,
+      "content_type": "",
+      "elapsed_ms": 23191,
+      "body_snippet": "The read operation timed out",
+      "body_bytes_sampled": 28
+    },
+    {
+      "method": "GET",
+      "path": "/api/runtime/app/list_apps",
+      "auth": "no_token",
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "elapsed_ms": 4464,
+      "body_snippet": "{\"errcode\":401,\"errmsg\":\"Full authentication is required to access this resource\",\"data\":{\"path\":\"/api/runtime/app/list_apps\",\"time\":\"2026-12-19T13:45:24.076\"}}",
+      "body_bytes_sampled": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/runtime/workflow/get_work_count",
+      "auth": "no_token",
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "elapsed_ms": 6324,
+      "body_snippet": "{\"errcode\":401,\"errmsg\":\"Full authentication is required to access this resource\",\"data\":{\"path\":\"/api/runtime/workflow/get_work_count\",\"time\":\"2026-12-19T13:45:32.617\"}}",
+      "body_bytes_sampled": 170
+    },
+    {
+      "method": "GET",
+      "path": "/api/runtime/workflow/search_workitems",
+      "auth": "no_token",
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "elapsed_ms": 6523,
+      "body_snippet": "{\"errcode\":401,\"errmsg\":\"Full authentication is required to access this resource\",\"data\":{\"path\":\"/api/runtime/workflow/search_workitems\",\"time\":\"2026-12-19T13:45:34.763\"}}",
+      "body_bytes_sampled": 172
+    }
+  ]
+}

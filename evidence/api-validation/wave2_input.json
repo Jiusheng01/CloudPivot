@@ -1,0 +1,18 @@
+[
+ {"key":"app.list_apps.isMobile","url":"/api/api/runtime/app/list_apps?isMobile=true"},
+ {"key":"app.list_app_groups.isMobile","url":"/api/api/runtime/app/list_app_groups?isMobile=true"},
+ {"key":"app.list_page_apps_group","url":"/api/api/runtime/app/list_page_apps_group?isMobile=true&page=0&size=1"},
+ {"key":"app.list_apps_group","url":"/api/api/runtime/app/list_apps_group?isMobile=true"},
+ {"key":"app.list_recent_bizModel.isMobile","url":"/api/api/runtime/app/list_recent_bizModel?isMobile=true"},
+ {"key":"org.user.departments.own","url":"/api/api/organization/user/departments?id={ownId}"},
+ {"key":"org.runtime.user.simple_info.own","url":"/api/api/runtime/organization/user/simple_info?id={ownId}"},
+ {"key":"org.department.tree.again","url":"/api/api/organization/department/tree"},
+ {"key":"org.department.list_user.root","url":"/api/api/organization/department/list_user?deptId={rootDeptId}&page=0&size=1"},
+ {"key":"org.runtime.department.list_user.root","url":"/api/api/runtime/organization/department/list_user?deptId={rootDeptId}&sourceType=portal&page=0&size=1"},
+ {"key":"org.department.get_dept_info.my","url":"/api/api/organization/department/get_dept_info?id={myDeptId}"},
+ {"key":"org.runtime.department.get_dept_info.my","url":"/api/api/runtime/organization/department/get_dept_info?id={myDeptId}&sourceType=portal"},
+ {"key":"workflow.list_finished_workitems","url":"/api/api/runtime/workflow/list_finished_workitems?page=0&size=1"},
+ {"key":"workflow.list_my_workflow","url":"/api/api/runtime/workflow/list_my_workflow?page=0&size=1"},
+ {"key":"favorites.list_favorites_workflow","url":"/api/api/runtime/favorites/list_favorites_workflow"},
+ {"key":"user.tenant_list","url":"/user/account/get_tenant_list"}
+]

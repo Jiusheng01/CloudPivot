@@ -1,0 +1,97 @@
+{
+  "probed_at": "2026-12-19T21:52:00+08:00",
+  "target": "https://zc.quanlianbao.cn",
+  "note": "补充探针：只读 GET，无凭据；响应体脱敏",
+  "probes": [
+    {
+      "method": "GET",
+      "path": "/mobile/config.js",
+      "auth": "public",
+      "http_status": 200,
+      "content_type": "application/javascript",
+      "elapsed_ms": 1762,
+      "body_snippet": "var host = window.location.protocol + '//' + window.location.host; var oauthHost = window.location.protocol + '//' + window.location.host;  window.config = {   oauthHost: oauthHost + '/user',   redirectHost: host + '/mob"
+    },
+    {
+      "method": "GET",
+      "path": "/api/organization/user/info_login",
+      "auth": "no_token",
+      "http_status": null,
+      "content_type": "",
+      "elapsed_ms": 47113,
+      "body_snippet": "The read operation timed out"
+    },
+    {
+      "method": "GET",
+      "path": "/api/organization/user/info_login",
+      "auth": "invalid_token",
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "elapsed_ms": 1654,
+      "body_snippet": "{\"errcode\":401,\"errmsg\":\"Cannot convert access token to JSON\",\"data\":{\"path\":\"/api/organization/user/info_login\",\"time\":\"2026-12-19T13:46:48.656\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/organization/department/tree",
+      "auth": "no_token",
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "elapsed_ms": 2561,
+      "body_snippet": "{\"errcode\":401,\"errmsg\":\"Full authentication is required to access this resource\",\"data\":{\"path\":\"/api/organization/department/tree\",\"time\":\"2026-12-19T13:46:51.117\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/organization/user/tree/search",
+      "auth": "no_token",
+      "http_status": null,
+      "content_type": "",
+      "elapsed_ms": 51035,
+      "body_snippet": "The read operation timed out"
+    },
+    {
+      "method": "GET",
+      "path": "/api/runtime/organization/department/tree",
+      "auth": "invalid_token",
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "elapsed_ms": 6915,
+      "body_snippet": "{\"errcode\":401,\"errmsg\":\"Cannot convert access token to JSON\",\"data\":{\"path\":\"/api/runtime/organization/department/tree\",\"time\":\"2026-12-19T13:47:46.339\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/runtime/organization/user/simple_info",
+      "auth": "no_token",
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "elapsed_ms": 7119,
+      "body_snippet": "{\"errcode\":401,\"errmsg\":\"Full authentication is required to access this resource\",\"data\":{\"path\":\"/api/runtime/organization/user/simple_info\",\"time\":\"2026-12-19T13:47:53.508\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/organization/department/list_user",
+      "auth": "no_token",
+      "http_status": 401,
+      "content_type": "application/json;charset=UTF-8",
+      "elapsed_ms": 2468,
+      "body_snippet": "{\"errcode\":401,\"errmsg\":\"Full authentication is required to access this resource\",\"data\":{\"path\":\"/api/organization/department/list_user\",\"time\":\"2026-12-19T13:47:58.761\"}}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/organization/user/departments",
+      "auth": "no_token",
+      "http_status": null,
+      "content_type": "",
+      "elapsed_ms": 51792,
+      "body_snippet": "The read operation timed out"
+    },
+    {
+      "method": "GET",
+      "path": "/user/account/get_tenant_list",
+      "auth": "public_probe",
+      "http_status": 400,
+      "content_type": "application/json",
+      "elapsed_ms": 3262,
+      "body_snippet": "{\"timestamp\":\"2026-12-19 21:48:53\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/user/account/get_tenant_list\"}"
+    }
+  ]
+}

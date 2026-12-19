@@ -1,6 +1,30 @@
 # 变更记录（CHANGELOG）
 
-## v0.2.0（2026-12-19）
+## v0.2.1（2026-12-19）
+
+**主题：方向纠偏——接口能力验证优先，回退双导航，回到单 H5 容器**
+
+- **架构回退**：删除原生底部 5 标签（`MainTab`）、多标签 WebView（`ui/WebTabPage`）、5 标签布局/图标/颜色选择器/菜单、通讯录占位页、原生「我的」；`MainActivity`/`activity_main.xml`/`strings.xml` 恢复单 WebView 容器。原 v0.2.0 实现保留在分支 `backup/v0.2.0-snapshot`（`598228e`），`release/cloudpivot-mobile-v0.2.0.apk` 保留作历史。
+- **双导航消除**：唯一一级导航为云枢 H5 底部 4 标签（首页/流程中心/应用列表/设置）；原生仅保留工具栏（标题/返回/扫一扫/刷新/更多→设置/关于）。未登录仅显示官方登录页。
+- **清除会话联动修复**（r2）：`SettingsActivity` 清除会话成功后 `setResult(RESULT_SESSION_CLEARED)`；`MainActivity` 用 `registerForActivityResult` 接收 → `clearHistory` + `clearCache(false)` + `loadStartPage()` 回登录页（debug 验证包真机通过）。
+- **debug 验证包**：debug 构建 `resValue app_name = 全链办公·验证`（`com.quanlian.office.debug`，开启 WebView 调试，仅内部验证，不发布）。
+- **接口能力验证**：
+  - 无凭据探针（公开接口 200、未认证 401）；
+  - 用户真机手动登录（不提供/不写入凭据）→ debug 验证包 CDP 只读 4 波 → **27 个接口 L4**（普通账号 `admin=false`，单账号单组织）；
+  - 关键口径纠正：业务接口实际为 `{server}/api` + 模块路径（`/api/api/...`）；列表接口需 `isMobile=true`；`favorites/list_recently_used_app` 实测 404；
+  - `docs/research/api-validation/api-validation-results.json` 385 条（L1 274 / L2 79 / L3 5 / L4 27）；L5 未验证。
+- **交付报告**：`API-VALIDATION-REPORT.md`、`FUNCTION-API-FEASIBILITY.md` + JSON（33 项：H5_READY 12 / NATIVE_READY 10 / BLOCKED 4 / UNVERIFIED 3 / UNSUPPORTED 4）、`CONTACTS-FEASIBILITY.md`（BLOCKED）、`AUTH-SESSION-VALIDATION.md`、`ORGANIZATION-ISOLATION-REPORT.md`、`NAVIGATION-REDESIGN.md`。
+- **文档重写/同步**：架构设计、路线图、需求、eTeams 对照、审计 7 份、README、AGENTS、PROGRESS、开发日志、测试报告、release 元数据。
+- **真机（Xiaomi 15 / Android 17）**：覆盖安装、单导航、用户手动登录、门户首页、应用列表（2 分组/1 应用）、工具栏菜单、设置页（0.2.1）、返回键、清除会话回登录页（debug 包）、无崩溃；应用详情二级页无 H5 底栏但内容区为空（原因未确认）。
+- 版本：0.2.1（versionCode 6）；APK 4,990,105 bytes；SHA256 `cdcf930daf92e264dd70907c415d2f526362872275ffa9c412000abd18013c71`；同证书 v2 签名，可覆盖 v0.1.x / v0.2.0。
+
+## v0.2.0（2026-12-19，已回退）
+
+**主题：原生多标签框架（底部导航 + 我的 + 通讯录占位 + 会话联动）——方向偏差，已被 v0.2.1 回退，实现保存在 `backup/v0.2.0-snapshot`**
+
+> 回退原因：原生底部 5 标签与云枢 H5 底部 4 标签重复（双导航）；通讯录无已验证能力支撑仅为占位页；未先做接口验证即预设入口。APK 与测试记录保留作历史。
+
+- 原生底部导航 5 标签
 
 **主题：原生多标签框架（底部导航 + 我的 + 通讯录占位 + 会话联动）**
 

@@ -1,0 +1,586 @@
+{
+ "method": "heuristic call-name scan across 1110 mobile chunks (excluding API definition 19079)",
+ "note": "heuristic evidence; call may be indirect / alias; counts are minimum evidence, not proof",
+ "result": {
+  "/api/app/apppackage/search2": {
+   "name": "appAndFolderSearch",
+   "files": [
+    "36394.260c5cb0.js",
+    "46942.2cec9399.js",
+    "71173.ff09df2d.js",
+    "75554.6fc9e863.js",
+    "7712.c887c16e.js",
+    "85613.4bdbc9de.js",
+    "8649.272cf2da.js",
+    "96085.49a6c3cf.js"
+   ]
+  },
+  "/api/app/apppackage/metadata/get_parents": {
+   "name": "getModelAncestors",
+   "files": [
+    "36394.260c5cb0.js",
+    "46942.2cec9399.js",
+    "71173.ff09df2d.js",
+    "75554.6fc9e863.js",
+    "7712.c887c16e.js",
+    "85613.4bdbc9de.js",
+    "8649.272cf2da.js",
+    "96085.49a6c3cf.js"
+   ]
+  },
+  "/api/runtime/query/delete_data": {
+   "name": "deleteListData",
+   "files": [
+    "43984.f4a01abb.js",
+    "44400.859fa04a.js",
+    "84374.47602a16.js",
+    "pc-view-9a2969ca.13ea1473.js"
+   ]
+  },
+  "/api/runtime/query/delete_temporary_file": {
+   "name": "deleteTemporaryFile",
+   "files": [
+    "50880.32377182.js",
+    "65031.85086ba7.js",
+    "66335.681d69d1.js",
+    "71946.97186337.js",
+    "form-pc.446b78f3.js",
+    "pc-view-0fb4e61e.fc5618f7.js",
+    "pc-view-9a2969ca.13ea1473.js",
+    "pc-view-a3dad144.edb789f2.js"
+   ]
+  },
+  "/api/runtime/form/get_form_url": {
+   "name": "getFormUrl",
+   "files": [
+    "12168.eba71068.js",
+    "15522.3f5c951a.js",
+    "1938.8c285696.js",
+    "20935.16a001f1.js",
+    "23260.b97f1d7f.js",
+    "24799.2e77beaa.js",
+    "30432.1a23ef45.js",
+    "34628.3813138b.js"
+   ]
+  },
+  "/api/runtime/query/import_data/attachment/check": {
+   "name": "queryImportAttachmentCheck",
+   "files": [
+    "pc-view-0fb4e61e.fc5618f7.js"
+   ]
+  },
+  "/api/runtime/query/import_data/attachment": {
+   "name": "queryImportAttachment",
+   "files": [
+    "pc-view-0fb4e61e.fc5618f7.js"
+   ]
+  },
+  "/api/export_task/query/list": {
+   "name": "getExportTaskList",
+   "files": [
+    "25206.7b17e6e4.js",
+    "38601.9d299a64.js",
+    "86092.d9999c0a.js"
+   ]
+  },
+  "/api/export_task/query/delete": {
+   "name": "deleteExportTaskList",
+   "files": [
+    "25206.7b17e6e4.js",
+    "38601.9d299a64.js",
+    "86092.d9999c0a.js"
+   ]
+  },
+  "/api/runtime/query/check_progress/attachment": {
+   "name": "queryCheckProgressAttachment",
+   "files": [
+    "pc-view-0fb4e61e.fc5618f7.js"
+   ]
+  },
+  "/api/runtime/query/list": {
+   "name": "queryList",
+   "files": [
+    "45215.15b780d4.js",
+    "form-mobile-relevance-selector.44e0f183.js"
+   ]
+  },
+  "/api/runtime/query/listSkipQueryList": {
+   "name": "listSkipQueryList",
+   "files": [
+    "15522.3f5c951a.js",
+    "4162.d9cb173b.js",
+    "66413.8bf528a3.js",
+    "79346.2bacfc45.js",
+    "83601.e6a2f504.js",
+    "83818.c748736b.js",
+    "form-detail.a992a74e.js",
+    "form-pc.446b78f3.js"
+   ]
+  },
+  "/api/runtime/query/listSkipQueryListV2": {
+   "name": "listSkipQueryListV2",
+   "files": [
+    "15522.3f5c951a.js",
+    "4162.d9cb173b.js",
+    "79346.2bacfc45.js",
+    "83601.e6a2f504.js",
+    "85613.4bdbc9de.js",
+    "form-detail.a992a74e.js",
+    "pc-view-a3dad144.edb789f2.js"
+   ]
+  },
+  "/api/runtime/query/data_exist": {
+   "name": "getExistItem",
+   "files": [
+    "85613.4bdbc9de.js"
+   ]
+  },
+  "/api/runtime/query/genShortCodes": {
+   "name": "genShortCodes",
+   "files": [
+    "pc-view-9a2969ca.13ea1473.js"
+   ]
+  },
+  "/api/report/frontget": {
+   "name": "getReport",
+   "files": [
+    "2746.1b3fa4ed.js",
+    "34628.3813138b.js",
+    "48797.2b386cf9.js",
+    "73420.0d06f76e.js",
+    "9805.edea1e54.js"
+   ]
+  },
+  "/api/runtime/query/second_import_data": {
+   "name": "secondImportData",
+   "files": [
+    "form-pc.446b78f3.js",
+    "pc-view-0fb4e61e.fc5618f7.js",
+    "pc-view-9a2969ca.13ea1473.js",
+    "pc-view-c481426f.1f2c7940.js"
+   ]
+  },
+  "/api/runtime/query/form/second_import_data": {
+   "name": "sheetSecondImportData",
+   "files": [
+    "form-pc.446b78f3.js"
+   ]
+  },
+  "/api/runtime/query/check/objectIds": {
+   "name": "objectIds",
+   "files": [
+    "pc-view-9a2969ca.13ea1473.js"
+   ]
+  },
+  "/api/app/folders/getByCode": {
+   "name": "getAppCodeByModelCode",
+   "files": [
+    "2769.a0924edd.js",
+    "52892.7e4c8ce4.js",
+    "62145.dbe6218f.js",
+    "72201.b18815df.js",
+    "95719.0ae8721a.js"
+   ]
+  },
+  "/api/runtime/query/batchUpdate": {
+   "name": "batchUpdate",
+   "files": [
+    "pc-view-9a2969ca.13ea1473.js"
+   ]
+  },
+  "/api/runtime/workflow/deleteCanceledWorkflowInstances": {
+   "name": "deleteCanceledWorkflowInstances",
+   "files": [
+    "47836.78d659bb.js",
+    "61665.0a530ae3.js"
+   ]
+  },
+  "/api/runtime/common_comment/save": {
+   "name": "saveCommonComment",
+   "files": [
+    "1428.98e1ab12.js",
+    "20935.16a001f1.js",
+    "65730.623b9f04.js",
+    "72611.84a495b8.js",
+    "98571.08e57940.js",
+    "form-mobile-approval-action.067efd13.js",
+    "pc-view-c481426f.1f2c7940.js"
+   ]
+  },
+  "/api/runtime/common_comment/getCommonCommentList": {
+   "name": "getCommonCommentList",
+   "files": [
+    "72611.84a495b8.js",
+    "98571.08e57940.js",
+    "form-mobile-approval-action.067efd13.js",
+    "pc-view-c481426f.1f2c7940.js"
+   ]
+  },
+  "/api/runtime/common_comment/deleteCommonComment": {
+   "name": "deleteCommonComment",
+   "files": [
+    "72611.84a495b8.js",
+    "98571.08e57940.js",
+    "form-mobile-approval-action.067efd13.js",
+    "pc-view-c481426f.1f2c7940.js"
+   ]
+  },
+  "/api/runtime/common_comment/updateSort": {
+   "name": "updateCommonComment",
+   "files": [
+    "form-mobile-approval-action.067efd13.js"
+   ]
+  },
+  "/api/runtime/workflow/predict": {
+   "name": "workflowPredict",
+   "files": [
+    "27457.6fb0d8be.js"
+   ]
+  },
+  "/api/runtime/workflow/workitem_action": {
+   "name": "customOperation",
+   "files": [
+    "54673.87495731.js"
+   ]
+  },
+  "/api/runtime/favorites/create_favorites_instance": {
+   "name": "createFavoritesInstance",
+   "files": [
+    "20935.16a001f1.js"
+   ]
+  },
+  "/api/runtime/favorites/remove_favorites_instance": {
+   "name": "removeFavoritesInstance",
+   "files": [
+    "20935.16a001f1.js"
+   ]
+  },
+  "/api/runtime/favorites/enabled_instance_notify": {
+   "name": "enabledInstanceNotify",
+   "files": [
+    "20935.16a001f1.js"
+   ]
+  },
+  "/api/organization/user/departments": {
+   "name": "departments",
+   "files": [
+    "13737.42502745.js",
+    "15522.3f5c951a.js",
+    "23098.2c46768a.js",
+    "31004.0bc1e79e.js",
+    "35109.60b4d7ae.js",
+    "4162.d9cb173b.js",
+    "41808.b48a955b.js",
+    "45831.9a414150.js"
+   ]
+  },
+  "/api/organization/user/getDeptLeaderInfoByUserId": {
+   "name": "getDeptLeader",
+   "files": [
+    "13737.42502745.js",
+    "15522.3f5c951a.js",
+    "4162.d9cb173b.js",
+    "41808.b48a955b.js",
+    "45831.9a414150.js",
+    "49453.348d1352.js",
+    "58159.b8c6c2c8.js",
+    "74146.362cbc16.js"
+   ]
+  },
+  "/api/runtime/organization/department/get_participant_tree": {
+   "name": "getParticipantTree",
+   "files": [
+    "form-mobile-approval-action.067efd13.js"
+   ]
+  },
+  "/api/organization/department/get_corp_root_dept_info": {
+   "name": "getUserCorpName",
+   "files": [
+    "84374.47602a16.js"
+   ]
+  },
+  "/api/runtime/organization/user/getSelectorRange": {
+   "name": "getSelectorRange",
+   "files": [
+    "54673.87495731.js",
+    "pc-view-0fb4e61e.fc5618f7.js"
+   ]
+  },
+  "/api/organization/role/page/childs": {
+   "name": "getRolesByGroupParams",
+   "files": [
+    "33779.b185bbe0.js",
+    "4422.9662f061.js",
+    "95905.574616e7.js"
+   ]
+  },
+  "/api/runtime/organization/user/modifyUserInfo": {
+   "name": "modifyUserInfo",
+   "files": [
+    "31578.1667bb6a.js"
+   ]
+  },
+  "/api/runtime/favorites/latest_hand_sign": {
+   "name": "getLatestHandSign",
+   "files": [
+    "35944.50a383b4.js",
+    "43771.52ea72f1.js",
+    "52105.3c7f18be.js",
+    "54673.87495731.js",
+    "72611.84a495b8.js",
+    "74211.dc34afde.js",
+    "form-mobile-approval-action.067efd13.js",
+    "pc-view-0fb4e61e.fc5618f7.js"
+   ]
+  },
+  "/api/app/query/getBizModelName": {
+   "name": "getBizModelName",
+   "files": [
+    "15522.3f5c951a.js",
+    "4162.d9cb173b.js",
+    "79346.2bacfc45.js",
+    "83601.e6a2f504.js",
+    "form-detail.a992a74e.js",
+    "pc-view-a3dad144.edb789f2.js"
+   ]
+  },
+  "/api/runtime/permission/validateInvokePermission": {
+   "name": "validateInvokePermission",
+   "files": [
+    "54673.87495731.js"
+   ]
+  },
+  "/api/qrcode/generate_qrcode": {
+   "name": "generateQrcode",
+   "files": [
+    "25921.d462335c.js",
+    "35944.50a383b4.js",
+    "54861.2d66da82.js"
+   ]
+  },
+  "/api/runtime/ai/bot/get": {
+   "name": "getPublishedYunshuBotSetting",
+   "files": [
+    "12168.eba71068.js",
+    "1938.8c285696.js",
+    "29483.e516d236.js",
+    "51265.c80e2c82.js",
+    "56953.7ea6dfcd.js",
+    "61708.8367affb.js",
+    "75747.83285bfd.js",
+    "86010.f228c623.js"
+   ]
+  },
+  "/api/runtime/ai/list": {
+   "name": "listRuntimeAgent",
+   "files": [
+    "46942.2cec9399.js"
+   ]
+  },
+  "/api/runtime/ai/get_agent": {
+   "name": "getRuntimeAgent",
+   "files": [
+    "33788.66210a8e.js",
+    "36295.ec614723.js",
+    "46942.2cec9399.js",
+    "49453.348d1352.js",
+    "502.abb32cfb.js",
+    "51894.09f21fb2.js",
+    "56708.3444025c.js",
+    "6050.246246c0.js"
+   ]
+  },
+  "/api/ai/skill/get": {
+   "name": "getSkillDetail",
+   "files": [
+    "74166.8b8a52f6.js",
+    "8917.c129ca54.js"
+   ]
+  },
+  "/api/runtime/ai/call_function": {
+   "name": "revokeSkill",
+   "files": [
+    "12168.eba71068.js",
+    "1938.8c285696.js",
+    "29483.e516d236.js",
+    "51265.c80e2c82.js",
+    "56953.7ea6dfcd.js",
+    "75747.83285bfd.js",
+    "86010.f228c623.js",
+    "form-mobile-base.4b9fde9c.js"
+   ]
+  },
+  "/api/runtime/ai/agent/list_app_agents": {
+   "name": "listAppAgents",
+   "files": [
+    "15134.ace87260.js"
+   ]
+  },
+  "/api/runtime/ai/enrich_biz_object": {
+   "name": "enrichBizObject",
+   "files": [
+    "36295.ec614723.js",
+    "55435.5dc56200.js"
+   ]
+  },
+  "/api/runtime/ai/favorites": {
+   "name": "getFavoriteAgentList",
+   "files": [
+    "12168.eba71068.js"
+   ]
+  },
+  "/api/runtime/form/ai/check/execute": {
+   "name": "getFormAiCheckResult",
+   "files": [
+    "54673.87495731.js",
+    "pc-view-0fb4e61e.fc5618f7.js"
+   ]
+  },
+  "/api/runtime/workflow/abort_instance": {
+   "name": "abortInstance",
+   "files": [
+    "1428.98e1ab12.js",
+    "20935.16a001f1.js",
+    "54673.87495731.js",
+    "65730.623b9f04.js"
+   ]
+  },
+  "/api/runtime/workflow/activate_activity": {
+   "name": "activateActivity",
+   "files": [
+    "13737.42502745.js"
+   ]
+  },
+  "/api/runtime/workflow/cancel_activity": {
+   "name": "cancelActivity",
+   "files": [
+    "13737.42502745.js"
+   ]
+  },
+  "/api/runtime/workflow/delete_instance": {
+   "name": "deleteInstance",
+   "files": [
+    "1428.98e1ab12.js",
+    "20935.16a001f1.js",
+    "54673.87495731.js",
+    "65730.623b9f04.js"
+   ]
+  },
+  "/api/runtime/workflow/finish_instance": {
+   "name": "finishInstance",
+   "files": [
+    "13737.42502745.js",
+    "54673.87495731.js"
+   ]
+  },
+  "/api/runtime/workflow/get_comment": {
+   "name": "getComment",
+   "files": [
+    "54673.87495731.js"
+   ]
+  },
+  "/api/runtime/workflow/get_work_count": {
+   "name": "getWorkCount",
+   "files": [
+    "37557.52be0ab6.js",
+    "72201.b18815df.js",
+    "mobile-my-unfinished.dbd0040a.js",
+    "pc-my-unfinished.7bc2c3d7.js"
+   ]
+  },
+  "/api/runtime/workflow/list_finished_workitems": {
+   "name": "listFinishedWorkitems",
+   "files": [
+    "29483.e516d236.js",
+    "40731.b740e1a1.js",
+    "95628.ebd3a0d8.js"
+   ]
+  },
+  "/api/runtime/workflow/list_app_groups": {
+   "name": "listMyWorkflowGroup",
+   "files": [
+    "14189.7b114b1c.js"
+   ]
+  },
+  "/api/runtime/workflow/list_apps_by_group": {
+   "name": "listMyWorkflowPage",
+   "files": [
+    "14189.7b114b1c.js"
+   ]
+  },
+  "/api/runtime/workflow/list_my_workflow_by_folder_id": {
+   "name": "listMyWorkflowByFolderId",
+   "files": [
+    "58170.57b73003.js"
+   ]
+  },
+  "/api/runtime/workflow/search_circulates": {
+   "name": "searchCirculates",
+   "files": [
+    "29483.e516d236.js",
+    "75136.03bab139.js",
+    "83558.7091f276.js"
+   ]
+  },
+  "/api/runtime/workflow/search_workitems": {
+   "name": "searchWorkitems",
+   "files": [
+    "29483.e516d236.js",
+    "43771.52ea72f1.js",
+    "52105.3c7f18be.js",
+    "54673.87495731.js",
+    "57123.f47d3a29.js",
+    "pc-my-unfinished.7bc2c3d7.js"
+   ]
+  },
+  "/api/runtime/workflow/update_circulate_readed": {
+   "name": "updateCirculateReaded",
+   "files": [
+    "75136.03bab139.js",
+    "83558.7091f276.js"
+   ]
+  },
+  "/api/runtime/workflow/get_activity_preprocessors": {
+   "name": "getActivityPreprocessors",
+   "files": [
+    "52105.3c7f18be.js"
+   ]
+  },
+  "/api/runtime/workflow/adjust_participantors": {
+   "name": "adjustParticipantors",
+   "files": [
+    "13737.42502745.js"
+   ]
+  },
+  "/api/runtime/workflow/is_retrieve": {
+   "name": "isRetrieve",
+   "files": [
+    "54673.87495731.js"
+   ]
+  },
+  "/api/runtime/workflow/get_workitem_by_instanceid": {
+   "name": "getWorkitemByInstanceid",
+   "files": [
+    "54673.87495731.js"
+   ]
+  },
+  "/api/runtime/workflow/pause_instance": {
+   "name": "pauseInstance",
+   "files": [
+    "54673.87495731.js"
+   ]
+  },
+  "/api/runtime/workflow/resume_instance": {
+   "name": "resumeInstance",
+   "files": [
+    "54673.87495731.js"
+   ]
+  },
+  "/api/runtime/workflow/get_wfActivity_bySchemaCode": {
+   "name": "getActivitiesBySchemaCode",
+   "files": [
+    "54673.87495731.js"
+   ]
+  }
+ }
+}

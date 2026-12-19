@@ -1,29 +1,28 @@
 # 移动端架构设计（MOBILE-ARCHITECTURE-DESIGN）
 
-> 版本：v0.2.0 ｜ 技术路线：Kotlin + Android WebView（方案 A 延续），原生壳 + 官方 H5 混合。
-> 依据：eTeams 架构研究（`docs/research/eteams/`）、云枢移动端研究（`docs/research/cloudpivot/`）、现有工程审计（`docs/audit/`）。
+> 版本：v0.2.1（2026-12-19，方向纠偏后）｜技术路线：Kotlin + Android WebView（方案 A 延续），**单 H5 容器**。
+> 核心原则：**体验参考 eTeams，功能范围以云枢实际能力为准，是否进入开发以真实接口验证为准。禁止先设计入口再找接口填充。**
+> 依据：`docs/research/api-validation/*`（接口验证）、`docs/research/FUNCTION-API-FEASIBILITY.md`（可行性矩阵）、`docs/NAVIGATION-REDESIGN.md`、`docs/audit/*`。
+> 历史：v0.2.0 原生底部 5 标签 + 多标签 WebView 已回退，代码保存在分支 `backup/v0.2.0-snapshot`。
 
-## 1. 架构总览
+## 1. 架构总览（v0.2.1）
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│  MainActivity（单 Activity + 原生多标签壳）                   │
-│  ├─ MaterialToolbar：标题 / 返回 / 扫一扫 / 刷新 / 更多        │
-│  ├─ tabContent（FrameLayout，按当前标签切换内容）              │
-│  │   ├─ HOME      → WebTabPage(WebView) {server}/mobile/      │
-│  │   ├─ WORKBENCH → WebTabPage(WebView) …/mobile/#/apps       │
-│  │   ├─ TODO      → WebTabPage(WebView) …/mobile/#/my-instances/workitems │
-│  │   ├─ CONTACTS  → 原生占位页（明确未开放状态）               │
-│  │   └─ PROFILE   → 原生个人中心（服务器/会话/设置/缓存/退出） │
-│  └─ BottomNavigationView：首页 / 工作台 / 待办 / 通讯录 / 我的 │
+│  MainActivity（单 Activity + 单 WebView）                      │
+│  ├─ MaterialToolbar：标题(H5) / 返回 / 扫一扫 / 刷新 / 更多     │
+│  ├─ WebView：{server}/mobile/（官方 H5 SPA，hash 路由）        │
+│  ├─ 加载态 / 进度条 / 错误页(断网/SSL/5xx) / 重试 / 25s 超时    │
+│  └─ settingsLauncher ← RESULT_SESSION_CLEARED → 重载入口       │
 ├──────────────────────────────────────────────────────────────┤
-│  原生能力层（逐 WebView 配置，统一安全策略）                   │
-│  FileChooser/相机 · DownloadManager · Blob Bridge(JS) ·      │
+│  原生能力层（统一安全策略）                                     │
+│  FileChooser/相机 · DownloadManager · Blob Bridge(JS) ·       │
 │  ZXing 扫码 · 外链策略 · 严格 TLS · 网络监听 · 返回键调度      │
 ├──────────────────────────────────────────────────────────────┤
-│  云枢官方移动端 H5（/mobile/，hash 路由，官方前端资源不打包）  │
-│  登录 · 门户 · 应用 · 待办/已办/待阅/我发起 · 表单 · 审批 ·    │
-│  流程跟踪 · 台账 · 报表 · AI 助理                              │
+│  云枢官方移动端 H5（/mobile/，不打包任何厂商资源）              │
+│  登录 · 门户 · 流程中心(待办/已办/待阅/我发起) · 应用列表 ·      │
+│  应用详情 · 表单 · 审批 · 流程跟踪 · 台账 · 报表 · 设置 · AI    │
+│  底部导航（H5 自有，唯一一级导航）：首页 / 流程中心 / 应用列表 / 设置 │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -32,53 +31,72 @@
 ### 2.1 原生层（Kotlin）
 | 组件 | 职责 |
 |---|---|
-| `MainActivity` | 生命周期、标签调度、每标签 WebView 配置、loading/error/超时、返回栈、文件/下载/扫码回调、会话清理联动 |
-| `MainTab` | 标签枚举（菜单 id、标题资源、H5 路由）；`route == null` 为原生页 |
-| `ui/WebTabPage` | 单标签视图与状态（WebView、下拉刷新、进度、加载/错误/重试、超时、`isLoginPage` 标记） |
-| `SettingsActivity` | 服务器地址（仅 https）、清缓存、退出登录并清除会话（返回 `RESULT_SESSION_CLEARED`） |
+| `MainActivity` | WebView 生命周期与配置、加载/错误/超时、返回键、文件/下载/扫码回调、会话清理回调 |
+| `SettingsActivity` | 服务器地址（仅 https）、清缓存、退出登录并清除会话（成功 `setResult(RESULT_SESSION_CLEARED)`）、关于 |
 | `AboutActivity` | 版本/服务器/免责声明 |
-| `scan/*` | 扫码页（跟随设备方向、自绘取景框/绿色扫描线、隐藏 ZXing 结果点） |
-| `util/AppPrefs` | 服务器规范化/可信域名判断/入口 URL |
+| `scan/*` | 扫码页（方向跟随、自绘取景框/绿色光波、权限提示） |
+| `util/AppPrefs` | 服务器规范化、可信域名判断、入口 URL |
 | `util/NetworkMonitor` | 网络可用性监听 → 错误页自动重试 |
 
-### 2.2 路由层
-- 网页标签目标地址 = `AppPrefs.startUrl()`（`{server}/mobile/`）+ 标签 hash 路由：`#/apps`、`#/my-instances/workitems`。
-- 标签内导航由 H5 hash 路由自行维护；原生只处理返回键（WebView 后退优先）。
-- 返回键优先级：当前网页可后退 → 后退；否则非首页标签 → 切回首页；首页 → 双击退出。
-- 外部链接策略：可信域名 https 内加载；可信 http 升级 https；其他 https 交系统浏览器；`tel/mailto/sms/geo` 交系统；`intent/file/content/javascript/data/blob` 一律拦截；其他第三方 scheme 尝试系统处理。
+### 2.2 导航与会话
+- **一级导航只有一套**：云枢 H5 底部 4 标签。原生不设底部导航；工具栏「更多」只放壳级动作（设置/关于）。
+- **未登录**：仅显示云枢官方登录页，不展示任何业务导航。
+- **已登录**：H5 门户；业务详情由 H5 hash 路由在独立 WebView 页面打开（实测 `/app-item` 页无 H5 底栏）。
+- **禁止** CSS 注入/JS 篡改隐藏云枢 H5 的导航或业务组件。
+- **会话**：完全由官方 H5 管理（`localStorage.token` + Cookie + `X-LowCode-*` 头），原生不读写 Token。
+- **清除会话**：设置页 → 清 Cookie（`removeAllCookies`+`flush`）+ `WebStorage.deleteAllData` → `RESULT_SESSION_CLEARED` → 主界面 `clearHistory` + `clearCache(false)` + 重载入口 → 登录页（debug 包真机验证）。
+- **无法可靠与 H5 导航分离时的规则**：回退单 H5 模式（本版即如此）。
 
-### 2.3 会话与一致性
-- 会话完全由官方 H5 管理（`localStorage.token` + Cookie + `X-LowCode-*` 头），原生不读不写 Token。
-- 多标签共用同一 `CookieManager`/`WebStorage`（同源）：登录一次，其他标签复用。
-- **过期登录页刷新**：若某标签停留在 `/login` 且其他标签已进入业务页，切回该标签时自动重载目标路由。
-- **退出联动**：原生「我的」或设置页退出 → 清 Cookie + WebStorage → 所有网页标签重置并重新加载（回登录页）。
-- **服务器变更**：`onResume` 检测 `AppPrefs` 变更 → 重置全部标签并重新加载入口。
-- 「我的」页会话状态仅为展示性推断（任一已加载标签进入非 login 页面），**不作为任何权限依据**。
+### 2.3 接口优先开发机制（新增，写死为流程）
 
-### 2.4 安全与性能
+任何新功能必须依次通过：
+1. 明确产品需求（不预设入口形态）；
+2. 在 H5 模块代码/官方目录中定位候选接口路径；
+3. 确认接口性质（官方开放 / 移动 H5 实际使用 / PC / 后台管理 / 静态候选 / 废弃 / 用途未确认）；
+4. 无凭据/无效凭据探针（只读、最小）；
+5. 有效会话下只读验证（普通账号，`admin=false`）；
+6. 记录请求方法/路径/参数/响应结构/错误码/分页/字段敏感性；
+7. 权限验证（普通员工可用；不越权、不批量抓取）；
+8. 多组织/多账号隔离验证（涉及组织/人员/敏感数据必须）；
+9. 写入 `docs/research/api-validation/` 档案（L 等级 + 状态）；
+10. 更新 `FUNCTION-API-FEASIBILITY.md` 与 JSON；
+11. 仅当状态为 `NATIVE_READY`（且组织类达 L5）才允许进入正式开发；
+12. 原型/Mock 允许，但不得作为正式交付；
+13. 开发后真机回归 + apk-reverse 审计 + 文档同步。
+
+> 当前未达第 11 步的功能（通讯录、原生首页卡片、全局搜索、消息中心等）不得加入正式 APP 导航。
+
+### 2.4 接口验证口径（摘要）
+- 业务接口实际 URL = `{server}/api` + 模块路径（即 `/api/api/runtime/...`、`/api/api/organization/...`）；认证中心 `/user/...`；公开配置 `/api/public/...`。
+- 多个列表接口必须 `isMobile=true`（`list_apps`、`list_app_groups`、`list_recent_bizModel`、`favorites/list_favorites_app`）。
+- 错误码：`401` 未认证/Token 无效；`40005` 权限不足；`10005` 缺必传参数；`10009` 类型转换异常；`40007` 请求方法不正确；`50000` 服务异常。
+- 登录态判定：`GET /api/organization/user/info_login` 返回 `errcode=0` 为已登录；不以标题/URL/Cookie 判定。
+- 验证等级 L0~L5，定义见 `docs/research/api-validation/API-VALIDATION-REPORT.md`；普通原生只读至少 L4，通讯录/多组织/敏感信息需 L5。
+
+### 2.5 安全与性能
 | 项 | 设计 |
 |---|---|
 | TLS | 严格校验，`onReceivedSslError` 一律 `cancel()`；`mixedContentMode=NEVER_ALLOW`；`usesCleartextTraffic=false` |
-| WebView | `allowFileAccess=false`；Release 关闭 `WebContentsDebuggingEnabled`；仅一个最小 JS 桥（`QuanlianDownload.saveBase64`，可信域名 + ≤20MB） |
+| WebView | `allowFileAccess=false`；Release 关闭 `WebContentsDebuggingEnabled`（仅 debug 验证包开启）；单 JS 桥 `QuanlianDownload.saveBase64`（可信域名 + ≤20MB） |
 | 权限 | INTERNET、ACCESS_NETWORK_STATE、CAMERA、WRITE_EXTERNAL_STORAGE(maxSdk28) 仅 4 项 |
-| 凭据 | 代码/资源/日志/截图/Git 中无账号密码、Token、Cookie |
-| 性能 | 标签首次进入才创建 WebView（懒加载）；切走 `onPause`；`onDestroy` 销毁全部 WebView 并移除 JS 接口；首屏 25s 超时兜底 |
-| 稳定性 | `onRenderProcessGone` 提示并重建；错误页区分断网/一般错误/SSL/5xx |
+| 凭据 | 代码/资源/日志/截图/Git 中无账号密码、Token、Cookie；接口验证只存结构摘要，不存原始响应 |
+| 多组织安全 | 不做原生组织切换；不持久化组织数据；原生若展示组织信息必须来自 `info_login` 且不缓存（见 `ORGANIZATION-ISOLATION-REPORT.md`） |
+| 性能 | 首屏 25s 超时兜底；官方 H5 缓存；不做业务数据本地持久化 |
 
-## 3. 与 v0.1.3 的差异
+## 3. 相对 v0.2.0 的变化
 
-| 项 | v0.1.3 | v0.2.0 |
+| 项 | v0.2.0（已回退） | v0.2.1 |
 |---|---|---|
-| 导航 | 单 WebView + 顶部工具栏 | 原生底部 5 标签 + 顶部工具栏 |
-| 首页/工作台/待办 | 无（H5 内导航） | 独立标签（H5 路由） |
-| 通讯录 | 无 | 原生占位（明确未开放） |
-| 我的 | 无（只有设置/关于入口） | 原生个人中心 |
-| 退出登录 | 设置页清 Cookie，不回刷页面 | 设置页或「我的」退出 → 全标签重置回登录页 |
-| 多标签 | 无 | 每标签独立 WebView/状态/返回栈 |
+| 一级导航 | 原生底部 5 标签 + H5 底部 4 标签（双导航） | 仅 H5 底部 4 标签 |
+| 容器 | 3 个 WebView 标签 | 单 WebView |
+| 通讯录 | 原生未开放占位页 | 移除（BLOCKED，不设入口） |
+| 我的 | 原生个人中心 | 移除（工具栏「更多」→ 设置/关于） |
+| 退出登录 | 全标签重置 | 设置页清会话 → 回登录页（修复） |
+| 接口验证 | 无 | 385 条档案 + 27 个 L4 + 33 项功能可行性矩阵 |
 
-## 4. 演进路线（架构层面）
+## 4. 演进原则（后续版本）
 
-- v0.3.0：原生首页数据层（读取 H5 会话后调用已验证的只读接口；失败自动回退 H5 首页）；路由统一（原生 → H5 参数传递）。
-- v0.4.0：附件预览/上传队列；页面参数总线（`schemaCode`/`objectId`）。
-- v0.5.0：原生通讯录/消息中心（组织与通知接口验证后）；评估 WebView 独立进程（`:webview`）与推送通道。
-- 不在客户端实现任何表单/流程/权限引擎；不做 service worker 式离线业务缓存。
+- v0.3.x：仅在满足门槛后引入原生能力；首批候选=已验证 L4 的只读数据（`info_login`、`get_work_count`、`list_apps`、`list_favorites_app`、`list_recent_bizModel`），且需先做 Token 内存桥接安全评审。**是否引入原生界面由导航方案与产品决策决定，接口可调用不等于要开发入口。**
+- 通讯录：L5 + 字段裁剪 + 层级/分页验证通过前不开发。
+- 消息中心/推送：无接口依据，不做。
+- 任何版本保持"单 H5 容器"为兜底形态：原生增强失败可完整回退到 H5。

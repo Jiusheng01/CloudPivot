@@ -2,20 +2,20 @@
   "name": "全链办公",
   "project": "cloudpivot-mobile-app",
   "packageId": "com.quanlian.office",
-  "versionName": "0.2.0",
-  "versionCode": 5,
+  "versionName": "0.2.1",
+  "versionCode": 6,
   "minSdk": 24,
   "targetSdk": 34,
   "compileSdk": 34,
-  "apk": "cloudpivot-mobile-v0.2.0.apk",
-  "apkSizeBytes": 5010765,
-  "apkSha256": "10bf50c0d5541f34e91e3c40cc46aa853f8f407754543813172e160caf1fc9d7",
+  "apk": "cloudpivot-mobile-v0.2.1.apk",
+  "apkSizeBytes": 4990105,
+  "apkSha256": "cdcf930daf92e264dd70907c415d2f526362872275ffa9c412000abd18013c71",
   "signing": {
     "scheme": "APK Signature Scheme v2",
     "certificateDn": "CN=Quanlian Office Internal Test, OU=Internal, O=Quanlian, L=Beijing, ST=Beijing, C=CN",
     "certificateSha256": "d0e0f3c3f8e2eac3005270e0f85ca05b946a0209b1e52bdcdba3f6b523775330",
     "type": "internal-test",
-    "note": "与 v0.1.0~v0.1.3 同一证书，可直接覆盖安装"
+    "note": "与 v0.1.0~v0.2.0 同一证书，可直接覆盖安装"
   },
   "defaultServer": "https://zc.quanlianbao.cn",
   "defaultEntry": "/mobile/",
@@ -29,16 +29,25 @@
     "adb": "37.0.3"
   },
   "changelog": [
-    "原生底部导航：首页 / 工作台 / 待办 / 通讯录 / 我的 五个标签，独立图标与选中态",
-    "多标签 WebView 框架：首页(/mobile/)、工作台(#/apps)、待办(#/my-instances/workitems) 各拥有独立 WebView、加载/错误/超时/下拉刷新与返回栈；懒加载并在切走时 onPause",
-    "原生「我的」个人中心：服务器地址、会话状态（推断展示，非权限依据）、设置、关于全链办公、清除缓存、退出登录并清除会话、版本号",
-    "通讯录：明确未开放占位页（云枢 H5 无独立通讯录路由），不做假数据",
-    "退出登录联动：我的/设置页退出后清除 Cookie+WebStorage 并重置全部网页标签回登录页",
-    "会话一致：某标签停留在过期登录页而其他标签已进入业务页时，切回自动重载目标路由",
-    "返回键：网页内优先后退；否则非首页标签回到首页；首页双击退出",
-    "安全基线不变：严格 TLS、禁明文、最小权限（4 项）、最小 JS 桥、Release 关闭 WebView 调试",
-    "继承 v0.1.3 全部能力：扫码页方向/取景框/扫描线、文件选择/拍照、下载与 Blob 桥、设置/关于、超时兜底与兼容脚本"
+    "方向纠偏：接口能力验证优先；回退 v0.2.0 原生底部 5 标签与多标签 WebView，删除通讯录占位页与原生「我的」，恢复单 H5 容器（唯一一级导航为云枢 H5 底部 4 标签）",
+    "清除会话联动修复：设置页退出登录并清除会话成功后返回 RESULT_SESSION_CLEARED，主界面清历史/缓存并重载入口回登录页",
+    "debug 构建使用独立应用名「全链办公·验证」（com.quanlian.office.debug），仅内部验证不发布",
+    "接口验证：385 条接口档案（L1 274 / L2 79 / L3 5 / L4 27），功能可行性矩阵 33 项；路径口径 /api/api/...、列表接口需 isMobile=true",
+    "报告：API 验证、功能可行性、通讯录可行性（BLOCKED）、登录会话、组织隔离、导航重设计",
+    "继承 v0.1.3 全部壳能力：扫码页方向/取景框/光波、文件选择/拍照、下载与 Blob 桥、设置/关于、超时兜底与兼容脚本",
+    "安全基线不变：严格 TLS、禁明文、最小权限（4 项）、最小 JS 桥、Release 关闭 WebView 调试"
   ],
-  "builtAt": "2026-12-19T16:33:00+08:00",
-  "buildResult": "BUILD SUCCESSFUL"
+  "builtAt": "2026-12-19T22:11:00+08:00",
+  "buildResult": "BUILD SUCCESSFUL",
+  "history": [
+    {
+      "versionName": "0.2.0",
+      "versionCode": 5,
+      "apk": "cloudpivot-mobile-v0.2.0.apk",
+      "apkSizeBytes": 5010765,
+      "apkSha256": "10bf50c0d5541f34e91e3c40cc46aa853f8f407754543813172e160caf1fc9d7",
+      "status": "reverted-snapshot",
+      "note": "原生 5 标签 + 多标签 WebView；因双导航与无能力支撑的通讯录占位页，已于 v0.2.1 回退；实现保存在分支 backup/v0.2.0-snapshot"
+    }
+  ]
 }

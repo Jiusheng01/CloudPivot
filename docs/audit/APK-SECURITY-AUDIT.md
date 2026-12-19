@@ -1,20 +1,20 @@
 # APK 安全审计（APK-SECURITY-AUDIT）
 
-> 审计对象：v0.2.0（`com.quanlian.office` 0.2.0(5)），SHA256 `10bf50c0…af1fc9d7`。基线 v0.1.3。
+> 审计对象：**v0.2.1**（`com.quanlian.office` 0.2.1(6)），SHA256 `cdcf930daf92e264dd70907c415d2f526362872275ffa9c412000abd18013c71`；基线 v0.1.3（单 H5 容器）。v0.2.0 原生 5 标签实现已被 v0.2.1 回退，其评审结论保留在文末历史章节。
 > 标签：`observed` / `inferred` / `unverified` / `N/A`。
 
 ## 1. 构建与签名配置（observed）
 
 | 检查项 | 结果 | 等级 |
 |---|---|---|
-| Release 签名使用内部测试证书（keystore 不入库 `.gitignore`） | 通过 | observed |
-| 签名方案 v2 | 通过（v1/v3 未启用，minSdk 24 下 v2 足够） | observed |
-| v0.1.3 → v0.2.0 同证书覆盖安装 | 通过 | observed |
-| `debuggable=false`（Release） | 通过（Manifest/默认） | observed |
-| `allowBackup=false` | 通过 | observed |
-| `usesCleartextTraffic=false` + `network_security_config`（仅系统信任锚，明文禁止） | 通过 | observed |
-| WebView 调试：`setWebContentsDebuggingEnabled(BuildConfig.DEBUG)` | Release 关闭 | observed（代码） |
-| `android:exported` 显式声明 | 全部 Activity 显式；仅 Splash exported=true（LAUNCHER 必需） | observed |
+| Release 签名使用内部测试证书（`keystore/internal-test.jks`，`.gitignore` 不入库） | 通过 | observed |
+| 签名方案 v2（v1/v3/v3.1/v4 未启用；minSdk 24 下 v2 足够） | 通过（`apksigner verify` 输出 `v2: true`） | observed |
+| 与 v0.1.0~v0.2.0 同证书覆盖安装 | 通过（证书 SHA256 `d0e0f3c3…775330`） | observed |
+| `debuggable=false`（Release） | 通过 | observed |
+| `allowBackup=false`、`usesCleartextTraffic=false` | 通过（aapt2 xmltree） | observed |
+| `network_security_config`（仅系统信任锚，明文禁止） | 通过 | observed |
+| WebView 调试：Release 关闭；仅 debug 验证包（`com.quanlian.office.debug`）在 `BuildConfig.DEBUG` 下开启 `WebContentsDebuggingEnabled` | 通过；debug 包不发布，测试结束已登出 | observed（代码 + 真机） |
+| `android:exported` 显式声明 | 全部 Activity 显式；仅 `SplashActivity`（LAUNCHER）与 AndroidX `ProfileInstallReceiver`（DUMP 保护）exported=true | observed |
 
 ## 2. 权限最小化（observed）
 
@@ -40,34 +40,40 @@
 | 文件选择 | 仅 `ACTION_GET_CONTENT` + 可选相机拍照（FileProvider 临时授权）；不接受任意本地路径 |
 | 下载 | `DownloadListener` 仅可信 host；Cookie 仅取目标 URL 对应 Cookie；Blob 下载经 JS 桥校验 |
 | 扫码结果 | 仅可信 host 的 https 可加载；http 升级 https；其他内容仅提示不加载；日志仅记 host 与分支，不记录二维码内容 |
-| 会话清理 | 退出登录清除 Cookie + WebStorage 并重置全部 WebView；`onPause` 时 flush Cookie |
+| 会话清理 | v0.2.1 修复：设置页「退出登录并清除会话」→ 清 Cookie（`removeAllCookies` + `flush`）+ `WebStorage.deleteAllData` → `RESULT_SESSION_CLEARED` 回调主界面 → `clearHistory`、`clearCache(false)`、重载入口 → 登录页（真机验证，见 DEVICE-TEST-REPORT） |
 | 二维码/剪贴板 | 无剪贴板读取，无后台剪贴板监听 |
 
 ## 4. 敏感信息与隐私
 
 | 检查项 | 结果 | 等级 |
 |---|---|---|
-| 源码/资源/日志/APK 中硬编码账号密码/Token/Cookie | 未发现（dex 字符串审计仅默认服务器 URL） | observed |
+| 源码/资源/日志/APK 中硬编码账号密码/Token/Cookie | 未发现（dex URL 仅默认服务器；凭据关键字仅命中 AndroidX/ZXing 符号） | observed |
 | 日志输出敏感数据 | `Log.i` 仅记录 host 与接受/拒绝分支；异常日志为通用消息 | observed |
-| 测试凭据 | 仅通过环境变量 `TEST_USER`/`TEST_PWD`；本次未提供，未写入任何文件 | observed |
-| 首次/第三方数据上传 | 无统计分析 SDK、无广告 SDK | observed |
-| 截图/证据脱敏 | 真机截图仅含登录页/原生页面；eTeams 研究截图已高斯模糊去除姓名/头像/组织/联系人 | observed |
+| 测试凭据 | 仅环境变量 `TEST_USER`/`TEST_PWD`；本轮验证由用户本人在真机手动登录，未向任何文件/命令写入密码 | observed |
+| 接口实时验证数据 | 通过 debug 包 CDP 只读 GET；Token 仅在页面内存读取组头，不落盘；只保存 HTTP 状态/errcode/errmsg/结构摘要（键名、类型、长度、计数），不保存原始响应 | observed |
+| 第三方数据上传 | 无统计分析/广告/推送 SDK | observed |
+| 截图/证据脱敏 | 截图仅含登录页/业务首页/设置页；无姓名/手机号/Token | observed |
 
-## 5. 新增代码安全评审（v0.2.0）
+## 5. 新增/变更代码安全评审（v0.2.1）
 
 | 变更 | 风险点 | 结论 |
 |---|---|---|
-| 多标签 WebView（每标签独立 WebView + 同一 JS 桥名） | 每个 WebView 绑定独立 `DownloadBridge(page)`，保存时校验发起页面 URL host | 通过 |
-| 会话状态推断展示 | 仅用于「我的」页文案，不参与任何访问控制 | 通过 |
-| 退出登录联动 | 清 Cookie/WebStorage 后重置所有标签，避免残留旧页面继续显示业务数据 | 通过 |
-| 扫码结果写入当前标签 | 若当前为原生标签则先切回首页再加载；仍走可信域名校验 | 通过 |
-| 文件选择回调 | `chooserPage` 仅记录来源标签，回调只交给原 `ValueCallback`；无跨页面泄漏 | 通过 |
-| 未调用 `removeAllCookies` 同步回调 | WebView 清 Cookie 是异步行为，`flush` + 重置加载为目标路由；如个别机型残留可后续监听 `removeAllCookies(null)` 回调 | 待观察（unverified） |
+| 回退 v0.2.0 多标签与原生 5 标签（删除 `MainTab`、`ui/WebTabPage`、通讯录占位页、原生「我的」） | 减少 WebView 实例与页面状态，攻击面缩小；消除双导航 | 通过（净减代码） |
+| `MainActivity` 注册 `settingsLauncher`（`registerForActivityResult`）接收 `RESULT_SESSION_CLEARED` | 回调中清历史/缓存并重载入口；无外部输入 | 通过 |
+| `SettingsActivity` 恢复 `RESULT_SESSION_CLEARED = 100` 并仅在 `clearSession()` 成功后 `setResult` | 清会话失败不会误报成功；仍走原有 Cookie/WebStorage 清理 | 通过 |
+| debug 构建 `resValue app_name = "全链办公·验证"` + 独立 `applicationIdSuffix .debug` | 仅 debug；与正式包并存不覆盖；不进入 release APK（release 审计确认 label 为「全链办公」、包名 `com.quanlian.office`） | 通过 |
 
 ## 6. 残余风险
 
-1. **登录后业务权限**：客户端无法验证服务端权限模型；一切以云枢服务端为准（unverified，B-01 阻塞）。
+1. **登录后业务权限**：客户端无法验证服务端权限模型；一切以云枢服务端为准。单账号（`admin:false`）只读接口达 L4；**多账号/多组织隔离（L5）未验证**，故通讯录类不做原生界面。
 2. **H5 侧 XSS/跳转**：依赖云枢官方前端安全质量；原生仅做 URL/域名边界与危险 scheme 拦截。
-3. **系统 WebView 漏洞**：依赖设备系统 WebView 版本更新（已知限制，N/A 于应用层）。
-4. **内部测试证书**：正式发布前需替换为正式签名并妥善保管（当前仅内部测试）。
-5. **JS 桥**：`saveBase64` 接收页面传入的 base64，已限制域名与大小；恶意页面若在可信域名内被注入仍需云枢前端防护。
+3. **系统 WebView 漏洞**：依赖设备系统 WebView 版本更新（应用层 N/A）。
+4. **内部测试证书**：正式发布前需替换为正式签名并妥善保管。
+5. **JS 桥**：`saveBase64` 接收页面传入的 base64，已限制域名与大小；可信域名内被注入仍需云枢前端防护。
+6. **debug 验证包**：`com.quanlian.office.debug` 开启 WebView 调试，仅限内部验证，**不得分发**；本轮验证结束已退出登录。
+
+---
+
+## 附录：v0.2.0 安全评审结论（历史，已回退）
+
+v0.2.0 多标签 WebView（每标签独立 WebView + 同 JS 桥名绑定独立 `DownloadBridge(page)` 校验来源）、退出登录重置全部标签、扫码结果写入当前标签、文件选择回调绑定 `chooserPage` 等评审均通过；其"未开放通讯录占位页"与"原生会话状态推断"仅展示用途、不作权限依据。v0.2.1 回退后上述新增面均已移除，仅保留 `RESULT_SESSION_CLEARED` 联动。

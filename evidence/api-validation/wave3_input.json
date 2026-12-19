@@ -1,0 +1,12 @@
+[
+ {"key":"org.department.get_dept_info.deptId","url":"/api/api/organization/department/get_dept_info?deptId={myDeptId}"},
+ {"key":"org.runtime.department.get_dept_info.deptId","url":"/api/api/runtime/organization/department/get_dept_info?deptId={myDeptId}&sourceType=portal"},
+ {"key":"org.department.tree.byRootDept","url":"/api/api/organization/department/tree?deptId={rootDeptId}"},
+ {"key":"org.runtime.department.tree.byRootDept","url":"/api/api/runtime/organization/department/tree?deptId={rootDeptId}&sourceType=portal"},
+ {"key":"favorites.list_favorites_app.isMobile","url":"/api/api/runtime/favorites/list_favorites_app?isMobile=true"},
+ {"key":"favorites.list_recently_used_app.isMobile","url":"/api/api/runtime/favorites/list_recently_used_app?isMobile=true"},
+ {"key":"auth.getKey.apiHost","url":"/api/public/getKey"},
+ {"key":"org.department.get_parent_departments","url":"/api/api/organization/department/get_parent_departments?deptId={myDeptId}"},
+ {"key":"org.runtime.get_participant_tree","url":"/api/api/runtime/organization/department/get_participant_tree"},
+ {"key":"org.runtime.getSelectorRange","url":"/api/api/runtime/organization/user/getSelectorRange"}
+]

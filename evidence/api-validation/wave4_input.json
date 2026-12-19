@@ -1,0 +1,5 @@
+[
+ {"key":"org.department.get_parent_departments.departmentId","url":"/api/api/organization/department/get_parent_departments?departmentId={myDeptId}"},
+ {"key":"org.runtime.getSelectorRange.POST","url":"/api/api/runtime/organization/user/getSelectorRange","method":"POST"},
+ {"key":"org.department.get_user_parent_depts","url":"/api/api/organization/department/get_user_parent_depts?userId={ownId}"}
+]

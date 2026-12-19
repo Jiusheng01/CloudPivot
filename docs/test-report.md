@@ -290,3 +290,54 @@ TEST_USER=... TEST_PWD=... APK=/d/AndroidProjects/cloudpivot-mobile-app/release/
 ### 12.5 遗留
 
 - 登录与业务流程测试仍 **BLOCKED（B-01：未提供有效测试账号凭据）**，与 v0.1.3 扫码改动无关。
+
+---
+
+## 13. v0.2.1 方向纠偏后的真机与接口验证（2026-12-19 17:00~23:00 GMT+8）
+
+> 说明：本节省略取代第 7 节"B-01 阻塞"的旧结论（登录已由用户真机手动完成）。测试对象：`release/cloudpivot-mobile-v0.2.1.apk`（0.2.1/6，SHA256 `cdcf930d…013c71`）与 debug 验证包 `com.quanlian.office.debug`（不发布）。设备：Xiaomi 15（24129PN74C，Android 17 / API 37，1200×2670，USB `5ac0e127`）。证据：`evidence/device-v0.2.1/`、`evidence/api-validation/`。
+
+### 13.1 登录与会话（页面级）
+
+| 用例 | 结果 | 证据 |
+|---|---|---|
+| T-01 官方登录页渲染 | PASS | 启动后显示「欢迎使用奥哲·云枢」「当前组织 美霖创服｜切换组织」 |
+| T-02 用户手动登录（正式版） | PASS（用户确认） | 登录后 `01-home.png` / `10-r2-home.png` 进入 H5 门户；凭据未经任何工具 |
+| T-03 登录有效性判定（接口级） | PASS | `GET /api/organization/user/info_login` → HTTP 200、errcode 0、`admin:false` |
+| T-04 未认证行为 | PASS | 无/无效 token 调 `/api/api/*` → HTTP 401、errcode 401 |
+| T-05 退出/清除会话（debug 验证包） | PASS | `21-debug-settings.png` → `22-debug-confirm.png` → `23-debug-after-logout.png`（回官方登录页） |
+| T-06 Token 过期/刷新/吊销 | NOT RUN | 未验证（避免主动制造失效） |
+
+### 13.2 v0.2.1 UI 与导航（真机）
+
+| 用例 | 结果 | 说明 |
+|---|---|---|
+| U-01 覆盖安装 v0.2.0 → v0.2.1 | PASS | 同证书 v2；`dumpsys package` → 0.2.1 / 6 |
+| U-02 无原生底部导航（双导航消除） | PASS | `01-home.png`：仅 H5 底部 4 标签（首页/流程中心/应用列表/设置） |
+| U-03 门户首页 | PASS | `10-r2-home.png` |
+| U-04 应用列表 | PASS | `02-apps-tab.png`：默认/众创两分组，应用「机械租赁项目管理」 |
+| U-05 工具栏菜单（扫一扫/刷新/设置/关于） | PASS | `11-r2-menu.png`、`ui-menu.xml` |
+| U-06 设置页 | PASS | `12-r2-settings.png`：版本 0.2.1 |
+| U-07 返回键 | PASS | `13-r2-back-home.png` |
+| U-08 应用详情二级页无 H5 底栏 | PARTIAL | `14/15-r2-app-detail*.png`：无底栏，但内容区为空（原因未确认，TD-03；不视为通过） |
+| U-09 崩溃/ANR | PASS（无） | `logcat -b crash -d` 无记录 |
+
+### 13.3 接口只读验证（授权会话，经 debug 验证包 CDP）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 方式 | CDP `Runtime.evaluate` 页面上下文 `fetch` 只读 GET；token 仅内存读取，不落盘原始响应 | `evidence/api-validation/live_validate.mjs` |
+| 波次 | 4 波（wave1~4） | `live-session-wave1~4.json`、`wave1~4_input.json` |
+| 档案 | 385 条（L1 274 / L2 79 / L3 5 / L4 27） | `docs/research/api-validation/api-validation-results.json` |
+| L4 清单 | 27 个（当前用户、租户/组织、应用/分组/收藏/最近、待办计数/待办/已办/待阅/我发起、部门树/部门详情/成员/搜索/本人部门/概要） | `API-VALIDATION-REPORT.md` §4 |
+| 异常/受限 | 404 1 条（`list_recently_used_app`）；40005 权限不足 1 条（`get_corp_root_dept_info`）；10005/10009/40007/50000 若干 | `API-VALIDATION-REPORT.md` §5 |
+| 负向/权限验证 | 仅单账号（`admin=false`）普通员工只读；未越权、未批量抓取、未写操作 | — |
+| 多账号/多组织隔离（L5） | NOT RUN（BLOCKED：需第二普通账号 + 第二组织授权） | `ORGANIZATION-ISOLATION-REPORT.md` |
+| 写操作验证 | NOT RUN（BLOCKED：需授权隔离实验应用） | `DEVELOPMENT-ROADMAP.md` |
+
+### 13.4 结论
+
+- 通过：安装、单导航、登录（页面级）、门户、应用列表、工具栏、设置、返回键、清会话（debug 包）、27 个接口 L4、无崩溃。
+- 部分通过：应用详情二级页（U-08，内容区为空原因未确认）。
+- 未执行/阻塞：L5 多账号多组织、写操作、Token 过期/刷新/吊销、正式版清会话直接复测、断网/横竖屏/后台/进程重启复测。
+- 任何"已验证"结论仅限单账号单组织只读范围；详见 `docs/research/api-validation/API-VALIDATION-REPORT.md`。

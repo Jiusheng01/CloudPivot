@@ -1,0 +1,83 @@
+{
+ "scanned_files": 1110,
+ "source": "mobile_js except 19079.a96a18f1.js (API definition module)",
+ "refs": {
+  "/api/runtime/organization/user/simple_info": {
+   "11294.0cb24976.js": 1
+  },
+  "/api/qrcode/generate_qrcode": {
+   "12204.1f1c39de.js": 1,
+   "23260.b97f1d7f.js": 1,
+   "24799.2e77beaa.js": 1,
+   "45215.15b780d4.js": 1,
+   "97265.4ecde86b.js": 1,
+   "97750.ba1c686b.js": 1,
+   "form-pc.446b78f3.js": 1,
+   "pc-view-9a2969ca.13ea1473.js": 1
+  },
+  "/api/organization/user/info": {
+   "33423.64c68b24.js": 1,
+   "52105.3c7f18be.js": 1,
+   "72201.b18815df.js": 1
+  },
+  "/api/runtime/form/get_message_form_url": {
+   "33423.64c68b24.js": 1,
+   "52105.3c7f18be.js": 1,
+   "72201.b18815df.js": 1
+  },
+  "/api/workflow/list": {
+   "36394.260c5cb0.js": 5,
+   "71173.ff09df2d.js": 5,
+   "72201.b18815df.js": 5,
+   "75554.6fc9e863.js": 5,
+   "7712.c887c16e.js": 5,
+   "86908.4f4c1252.js": 5
+  },
+  "/api/workflow/get_header": {
+   "36394.260c5cb0.js": 1,
+   "71173.ff09df2d.js": 1,
+   "72201.b18815df.js": 1,
+   "75554.6fc9e863.js": 1,
+   "7712.c887c16e.js": 1,
+   "86908.4f4c1252.js": 1
+  },
+  "/api/organization/role/get_rolegroup_by_code": {
+   "36394.260c5cb0.js": 1,
+   "71173.ff09df2d.js": 1,
+   "72201.b18815df.js": 1,
+   "75554.6fc9e863.js": 1,
+   "7712.c887c16e.js": 1,
+   "86908.4f4c1252.js": 1
+  },
+  "/api/runtime/workflow/list_instances": {
+   "36394.260c5cb0.js": 1,
+   "71173.ff09df2d.js": 1,
+   "72201.b18815df.js": 1,
+   "75554.6fc9e863.js": 1,
+   "7712.c887c16e.js": 1,
+   "86908.4f4c1252.js": 1
+  },
+  "/api/runtime/workflow/reject_workItem": {
+   "36394.260c5cb0.js": 1,
+   "71173.ff09df2d.js": 1,
+   "72201.b18815df.js": 1,
+   "75554.6fc9e863.js": 1,
+   "7712.c887c16e.js": 1,
+   "86908.4f4c1252.js": 1
+  },
+  "/api/runtime/workflow/list_reject_activities": {
+   "36394.260c5cb0.js": 1,
+   "71173.ff09df2d.js": 1,
+   "72201.b18815df.js": 1,
+   "75554.6fc9e863.js": 1,
+   "7712.c887c16e.js": 1,
+   "86908.4f4c1252.js": 1
+  },
+  "/api/system/plugin/checkPluginPermission": {
+   "72201.b18815df.js": 1
+  },
+  "/api/runtime/form/get_form_url": {
+   "72201.b18815df.js": 1
+  }
+ }
+}

@@ -48,6 +48,8 @@ android {
             versionNameSuffix '-debug'
             minifyEnabled false
             debuggable true
+            // 与正式包并存时便于区分：调试/验证包显示独立名称
+            resValue "string", "app_name", "${appName}·验证"
         }
         release {
             minifyEnabled false

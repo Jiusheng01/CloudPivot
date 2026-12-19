@@ -1,0 +1,70 @@
+[
+ {
+  "key": "user.info_login",
+  "url": "/api/api/organization/user/info_login"
+ },
+ {
+  "key": "workflow.get_work_count",
+  "url": "/api/api/runtime/workflow/get_work_count"
+ },
+ {
+  "key": "workflow.search_workitems",
+  "url": "/api/api/runtime/workflow/search_workitems?page=0&size=1"
+ },
+ {
+  "key": "workflow.list_finished_workitems",
+  "url": "/api/api/runtime/workflow/list_finished_workitems?page=0&size=1"
+ },
+ {
+  "key": "workflow.search_circulates",
+  "url": "/api/api/runtime/workflow/search_circulates?page=0&size=1"
+ },
+ {
+  "key": "app.list_apps",
+  "url": "/api/api/runtime/app/list_apps"
+ },
+ {
+  "key": "app.list_app_groups",
+  "url": "/api/api/runtime/app/list_app_groups"
+ },
+ {
+  "key": "favorites.list_favorites_app",
+  "url": "/api/api/runtime/favorites/list_favorites_app"
+ },
+ {
+  "key": "favorites.list_recently_used_app",
+  "url": "/api/api/runtime/favorites/list_recently_used_app"
+ },
+ {
+  "key": "org.department.tree",
+  "url": "/api/api/organization/department/tree"
+ },
+ {
+  "key": "org.runtime_department.tree",
+  "url": "/api/api/runtime/organization/department/tree?sourceType=portal"
+ },
+ {
+  "key": "org.department.root_info",
+  "url": "/api/api/organization/department/get_corp_root_dept_info"
+ },
+ {
+  "key": "org.user.departments",
+  "url": "/api/api/organization/user/departments"
+ },
+ {
+  "key": "org.user.tree_search.nonexistent",
+  "url": "/api/api/organization/user/tree/search?name=__no_such_person_zz__"
+ },
+ {
+  "key": "org.user.tree_search.runtime.nonexistent",
+  "url": "/api/api/runtime/organization/user/tree/search?name=__no_such_person_zz__&sourceType=portal"
+ },
+ {
+  "key": "auth.all_corp_info",
+  "url": "/user/public/relatedcorp/all_corp_info"
+ },
+ {
+  "key": "app.search_bizModels",
+  "url": "/api/api/runtime/app/search_bizModels?name=__no_such_app_zz__"
+ }
+]

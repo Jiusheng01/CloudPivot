@@ -1,69 +1,87 @@
 # APK 版本差异（APK-VERSION-DIFF）
 
-> 对比：v0.1.3（`53c6d71`）→ v0.2.0（本次）｜工具：`apk-reverse/scripts/apk_diff.py`、`aapt2`、`apksigner`、`dex_strings.py`。
+> 当前版本：**v0.2.1**（2026-12-19，回退 v0.2.0 原生 5 标签 + 接口能力验证）｜工具：`apk-reverse/scripts/apk_diff.py`、`aapt2`、`apksigner`、`dex_strings.py`。
+> 对比基线：v0.2.0（快照，已回退）与 v0.1.3（单 H5 容器基线）。
 
 ## 1. 身份与元数据
 
-| 项 | v0.1.3 | v0.2.0 | 差异 |
+| 项 | v0.1.3 | v0.2.0 | v0.2.1 |
 |---|---|---|---|
-| 包名 | com.quanlian.office | com.quanlian.office | 不变 |
-| versionName | 0.1.3 | 0.2.0 | +0.0.7 |
-| versionCode | 4 | 5 | +1 |
-| APK 大小 | 4,989,605 B | 5,010,765 B | +21,160 B（+0.42%） |
-| SHA256 | `8c1bba43…5f4b57` | `10bf50c0…f1fc9d7` | 新 |
-| 签名证书 SHA256 | `d0e0f3c3…775330` | 同左 | 一致（可覆盖） |
-| 签名方案 | v2 | v2 | 一致 |
-| minSdk / targetSdk | 24 / 34 | 24 / 34 | 一致 |
-| 权限 | 4 项 | 4 项 | 无新增 |
-| 导出组件 | Splash + ProfileInstallReceiver | 同左 | 无变化 |
-| 组件总数（Activity/Provider/Receiver） | 6/2/1 | 6/2/1 | 无变化（新页面为 Fragment/View 级，不是 Activity） |
+| 包名 | com.quanlian.office | com.quanlian.office | com.quanlian.office |
+| versionName | 0.1.3 | 0.2.0 | 0.2.1 |
+| versionCode | 4 | 5 | 6 |
+| APK 大小 | 4,989,605 B | 5,010,765 B | 4,990,105 B |
+| SHA256 | `8c1bba43…5f4b57` | `10bf50c0…f1fc9d7` | `cdcf930d…013c71` |
+| 签名证书 SHA256 | `d0e0f3c3…775330` | 同左 | 同左（可覆盖） |
+| 签名方案 | v2 | v2 | v2 |
+| minSdk / targetSdk | 24 / 34 | 24 / 34 | 24 / 34 |
+| 权限 | 4 项+动态权限 | 同左 | 同左（无新增） |
+| 导出组件 | Splash + ProfileInstallReceiver | 同左 | 同左 |
+| 条目数 | 925 | 936 | 925 |
+| dex 字节数 | 9,195,764 | 9,210,176 | 9,196,880 |
+| 自有顶层类 | 11 | 13 | 11 |
 
-## 2. 条目级差异（`apk_diff.py --summary`）
+## 2. v0.2.0 → v0.2.1（回退）
 
 ```
-A (v0.1.3) entries=925
-B (v0.2.0) entries=936
-only in A (removed) : 0
-only in B (added)   : 11
+A (v0.2.0) entries=936
+B (v0.2.1) entries=925
+only in A (removed) : 11
+only in B (added)   : 0
 content changed     : 163
 identical           : 762
 ```
 
-新增 11 项（资源）：
-- `res/menu/menu_bottom_nav.xml`（底部导航菜单）
-- `res/layout/view_tab_web.xml`、`view_tab_contacts.xml`、`view_tab_profile.xml`（从 `activity_main.xml` 拆出的标签页布局）
-- `res/color/nav_item.xml`（导航选中色选择器）
-- `res/drawable/ic_nav_home.xml`、`ic_nav_apps.xml`、`ic_nav_todo.xml`、`ic_nav_contacts.xml`、`ic_nav_me.xml`
+移除 11 项（v0.2.0 新增的双导航资源）：
+- `res/menu/menu_bottom_nav.xml`
+- `res/layout/view_tab_web.xml`、`view_tab_contacts.xml`、`view_tab_profile.xml`
+- `res/color/nav_item.xml`
+- `res/drawable/ic_nav_home/apps/todo/contacts/me.xml`（5 个）
 - `res/drawable/bg_pill.xml`
-- （编译产物中已合并资源表，此处按源资源计 11 项）
 
-内容变化（163 项）：`classes.dex`（MainActivity 重写、新增 MainTab/WebTabPage、SettingsActivity 返回值）、`resources.arsc`、`AndroidManifest.xml`（资源引用与版本）、编译后的布局/菜单/字符串等。
+DEX：删除 `MainTab`、`ui.WebTabPage`；`MainActivity` 还原为单 WebView + `settingsLauncher` 会话清理回调；`SettingsActivity` 恢复 `RESULT_SESSION_CLEARED = 100`。
 
-## 3. DEX 变化（dex_strings 统计）
+功能差异（用户可见）：
 
-| 项 | v0.1.3 | v0.2.0 |
+| 功能 | v0.2.0 | v0.2.1 |
 |---|---|---|
-| 自有顶层类 | 10 | 12（+MainTab、ui.WebTabPage） |
-| 类条目总数（扫描计数） | 5,001 | 5,001 |
-| 依赖 | AndroidX、Material、ZXing、SwipeRefreshLayout | 不变（未新增依赖） |
-| native 库 | 无 | 无 |
+| 底部导航 | 原生 5 标签（与 H5 底部 4 标签并存，双导航） | **无原生导航**；仅 H5 自带底部 4 标签 |
+| 首页/工作台/待办 | 独立 WebView 标签 | 单 WebView，H5 内导航 |
+| 通讯录 | 原生未开放占位页 | 移除（不设入口） |
+| 我的 | 原生个人中心 | 移除（保留工具栏「更多」菜单） |
+| 退出登录 | 全标签重置 | 设置页清除会话 → 主界面 `clearHistory` + 重载入口回登录页 |
+| 扫码/文件/下载/错误页/超时/外链/安全基线 | 保留 | 保留（同 v0.1.3） |
+| 应用内二级页 | — | 独立 WebView（H5 路由），无 H5 底部导航（真机观察） |
 
-## 4. 功能差异（用户可见）
+## 3. v0.1.3 → v0.2.1（净差异）
 
-| 功能 | v0.1.3 | v0.2.0 |
-|---|---|---|
-| 底部导航 | 无 | 5 标签（首页/工作台/待办/通讯录/我的） |
-| 首页 | 单 WebView（入口 `/mobile/`） | 首页标签（`/mobile/`） |
-| 工作台 | H5 内导航 | 独立标签（`#/apps`） |
-| 待办 | H5 内导航 | 独立标签（`#/my-instances/workitems`） |
-| 通讯录 | 无 | 原生占位（明确未开放） |
-| 我的 | 无（仅工具栏菜单） | 原生个人中心（服务器/会话状态/设置/关于/清缓存/退出/版本） |
-| 退出登录 | 设置页清 Cookie（页面不刷新） | 清除后所有标签重置并回登录页 |
-| 返回键 | WebView 后退→双击退出 | 网页后退→非首页回首页→双击退出 |
-| 会话过期页刷新 | 无 | 其他标签已登录时自动重载过期登录页 |
+```
+A (v0.1.3) entries=925
+B (v0.2.1) entries=925
+only in A (removed) : 0
+only in B (added)   : 0
+content changed     : 5
+identical           : 920
+```
 
-## 5. 回归结论
+| 变更条目 | 说明 |
+|---|---|
+| `classes.dex` | 9,195,764 → 9,196,880 B（+1,116 B）：`MainActivity` `settingsLauncher` + `SettingsActivity` `RESULT_SESSION_CLEARED` |
+| `AndroidManifest.xml` | 同大小 9,048 B（versionCode/versionName 编码变化） |
+| `assets/dexopt/baseline.prof` / `.profm` | 随 dex 变化的编译产物 |
+| `META-INF/version-control-info.textproto` | 构建元数据 |
 
-- 覆盖安装成功（同证书 v2）。
-- 真机（Xiaomi 15 / Android 17）启动、5 标签切换、通讯录占位、我的页、设置页、退出登录确认→个人中心状态更新→首页回登录页、工作台返回键回首页、无崩溃/无 crash buffer 记录。详见 `docs/audit/DEVICE-TEST-REPORT.md`。
-- 登录后业务回归：BLOCKED（B-01 凭据）。
+即：**相对 v0.1.3 仅一处行为修正（清除会话回登录页），无资源增删、无权限/组件变化**。
+
+## 4. v0.1.3 → v0.2.0（历史快照，已被回退）
+
+- 新增 11 项导航相关资源，变更 163 项（`MainActivity` 重写为多标签壳、新增 `MainTab`/`ui.WebTabPage`）。
+- 用户可见差异：原生 5 标签、多标签 WebView、通讯录占位、原生「我的」、退出登录全标签重置、返回栈、过期登录页自动重载。
+- 处置：v0.2.0 实现保存在分支 `backup/v0.2.0-snapshot`（提交 `598228e`），`release/cloudpivot-mobile-v0.2.0.apk` 保留作历史；master 已回退。
+
+## 5. 回归结论（v0.2.1）
+
+- 覆盖安装成功（同证书 v2，v0.2.0 → v0.2.1 与 v0.1.3 → v0.2.1 均可）。
+- 真机（Xiaomi 15 / Android 17）验证：单导航（仅 H5 底部 4 标签）、应用列表（默认/众创两分组、应用「机械租赁项目管理」）、应用二级页无 H5 底栏（但内容区为空，原因未确认，见 DEVICE-TEST-REPORT 备注）、工具栏菜单、设置页显示版本 0.2.1、设置页清除会话回登录页（debug 验证包实测，截图 23）、无崩溃。
+- 登录后接口只读验证：单账号（`admin:false`）4 波共 27 个接口 L4（见 `docs/research/api-validation/API-VALIDATION-REPORT.md`）。
+- 多账号/多组织隔离（L5）：未验证。
