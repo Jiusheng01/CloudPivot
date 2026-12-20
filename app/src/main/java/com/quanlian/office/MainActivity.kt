@@ -53,6 +53,7 @@ import com.journeyapps.barcodescanner.ScanOptions
 import com.quanlian.office.scan.ScanActivity
 import com.quanlian.office.util.AppPrefs
 import com.quanlian.office.util.NetworkMonitor
+import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.security.SecureRandom
@@ -257,6 +258,10 @@ class MainActivity : AppCompatActivity() {
                 startActivity(Intent(this, AboutActivity::class.java))
                 true
             }
+            R.id.action_native_demo -> {
+                startActivity(Intent(this, NativeDemoActivity::class.java))
+                true
+            }
             else -> false
         }
     }
@@ -295,6 +300,43 @@ class MainActivity : AppCompatActivity() {
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 return handleUri(request.url, request.isForMainFrame)
+            }
+
+            /**
+             * 审计 F-05 补充修复：Android WebView 的 shouldOverrideUrlLoading 不回调 iframe 文档加载，
+             * 故在资源请求阶段拦截子框架（iframe）文档导航：仅允许可信域名的 https 文档在框内加载；
+             * 不可信域名 / 明文 http 的子框架文档直接返回 403 空响应，不发起真实网络请求，
+             * 从而避免第三方页面在应用 WebView 内渲染或诱导跳转。
+             * 仅针对文档型请求（Sec-Fetch-Dest=iframe/frame 或 Accept 含 text/html），不影响图片/脚本/XHR 等子资源。
+             */
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                if (!request.isForMainFrame) {
+                    val headers = request.requestHeaders
+                    val dest = headers?.entries
+                        ?.firstOrNull { it.key.equals("Sec-Fetch-Dest", ignoreCase = true) }
+                        ?.value?.lowercase()
+                    val accept = headers?.entries
+                        ?.firstOrNull { it.key.equals("Accept", ignoreCase = true) }
+                        ?.value?.lowercase().orEmpty()
+                    val isDocumentNav = dest == "iframe" || dest == "frame" || dest == "fencedframe" ||
+                        (dest == null && accept.contains("text/html"))
+                    if (isDocumentNav) {
+                        val scheme = request.url.scheme?.lowercase()
+                        val trusted = scheme == "https" && AppPrefs.isTrustedHost(this@MainActivity, request.url.host)
+                        if (!trusted) {
+                            Log.i(TAG, "blocked subframe document: scheme=" + scheme + " dest=" + dest)
+                            return WebResourceResponse(
+                                "text/plain",
+                                "utf-8",
+                                403,
+                                "Blocked",
+                                mapOf("Cache-Control" to "no-store"),
+                                ByteArrayInputStream(ByteArray(0)),
+                            )
+                        }
+                    }
+                }
+                return super.shouldInterceptRequest(view, request)
             }
 
             override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {

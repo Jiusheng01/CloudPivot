@@ -409,3 +409,23 @@ TEST_USER=... TEST_PWD=... APK=/d/AndroidProjects/cloudpivot-mobile-app/release/
 - 多机型/多系统版本（Android 7~15 各 OEM）矩阵：未执行；本次仅 Xiaomi 15 / Android 17 真机。
 - 密码框聚焦时设备隐私保护使 `screencap` 黑屏，该瞬间画面无法截图，以 CDP 量化数据与脱敏截图替代。
 - 应用详情二级页空内容（TD-03）与偶发 i18n 标题：属官方 H5/服务端范畴，原生未注入内容、未设占位。
+
+## 15. 阶段二十六专项验证：P1（F-01/02/03/04/05/08）与 P2 Compose Demo（2026-12-20，模拟器 `emulator-5554` / Android 15 / debug 包）
+
+> 详细项级证据与分区见 `docs/testing/P1-VERIFICATION.md`、`docs/architecture/P2-NATIVE-ARCHITECTURE.md`、`artifacts/testing/p1/`、`artifacts/p2/`。
+> 本轮模拟器未登录（停在 `#/login`），登录后相关项如实标 NOT_RUN/BLOCKED。
+
+| 用例 | 结果 | 说明/证据 |
+|---|---|---|
+| P1-F01 下载桥令牌隔离（11 项） | PASS（2 项未测/部分） | 令牌 32 hex；桥暴露仅 `saveBase64`；缺失/空/错误令牌拒绝且无文件；正确令牌文件 SHA 匹配；沙箱跨域 iframe `SecurityError` 无文件；同源 srcdoc 可调用记录为可信边界；reload/进程重启令牌轮换旧令牌失效；登录后调用、外跳后复测 NOT_RUN/PARTIAL |
+| P1-F02 saveBase64 | PASS（写入失败注入 NOT_RUN） | 16B/1MB/12MB SHA 匹配；22MB 与 29M 字符拒绝不落盘；非法 Base64 捕获无崩溃；非法 MIME 保存 5B（观察项）；重名/超长名/保存中退出文件完整；20MB 限制未放宽 |
+| P1-F03 滚动去抖 | BLOCKED | 无真实列表数据做前后帧率/gfxinfo/Perfetto 对比；改动已构建、滚动冒烟正常；按严格口径不记 PASS |
+| P1-F04 生命周期 | PASS（配置变更重建 NOT_RUN） | 前后台、加载中退出、chooser、相机、renderer 被杀 recreate、always_finish_activities 重启恢复；无 FATAL/ANR |
+| P1-F05 导航/iframe | 首轮 FAIL → 修复后 PASS | 首轮证据 `shouldOverrideUrlLoading` 不拦截 iframe；新增 `shouldInterceptRequest` 子框架文档拦截（403 空响应）；回归：可信 https iframe 正常、不可信 https 为空文档、http/tel/mailto/geo/intent/file/content/blob 均空文档，无外跳、主页面与令牌不变 |
+| P1-F08 Cookie 异步 | PASS（持久化）/ 部分 NOT_RUN | 后台 flush 后 force-stop 重启 Cookie 仍在；无 `cookie flush failed`；下载链路/退出清理未测 |
+| P2 Compose 构建 | PASS | `gradle assembleDebug -x lint` BUILD SUCCESSFUL；日志 `artifacts/p2/build-p2-debug.log` |
+| P2 五 Tab / 深浅色 / 占位页 | PASS | 模拟器实测截图 `artifacts/p2/01~07*.png`；无虚构业务数据 |
+| P2 原生↔WebView / 设置 / 关于 / 扫一扫 / 返回 | PASS | `08~16*.png`；MainActivity 保持原行为，菜单入口「原生架构 Demo」可用 |
+| P2 后原 WebView 回归 | PASS（登录页范围） | 仍加载 `https://zc.quanlianbao.cn/mobile/#/login`（标题 Home、令牌 32）；登录后业务深度回归 NOT_RUN |
+| TD-03 应用详情空白 | BLOCKED（待登录实测） | 静态定位 `list_functions_by_appcode` 分支缺陷；报告 `docs/bugs/TD-03-APPLICATION-DETAIL-BLANK.md` |
+| 稳定性 | PASS | 全程无 `FATAL EXCEPTION` / `ANR in com.quanlian.office` |

@@ -1,0 +1,70 @@
+== T1 background/foreground ==
+    topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}
+pid_before=6929 top=    topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}
+      topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9}
+after_home:       topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9}
+    topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}
+after_return: pid=6929 top=    topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}
+== T2 exit via double back ==
+      topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9}
+after_double_back: top=      topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9} pid=6929
+== T3 relaunch + exit during initial load ==
+      topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9}
+after_early_exit: top=      topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9} pid=6929
+== crash scan ==
+(scan end)
+== T4 file chooser ==
+relaunched pid=6929 top=    topResumedActivity=ActivityRecord{65a1f59 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t18}
+{"href":"https://zc.quanlianbao.cn/mobile/#/","tok":32,"ready":"complete"}
+file input: {"added":true,"rect":{"x":0,"y":300,"width":300,"height":120,"top":300,"right":300,"bottom":420,"left":0}}
+after_file_trigger top=    topResumedActivity=ActivityRecord{65a1f59 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t18}
+after_back_from_chooser top=    topResumedActivity=ActivityRecord{65a1f59 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t18}
+after_exit top=      topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9} pid=6929
+crash: 
+== T4b file chooser with gesture ==
+relaunched pid=6929 top=    topResumedActivity=ActivityRecord{9e85e8b u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t19}
+filetap: placed
+after_filetap top=    topResumedActivity=ActivityRecord{6ef59a6 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity t19}
+  mCurrentFocus=Window{7b07373 u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}
+after_back_from_chooser top=    topResumedActivity=ActivityRecord{dbeddf1 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t19}
+after_exit top=    topResumedActivity=ActivityRecord{9e85e8b u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t19}
+crash: 
+== T4c chooser (camera granted) ==
+pid=8227 top=    topResumedActivity=ActivityRecord{e7bbea5 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t20}
+filetap: placed
+after_filetap top=    topResumedActivity=ActivityRecord{cfc4866 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t20}
+after_home_during_chooser top=      topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9}
+after_return_from_home top=    topResumedActivity=ActivityRecord{cfc4866 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t20}
+after_back1 top=    topResumedActivity=ActivityRecord{e7bbea5 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t20}
+after_double_back top=    topResumedActivity=ActivityRecord{e7bbea5 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t20}
+crash: 
+== T5 getUserMedia during exit ==
+pid=8227 top=    topResumedActivity=ActivityRecord{e7bbea5 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t20}
+gum: stream_ok:1
+after_exit top=      topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9}
+crash: 
+== T4d chooser cancel then exit ==
+pid=8537 top=    topResumedActivity=ActivityRecord{ba6669 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t21}
+chooser top=    topResumedActivity=ActivityRecord{afba1e9 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t21}
+after_chooser_back top=    topResumedActivity=ActivityRecord{ba6669 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t21}
+back1 top=    topResumedActivity=ActivityRecord{ba6669 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t21}
+back2 top=    topResumedActivity=ActivityRecord{ba6669 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t21}
+back3 top=      topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9}
+crash: 
+== T6 alter adb root + kill webview renderer ==
+restarting adbd as root
+whoami=uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0
+app pid=8754 top=    topResumedActivity=ActivityRecord{fea1763 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t22}
+ 1020 webview_zygote
+ 2353 com.google.android.webview:webview_service
+ 5782 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+ 8782 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+renderer_pid=5782
+after_kill top=    topResumedActivity=ActivityRecord{fea1763 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t22} newpid=8754
+ 8782 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+ 8866 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+killing renderer=8866
+after_kill top=    topResumedActivity=ActivityRecord{fea1763 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t22} app_pid=8754
+after_wait top=    topResumedActivity=ActivityRecord{fea1763 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t22}
+12-20 14:37:18.944  8754  8754 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (8782) crash detected (code -1).
+12-20 14:37:18.956  8754  8754 W CloudPivot: WebView render process gone, didCrash=false

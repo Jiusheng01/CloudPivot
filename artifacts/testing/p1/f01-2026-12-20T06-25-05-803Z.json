@@ -1,0 +1,104 @@
+{
+  "at": "2026-12-20T06:24:23.282Z",
+  "pkg": "com.quanlian.office.debug",
+  "model": "sdk_gphone64_x86_64",
+  "sdk": "35",
+  "steps": [
+    {
+      "name": "token_initial",
+      "length": 32,
+      "hex32": true
+    },
+    {
+      "name": "bridge_surface",
+      "bridgeType": "object",
+      "bridgeKeys": [
+        "saveBase64"
+      ],
+      "bridgeProto": [
+        "constructor"
+      ],
+      "globals": [
+        "CloudPivotDownload",
+        "webpackChunkcloudpivot_mobile",
+        "__cloudpivotCommonLocalCache__",
+        "__qlCompatHooked",
+        "__qlBridgeToken",
+        "__qlDownloadHooked"
+      ],
+      "hooked": true,
+      "compatHooked": true
+    },
+    {
+      "name": "missing_token_3arg",
+      "result": "ERR:Error:Method not found",
+      "fileCreated": false
+    },
+    {
+      "name": "empty_token",
+      "result": "no_throw",
+      "fileCreated": false
+    },
+    {
+      "name": "wrong_token_32",
+      "result": "no_throw",
+      "fileCreated": false
+    },
+    {
+      "name": "wrong_token_31",
+      "result": "no_throw",
+      "fileCreated": false
+    },
+    {
+      "name": "valid_token",
+      "result": "called",
+      "fileCreated": true,
+      "sha256": "3bbad0ba52f622a273df31933aae199838455f6cdfd38d4944a44560d92ef39d",
+      "expectedSha256": "3bbad0ba52f622a273df31933aae199838455f6cdfd38d4944a44560d92ef39d",
+      "content": "P1-F01-OK"
+    },
+    {
+      "name": "sandboxed_cross_origin_iframe",
+      "messages": [
+        "QLP1:token_blocked:SecurityError|call_blocked:SecurityError|parent_keys=1"
+      ],
+      "attackFileCreated": false
+    },
+    {
+      "name": "same_origin_iframe",
+      "messages": [
+        "QLP1S:token_len=32|call_ok"
+      ],
+      "callFileCreated": true,
+      "note": "srcdoc 继承主页面同源：与主页面同属可信边界，可读取令牌并调用；桥仅保存文件能力（≤20MB，名称净化），不含读/执行/认证"
+    },
+    {
+      "name": "reload",
+      "pageReady": true,
+      "waitedMs": 12099,
+      "href": "https://zc.quanlianbao.cn/mobile/#/login"
+    },
+    {
+      "name": "token_rotation_on_reload",
+      "rotated": true,
+      "oldTokenRejected": true,
+      "newTokenAccepted": true,
+      "hookedAfterReload": true
+    },
+    {
+      "name": "app_restart",
+      "pageReady": true,
+      "waitedMs": 17372,
+      "href": "https://zc.quanlianbao.cn/mobile/"
+    },
+    {
+      "name": "token_rotation_on_process_restart",
+      "rotated": true,
+      "previousTokenRejected": true
+    },
+    {
+      "name": "logcat_fatal",
+      "matches": "none"
+    }
+  ]
+}

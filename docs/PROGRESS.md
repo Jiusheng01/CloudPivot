@@ -1,13 +1,20 @@
 # 开发进度（PROGRESS）
 
-> 最后更新：2026-12-20（阶段二十五启动：GitHub 私有仓库同步 + 上传前安全审计）
+> 最后更新：2026-12-20（阶段二十六：GitHub 规范化核实 + P1 专项验证 + TD-03 调查 + P2 原生架构首批 Compose Demo）
 > 续跑顺序：`AGENTS.md` → `README.md` → 本文件 → `docs/development-log.md` → `docs/test-report.md` → `docs/ENVIRONMENT-READINESS.md` → `docs/audit/MAINACTIVITY_DEEP_AUDIT.md` → `docs/testing/PERFORMANCE-BASELINE.md` → `docs/research/api-validation/API-VALIDATION-REPORT.md` → `docs/audit/GITHUB-PREPUBLISH-AUDIT.md`
 
 ## 当前阶段
 
-**阶段二十五进行中：GitHub 同步已建立，进入 P1 优化。**
+**阶段二十六：GitHub 规范化核实 + P1 专项验证（F-01/02/03/04/05/08）+ TD-03 调查 + P2 原生架构首批 Demo（2026-12-20，进行中）**
 
-- **GitHub 同步（PASS，2026-12-20）**：远程 `origin` = `https://github.com/Jiusheng01/CloudPivot.git`（Private，推送前为空）；审计结论：全部历史提交无账号/密码/Token/Cookie/签名密钥/个人敏感数据（`docs/audit/GITHUB-PREPUBLISH-AUDIT.md`）；`.gitignore` 加固（构建缓存、临时 APK、密钥、`__pycache__`、`.env`、`release/*.apk|aab`）；推送 `master`（`b1837d4`）、`feature/cloudpivot-native-evolution`、Tag `cloudpivot-v0.3.0-baseline`，未 force push、未合并 master、未推送 `backup/v0.2.0-snapshot`。
+- **GitHub 规范化（PASS）**：`origin` = `https://github.com/Jiusheng01/CloudPivot.git`（Private）；GitHub 仓库默认分支已是 `master`（无 `main` 分支，无需调整/删除）；远端 `master=b1837d4`、`feature/cloudpivot-native-evolution=50b7296`、Tag `cloudpivot-v0.3.0-baseline→b1837d4` 均与本地一致；未 force push、未动 master、`backup/v0.2.0-snapshot` 仅本地。
+- **P1 专项验证（详见 `docs/testing/P1-VERIFICATION.md`）**：F-01 PASS（11 项：令牌/错误令牌/跨域沙箱 iframe 拒绝/刷新轮换/重启轮换/桥暴露仅 `saveBase64`；登录后调用与同源边界记录未测/评估）；F-02 PASS（16B/1MB/12MB SHA 一致、22MB 与 29M 字符拒绝、非法 Base64 捕获、重名/长名/退出中断文件完整；非法 MIME 为观察项，写入失败注入 NOT_RUN）；F-03 **BLOCKED（收益未量化）**，此前“PASS（构建+冒烟）”按严格口径调整，需登录后补 gfxinfo/Perfetto；F-04 PASS（前后台/chooser/相机/加载中退出/renderer 被杀 recreate/后台销毁重建；配置变更重建 NOT_RUN）；**F-05 修复并回归 PASS**：给 `WebViewClient.shouldInterceptRequest` 增加子框架文档拦截（首轮证据表明 `shouldOverrideUrlLoading` 不回调 iframe；修复后不可信 https iframe 返回 403 空文档、可信 https 正常、http/tel/mailto/geo/intent/file/content/blob 均空文档且无外跳）；F-08 PASS（Cookie 持久化）/下载与退出清理 NOT_RUN。证据 `artifacts/testing/p1/`。
+- **TD-03 调查（BLOCKED：待用户登录实测）**：`docs/bugs/TD-03-APPLICATION-DETAIL-BLANK.md`。静态定位 H5 `/app-item/:appCode` → `AppsItem.loadAppItem()` → `list_functions_by_appcode`，仅当 `Array.isArray(data)` 时结束 `loading`，异常/空值/非数组将永久空白且无空态；`list_apps` 结构中 `appFunctionList:null`。未改生产/未注入内容；已列只读 CDP 验证步骤与管理员修复建议。
+- **P2 原生架构首批 Demo（PASS）**：`docs/architecture/P2-NATIVE-ARCHITECTURE.md`。引入 Compose BOM 2024.06.00 + Material3 + Navigation Compose（Kotlin 1.9.24 / compiler 1.5.14）；新增 `core/designsystem`（云核主题/组件）、`core/navigation`、五入口页面（工作台/消息/待办/应用/我的静态原型占位，不接虚构数据）、`NativeDemoActivity`（exported=false）+ 菜单「原生架构 Demo」；MainActivity 行为保持。实测：构建成功、五 Tab/深浅色/扫一扫/设置/关于/原生↔WebView 跳转与返回通过、无 FATAL/ANR；截图 `artifacts/p2/`，日志 `artifacts/p2/build-p2-debug.log`；Release 编译校验通过（`app-release.apk` 9,653,310 B，未替换 `release/` 基线 APK；日志 `artifacts/p2/build-release-check.log`）。
+- **下一步**：用户手动登录模拟器后补测 P1 未完成项与 TD-03 接口；提交并 Push 本阶段成果到 `feature/cloudpivot-native-evolution`（不碰 master）。
+
+**阶段二十五：P1 优化与 GitHub 同步（历史记录）**
+
 - **后续同步约定**：独立任务完成并回归通过 → 更新本文件 → Commit → Push 当前分支；重大功能走 PR；正式 APK 走 GitHub Releases。
 - **P1-F02（PASS，2026-12-20）**：`DownloadBridge.saveBase64` 移出主线程——Base64 字符数预检（28M，解码前）→ 主线程可信域名校验 → 单线程后台解码/写盘（MediaStore/公共 Downloads，失败清理 `IS_PENDING` 半成品）→ 主线程 Handler 提示；`onDestroy` 关闭执行器。验证：debug 构建成功；模拟器 CDP 实测小文件 16B、16M base64→12MB 文件 SHA256 一致、29M 字符超限拒绝且不落盘。残余：JNI 字符串跨桥拷贝仍随 payload 线性耗时（桥接线程，非主线程）。
 - **P1-F05（PASS，2026-12-20）**：`handleUri(uri, isForMainFrame)` 区分主/子框架——子框架仅允许可信 https 框内加载，非可信域名/明文 http/`tel/mailto/geo/intent` 等外部 scheme 一律拦截，不触发顶层 `loadUrl` 也不启动外部应用。验证：debug 构建成功；CDP 在登录前页面注入 3 个 iframe（`https://example.com/`、`http://zc.quanlianbao.cn/mobile/`、`tel:10086`），主框架保持原 SPA 页面（仅 H5 正常路由到 `#/login`，桥令牌未刷新=未发生整页重载），顶部 Activity 仍为本应用、无外部浏览器/拨号、无崩溃。
@@ -52,7 +59,12 @@
 - [x] 阶段二十四：硬件加速解除（AEHD 2.2，accel 0）+ 模拟器启动验收（PASS）+ 原始 v0.3.0 安装/启动/登录页/设置/关于/原生返回（PASS）
 - [x] 阶段二十四：首批性能基线（冷/热启动 ×10、登录页 CDP 热/冷缓存 ×10）
 - [x] 阶段二十四：用户手动登录后的 06~10、13~18 回归 + 扫码专项 + 登录后性能基线（§6）+ 18 退出登录（无残留登录态）
-- [ ] 阶段二十五（P1）：按实测与审计排序实施优化（F-02 / F-01 / F-04 / F-03 / F-08 候选），每项构建→安装→回归→对比→提交
+- [x] 阶段二十五（P1）：F-02 / F-01 / F-04 / F-03 / F-08 / F-05 实施与构建验证；GitHub 同步与上传前审计（GitHub 同步、P1-F02/F01/F04/F03/F08/F05 记录见阶段二十五）
+- [x] 阶段二十六：GitHub 规范化核实（默认分支 master、远端 SHA 一致、无 main）
+- [x] 阶段二十六：P1 专项验证报告 `docs/testing/P1-VERIFICATION.md`（F-01/02/04/05/08 PASS 口径，F-03 BLOCKED；F-05 `shouldInterceptRequest` 子框架文档拦截修复并回归）
+- [x] 阶段二十六：TD-03 调查报告 `docs/bugs/TD-03-APPLICATION-DETAIL-BLANK.md`（静态定位 `list_functions_by_appcode` + 只读验证步骤；在线实测 BLOCKED 待用户登录）
+- [x] 阶段二十六：P2 原生架构设计 `docs/architecture/P2-NATIVE-ARCHITECTURE.md` + Compose 首批 Demo（设计系统/五 Tab 静态原型/NativeDemoActivity/菜单入口）+ 模拟器测试与截图 `artifacts/p2/`
+- [ ] 登录后补测：P1-F01 登录后调用、F-03 滚动帧率对比、F-08 下载链路、F-04 进程被杀恢复、TD-03 接口实测
 - [x] 继承勘察成果（40 路由、370 接口、认证/表单/流程分析）
 - [x] 工具链（JDK 17、SDK 34、build-tools 34.0.0、Gradle 8.7、ADB 37.0.3、Appium 2.19 + UiAutomator2）
 - [x] v0.1.0~v0.1.3：原生壳、扫码专项、真机测试与发布

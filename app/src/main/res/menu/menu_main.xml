@@ -18,4 +18,8 @@
         android:id="@+id/action_about"
         android:title="@string/action_about"
         app:showAsAction="never" />
+    <item
+        android:id="@+id/action_native_demo"
+        android:title="@string/action_native_demo"
+        app:showAsAction="never" />
 </menu>

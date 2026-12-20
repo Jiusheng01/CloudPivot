@@ -1,0 +1,62 @@
+[
+ {
+  "url": "https://zc.quanlianbao.cn/favicon.ico",
+  "name": "p1_iframe_trusted_https",
+  "id": "EDA027DA80A5F3C6977024922521DD19",
+  "eval": "{\"title\":\"favicon.ico (64×64)\",\"bodyLen\":0,\"html\":299,\"text\":\"\"}"
+ },
+ {
+  "url": "https://example.com/",
+  "name": "p1_iframe_untrusted_https",
+  "id": "D778C40E2C74DC91B70625D536F6E405",
+  "eval": "{\"title\":\"\",\"bodyLen\":0,\"html\":39,\"text\":\"\"}"
+ },
+ {
+  "url": ":",
+  "name": "p1_iframe_trusted_http",
+  "id": "21C3362525C879D774B8B4139FA373ED",
+  "eval": "{\"title\":\"\",\"bodyLen\":0,\"html\":39,\"text\":\"\"}"
+ },
+ {
+  "url": ":",
+  "name": "p1_iframe_tel",
+  "id": "86F9FB76443DC309F0BD835C652B6845",
+  "eval": "{\"title\":\"\",\"bodyLen\":0,\"html\":39,\"text\":\"\"}"
+ },
+ {
+  "url": ":",
+  "name": "p1_iframe_mailto",
+  "id": "F71A892434ACF13E434BFF4F61E2A776",
+  "eval": "{\"title\":\"\",\"bodyLen\":0,\"html\":39,\"text\":\"\"}"
+ },
+ {
+  "url": ":",
+  "name": "p1_iframe_geo",
+  "id": "FD3B0D5E3929F477646489421382A197",
+  "eval": "{\"title\":\"\",\"bodyLen\":0,\"html\":39,\"text\":\"\"}"
+ },
+ {
+  "url": ":",
+  "name": "p1_iframe_intent",
+  "id": "74B5219843915976F4F8A80242FE0B11",
+  "eval": "{\"title\":\"\",\"bodyLen\":0,\"html\":39,\"text\":\"\"}"
+ },
+ {
+  "url": ":",
+  "name": "p1_iframe_file",
+  "id": "ACB16AFE51C02F441D88CC3753AC2FA6",
+  "eval": "{\"title\":\"\",\"bodyLen\":0,\"html\":39,\"text\":\"\"}"
+ },
+ {
+  "url": ":",
+  "name": "p1_iframe_content",
+  "id": "7EBDC28170D5B5464B9629B0E3B7EFA7",
+  "eval": "{\"title\":\"\",\"bodyLen\":0,\"html\":39,\"text\":\"\"}"
+ },
+ {
+  "url": ":",
+  "name": "p1_iframe_blob",
+  "id": "A686C1735D7478E2A6AD15E8E8AC537A",
+  "eval": "{\"title\":\"\",\"bodyLen\":0,\"html\":39,\"text\":\"\"}"
+ }
+]

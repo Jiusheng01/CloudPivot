@@ -1,0 +1,16 @@
+== F08 T1 set test cookie + background flush + force-stop + relaunch ==
+set: ql_f08_probe=1
+home top=      topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9}
+relaunch pid=9077 top=    topResumedActivity=ActivityRecord{3a7160f u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t23}
+cookie after relaunch: ql_f08_probe=1
+cleanup: 
+--- cookies (adb) ---
+BrowserMetrics-spare.pma
+Default
+last-exit-info
+pref_store
+variations_seed_new
+variations_stamp
+webview_data.lock
+--- cookie flush log ---
+(end)

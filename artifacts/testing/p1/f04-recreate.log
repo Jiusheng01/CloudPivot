@@ -1,0 +1,15 @@
+== F04 T7 activity destroy/recreate via always_finish_activities ==
+after_home:
+      topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9}
+    mLastPausedActivity: ActivityRecord{9e0b955 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t26}
+    * Hist  #0: ActivityRecord{9e0b955 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t26}
+      Intent { flg=0x10000000 cmp=com.quanlian.office.debug/com.quanlian.office.MainActivity }
+Status: ok
+Activity: com.quanlian.office.debug/com.quanlian.office.MainActivity
+TotalTime: 728
+after_relaunch:
+    topResumedActivity=ActivityRecord{9e0b955 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t26}
+pid=10129
+   "title": "Home",
+   "url": "https://zc.quanlianbao.cn/mobile/#/login",
+---crash scan end---

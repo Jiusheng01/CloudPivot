@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-20T06:23:14.149Z",
+  "href": "https://zc.quanlianbao.cn/mobile/#/login",
+  "title": "Home",
+  "ready": "complete",
+  "tokenLen": 32,
+  "tokenHex": true,
+  "hooked": true,
+  "compatHooked": true,
+  "bridgeType": "object",
+  "bridgeKeys": [
+    "saveBase64"
+  ],
+  "bridgeOwn": [
+    "saveBase64"
+  ],
+  "bridgeProto": [
+    "constructor"
+  ],
+  "globals": [
+    "CloudPivotDownload",
+    "webpackChunkcloudpivot_mobile",
+    "__cloudpivotCommonLocalCache__",
+    "__qlCompatHooked",
+    "__qlBridgeToken",
+    "__qlDownloadHooked"
+  ],
+  "scripts": 11,
+  "resources": 56,
+  "topActivity": "topResumedActivity=ActivityRecord{9f5c2f1 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t12}"
+}

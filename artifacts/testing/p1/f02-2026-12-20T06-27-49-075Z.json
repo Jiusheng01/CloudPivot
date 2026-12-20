@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-20T06:27:09.804Z",
+  "pkg": "com.quanlian.office.debug",
+  "model": "sdk_gphone64_x86_64",
+  "sdk": "35",
+  "steps": [
+    {
+      "name": "precondition",
+      "tokenLen": 32,
+      "topActivity": "topResumedActivity=ActivityRecord{fc14faf u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t15}"
+    },
+    {
+      "name": "16b",
+      "result": "returned",
+      "callReturnMs": 135,
+      "fileCreated": true,
+      "size": 16,
+      "sha256": "9f9f5111f7b27a781f1f1ddde5ebc2dd2b796bfc7365c9c28b548e564176929f",
+      "expectedSha256": "9f9f5111f7b27a781f1f1ddde5ebc2dd2b796bfc7365c9c28b548e564176929f",
+      "contentOk": true
+    },
+    {
+      "name": "1mb",
+      "result": "returned",
+      "callReturnMs": 196,
+      "fileCreated": true,
+      "waitMs": 185,
+      "size": 1048320,
+      "expectedSize": 1048320,
+      "shaMatch": true
+    },
+    {
+      "name": "12mb",
+      "result": "returned",
+      "callReturnMs": 836,
+      "fileCreated": true,
+      "waitMs": 527,
+      "size": 12582912,
+      "expectedSize": 12582912,
+      "shaMatch": true
+    },
+    {
+      "name": "over_20mb_after_decode",
+      "result": "returned",
+      "callReturnMs": 734,
+      "decodedBytes": 22020096,
+      "fileCreated": false
+    },
+    {
+      "name": "over_28m_chars_predecode",
+      "result": "returned",
+      "callReturnMs": 713,
+      "chars": 29360129,
+      "fileCreated": false
+    },
+    {
+      "name": "invalid_base64",
+      "result": "returned",
+      "callReturnMs": 11,
+      "fileCreated": false,
+      "size": null,
+      "log": "12-20 14:27:30.706  6929  7363 W CloudPivot: bridge save failed\n12-20 14:27:30.706  6929  7363 W CloudPivot: java.lang.IllegalArgumentException: bad base-64\n12-20 14:27:30.706  6929  7363 W CloudPivot: \tat android.util.Base64.decode(Base64.java:164)\n12-20 14:27:30.706  6929  7363 W CloudPivot: \tat android.util.Base64.decode(Base64.java:139)\n12-20 14:27:30.706  6929  7363 W CloudPivot: \tat android.util.Base64.decode(Base64.java:121)\n12-20 14:27:30.706  6929  7363 W CloudPivot: \tat com.quanlian.office.MainActivity$DownloadBridge.saveBase64$lambda$3$lambda$2(MainActivity.kt:660)"
+    },
+    {
+      "name": "invalid_mime",
+      "result": "returned",
+      "callReturnMs": 12,
+      "fileCreated": true,
+      "size": 5,
+      "log": "12-20 14:27:30.706  6929  7363 W CloudPivot: bridge save failed\n12-20 14:27:30.706  6929  7363 W CloudPivot: java.lang.IllegalArgumentException: bad base-64\n12-20 14:27:32.692  1606  1632 I MediaProvider: Open with lower FS for /storage/emulated/0/Download/.pending-1798352852-ql_p1_f02_badmime.bin. Uid: 10209\n12-20 14:27:32.701  1606  1632 D MediaProvider: Moving /storage/emulated/0/Download/.pending-1798352852-ql_p1_f02_badmime.bin to /storage/emulated/0/Download/ql_p1_f02_badmime.bin"
+    },
+    {
+      "name": "duplicate_name",
+      "files": [
+        "ql_p1_f02_dup (1).txt",
+        "ql_p1_f02_dup.txt"
+      ]
+    },
+    {
+      "name": "long_filename",
+      "nameLen": 234,
+      "result": "returned",
+      "callReturnMs": 10,
+      "matchedFiles": [
+        "ql_p1_f02_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.bin"
+      ]
+    },
+    {
+      "name": "destroy_during_save",
+      "result": "returned",
+      "callReturnMs": 483,
+      "exitIssuedAt": 1797748059660,
+      "foregroundIsApp": false,
+      "topActivityAfter": "topResumedActivity=ActivityRecord{aedd355 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t9}",
+      "processStillCached": true,
+      "fileCreated": true,
+      "size": 12582912,
+      "expectedSize": 12582912,
+      "shaMatch": true,
+      "fatalLog": "none",
+      "downloadFiles": [
+        "ql_p1_f02_12m.bin",
+        "ql_p1_f02_16b.txt",
+        "ql_p1_f02_1m.bin",
+        "ql_p1_f02_badmime.bin",
+        "ql_p1_f02_destroy.bin",
+        "ql_p1_f02_dup (1).txt",
+        "ql_p1_f02_dup.txt",
+        "ql_p1_f02_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.bin"
+      ]
+    }
+  ]
+}

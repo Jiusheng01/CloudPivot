@@ -68,6 +68,12 @@
             android:exported="false"
             android:label="@string/title_about" />
 
+        <!-- P2 原生架构 Demo（Jetpack Compose，独立 Activity；不改变 WebView 主链路） -->
+        <activity
+            android:name=".NativeDemoActivity"
+            android:exported="false"
+            android:label="@string/native_demo_title" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

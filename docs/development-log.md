@@ -195,3 +195,27 @@
 - 问题（审计 F-05）：`shouldOverrideUrlLoading` 未区分主/子框架，不可信 iframe 的外链会触发外部浏览器/拨号，可信 http iframe 会调用 `webView.loadUrl` 把主框架顶掉。
 - 改动（`MainActivity.kt`）：`handleUri(uri, isMainFrame)`；子框架 `https` 仅可信域名放行（返回 false），其余 scheme/域名一律返回 true 拦截；`tel/mailto/sms/geo` 与未知 scheme 仅主框架 `openExternal`；`http` 仅主框架可信域名升级 HTTPS 重新加载。
 - 验证：debug 构建成功；CDP 注入 `https://example.com/`、`http://zc.quanlianbao.cn/mobile/`、`tel:10086` 三个 iframe，页面仍在应用内 SPA（路由正常切到 `#/login`，`__qlBridgeToken` 仍为 32 且未刷新=未整页重载），top activity 仍为 `com.quanlian.office.debug/.MainActivity`，无外部应用打开、无崩溃。证据 `artifacts/emulator/f05-01-iframe-blocked.png`。
+
+## 2026-12-20（阶段二十六）
+
+### GitHub 规范化核实
+- `git remote -v` / `git ls-remote origin` / GitHub REST API：`origin=https://github.com/Jiusheng01/CloudPivot.git`（Private）；默认分支已是 `master`（仓库无 `main` 分支，无需切换或删除）；远端 `master=b1837d46725e746649fbc8b447c72b521b63428e`、`feature/cloudpivot-native-evolution=50b7296af6e77f0bb15f75ed748e69de175cf1ea`、Tag `cloudpivot-v0.3.0-baseline=78a6d81→b1837d4` 与本地一致；本地工作分支与 origin 同步；`backup/v0.2.0-snapshot`（598228e）仅本地。未 force push、未改 master。
+
+### P1 专项验证（`docs/testing/P1-VERIFICATION.md`，证据 `artifacts/testing/p1/`）
+- F-01（PASS）：`p1-verify.mjs f01`——令牌 32 hex、桥暴露仅 `saveBase64`、缺令牌 3 参 `Method not found`、空/错 32/错 31 令牌无文件、正确令牌文件 SHA256 `3bbad0ba…ef39d`、sandbox 跨域 iframe `SecurityError|parent_keys=1`、同源 srcdoc iframe `token_len=32|call_ok`（可信边界评估）、`Page.reload` 轮换旧拒新收、`force-stop` 重启轮换旧令牌拒绝、logcat 无 FATAL。未测：登录后调用（未登录）。
+- F-02（PASS）：`f02`——16B/1MB/12MB SHA 匹配；22,020,096B 解码后超 20MB 拒绝；29,360,129 字符预检拒绝；非法 Base64 后台捕获 `bad base-64` 无文件；非法 MIME 保存 5B（观察项，无白名单）；重名 `dup (1).txt`；234 字符名净化；12MB 保存中退出文件 SHA 完整无崩溃；写入失败注入 NOT_RUN。
+- F-03（BLOCKED）：去抖改动已构建并通过滚动冒烟，但无真实列表数据做改前/改后帧率与主线程对比，按严格口径由“构建+冒烟 PASS”调整 BLOCKED。
+- F-04（PASS）：`f04-lifecycle.log` / `f04-recreate.log`——前后台、双击返回、加载中退出、chooser/相机权限、`getUserMedia stream_ok:1`、renderer 被杀 `onRenderProcessGone→recreate()`（页面恢复 `#/login`，`f04-renderer-recovered.png`）、`always_finish_activities=1` 后台后重启 `TotalTime 728ms` 恢复登录页；全程无 FATAL/应用 ANR；配置变更重建 NOT_RUN（MainActivity 声明 configChanges）。
+- F-05（首轮 FAIL → 修复后 PASS）：首轮 CDP 显示 `shouldOverrideUrlLoading` 不回调 iframe，`https://example.com/` iframe 实际加载出 "Example Domain"（`f05-…06-28-49…json`）；修复：`WebViewClient.shouldInterceptRequest` 对非主框架文档请求（`Sec-Fetch-Dest=iframe/frame/fencedframe` 或 `Accept` 含 `text/html`）中非可信 https/非 https 返回 403 空响应；回归 `f05-…07-00-54…json` + `f05-frame-content-probe.json` + `f05-blocked-subframe.logcat.txt`：可信 favicon iframe 正常（html=299）、不可信 example.com 空文档（html=39）、http/tel/mailto/geo/intent/file/content/blob 均空文档，无外跳，主/令牌不变，无 FATAL。
+- F-08（PASS 持久化）：`f08-cookie.log`——测试 Cookie → HOME → `force-stop` → 重启仍在；无 `cookie flush failed`；下载链路与退出清理 NOT_RUN；`getCookie`+`enqueue` 同后台任务顺序执行无提前发送。
+- 生成工具：`scripts/testing/p1-verify.mjs`（info/f01/f02/f05）；临时探测脚本已清理。
+
+### TD-03 调查（`docs/bugs/TD-03-APPLICATION-DETAIL-BLANK.md`）
+- 静态：`28519` app-item → `53583` AppsItem `loadAppItem()` 调 `getFolder({appCode,isMobile:true})` → `/api/api/runtime/app/list_functions_by_appcode`；仅 `Array.isArray(t.data)` 才 `load(true)` 结束 loading 并写 `appItem`；非数组/异常/空值将永久空白且无空态。`live-session-wave2.json` 中 `list_apps` 应用对象 `appFunctionList:null`。
+- 结论：高概率为接口返回非数组/空/权限或移动端功能配置问题（H1/H3）；在线只读实测待用户手动登录（BLOCKED）。未修改生产配置、未注入占位；给出只读 CDP 验证步骤与管理员修复建议。
+
+### P2 原生架构首批 Demo（`docs/architecture/P2-NATIVE-ARCHITECTURE.md`）
+- 依赖：Compose BOM 2024.06.00（Material3 1.2.1/UI 1.6.8）、compiler 1.5.14、activity-compose 1.9.0、navigation-compose 2.7.7；`buildFeatures.compose=true`；首次依赖解析需联网（阿里云镜像），之后离线可构建。
+- 代码：`core/designsystem/{CloudPivotTheme,Components}.kt`（云核色板/字体/组件）、`core/navigation/NativeRoutes.kt`（五入口）、`feature/{workspace,message,todo,application,profile}/*Screen.kt`、`NativeDemoApp.kt`、`NativeDemoActivity.kt`（exported=false）、6 个矢量图标、`strings.xml` P2 文案；`MainActivity` 菜单新增「原生架构 Demo」；`MainActivity` 行为未变（除 F-05 修复）。
+- 构建：首次 `gradle assembleDebug -x lint` 2m59s 失败于 `isSystemInDarkTheme()` 位于 `rememberSaveable` lambda；修复后 1m17s/50s BUILD SUCCESSFUL（日志 `artifacts/p2/build-p2-debug.log`）。
+- 模拟器实测（`emulator-5554`，debug 包）：NativeDemoActivity 冷启动 14.6s；五 Tab 切换、浅/深色切换（含系统导航栏配色）、扫一扫、设置、关于、原生↔WebView 跳转与返回、溢出菜单入口全部通过；MainActivity 回归仍到 `#/login`（标题 Home、令牌 32）；无 FATAL/ANR；截图 `artifacts/p2/01~17*.png`。

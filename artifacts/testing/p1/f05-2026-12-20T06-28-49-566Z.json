@@ -1,0 +1,178 @@
+{
+  "at": "2026-12-20T06:28:21.278Z",
+  "pkg": "com.quanlian.office.debug",
+  "steps": [
+    {
+      "name": "baseline",
+      "href": "https://zc.quanlianbao.cn/mobile/#/",
+      "tokenLen": 32,
+      "top": "topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}",
+      "frameUrls": [
+        {
+          "url": "https://zc.quanlianbao.cn/mobile/",
+          "name": "",
+          "mime": "text/html"
+        }
+      ]
+    },
+    {
+      "name": "p1_iframe_trusted_https",
+      "target": "https://zc.quanlianbao.cn/favicon.ico",
+      "mainHrefUnchanged": false,
+      "tokenUnchanged": false,
+      "frameInTree": true,
+      "frameUrls": [
+        "https://zc.quanlianbao.cn/mobile/",
+        "https://zc.quanlianbao.cn/favicon.ico [p1_iframe_trusted_https]"
+      ],
+      "top": "topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}"
+    },
+    {
+      "name": "p1_iframe_untrusted_https",
+      "target": "https://example.com/",
+      "mainHrefUnchanged": true,
+      "tokenUnchanged": true,
+      "frameInTree": true,
+      "frameUrls": [
+        "https://zc.quanlianbao.cn/mobile/",
+        "https://zc.quanlianbao.cn/favicon.ico [p1_iframe_trusted_https]",
+        "https://example.com/ [p1_iframe_untrusted_https]"
+      ],
+      "top": "topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}"
+    },
+    {
+      "name": "p1_iframe_trusted_http",
+      "target": "http://zc.quanlianbao.cn/mobile/",
+      "mainHrefUnchanged": true,
+      "tokenUnchanged": true,
+      "frameInTree": true,
+      "frameUrls": [
+        "https://zc.quanlianbao.cn/mobile/",
+        "https://zc.quanlianbao.cn/favicon.ico [p1_iframe_trusted_https]",
+        "https://example.com/ [p1_iframe_untrusted_https]",
+        ": [p1_iframe_trusted_http]"
+      ],
+      "top": "topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}"
+    },
+    {
+      "name": "p1_iframe_tel",
+      "target": "tel:10086",
+      "mainHrefUnchanged": true,
+      "tokenUnchanged": true,
+      "frameInTree": true,
+      "frameUrls": [
+        "https://zc.quanlianbao.cn/mobile/",
+        "https://zc.quanlianbao.cn/favicon.ico [p1_iframe_trusted_https]",
+        "https://example.com/ [p1_iframe_untrusted_https]",
+        ": [p1_iframe_trusted_http]",
+        ": [p1_iframe_tel]"
+      ],
+      "top": "topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}"
+    },
+    {
+      "name": "p1_iframe_mailto",
+      "target": "mailto:p1test@example.com",
+      "mainHrefUnchanged": true,
+      "tokenUnchanged": true,
+      "frameInTree": true,
+      "frameUrls": [
+        "https://zc.quanlianbao.cn/mobile/",
+        "https://zc.quanlianbao.cn/favicon.ico [p1_iframe_trusted_https]",
+        "https://example.com/ [p1_iframe_untrusted_https]",
+        ": [p1_iframe_trusted_http]",
+        ": [p1_iframe_tel]",
+        ": [p1_iframe_mailto]"
+      ],
+      "top": "topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}"
+    },
+    {
+      "name": "p1_iframe_geo",
+      "target": "geo:0,0?q=cloudpivot",
+      "mainHrefUnchanged": true,
+      "tokenUnchanged": true,
+      "frameInTree": true,
+      "frameUrls": [
+        "https://zc.quanlianbao.cn/mobile/",
+        "https://zc.quanlianbao.cn/favicon.ico [p1_iframe_trusted_https]",
+        "https://example.com/ [p1_iframe_untrusted_https]",
+        ": [p1_iframe_trusted_http]",
+        ": [p1_iframe_tel]",
+        ": [p1_iframe_mailto]",
+        ": [p1_iframe_geo]"
+      ],
+      "top": "topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}"
+    },
+    {
+      "name": "p1_iframe_intent",
+      "target": "intent:#Intent;action=android.intent.action.VIEW;end",
+      "mainHrefUnchanged": true,
+      "tokenUnchanged": true,
+      "frameInTree": true,
+      "frameUrls": [
+        "https://zc.quanlianbao.cn/mobile/",
+        "https://zc.quanlianbao.cn/favicon.ico [p1_iframe_trusted_https]",
+        "https://example.com/ [p1_iframe_untrusted_https]",
+        ": [p1_iframe_trusted_http]",
+        ": [p1_iframe_tel]",
+        ": [p1_iframe_mailto]",
+        ": [p1_iframe_geo]",
+        ": [p1_iframe_intent]"
+      ],
+      "top": "topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}"
+    },
+    {
+      "name": "p1_iframe_file",
+      "target": "file:///sdcard/Download/",
+      "mainHrefUnchanged": true,
+      "tokenUnchanged": true,
+      "frameInTree": true,
+      "frameUrls": [
+        "https://zc.quanlianbao.cn/mobile/",
+        "https://zc.quanlianbao.cn/favicon.ico [p1_iframe_trusted_https]",
+        "https://example.com/ [p1_iframe_untrusted_https]",
+        ": [p1_iframe_trusted_http]",
+        ": [p1_iframe_tel]",
+        ": [p1_iframe_mailto]",
+        ": [p1_iframe_geo]",
+        ": [p1_iframe_intent]",
+        ": [p1_iframe_file]"
+      ],
+      "top": "topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}"
+    },
+    {
+      "name": "p1_iframe_content",
+      "target": "content://media/external/images/media/1",
+      "mainHrefUnchanged": true,
+      "tokenUnchanged": true,
+      "frameInTree": true,
+      "frameUrls": [
+        "https://zc.quanlianbao.cn/mobile/",
+        "https://zc.quanlianbao.cn/favicon.ico [p1_iframe_trusted_https]",
+        "https://example.com/ [p1_iframe_untrusted_https]",
+        ": [p1_iframe_trusted_http]",
+        ": [p1_iframe_tel]",
+        ": [p1_iframe_mailto]",
+        ": [p1_iframe_geo]",
+        ": [p1_iframe_intent]",
+        ": [p1_iframe_file]",
+        ": [p1_iframe_content]"
+      ],
+      "top": "topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}"
+    },
+    {
+      "name": "p1_iframe_blob",
+      "target": "blob:...",
+      "mainHrefUnchanged": true,
+      "tokenUnchanged": true,
+      "top": "topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}"
+    },
+    {
+      "name": "final_state",
+      "href": "https://zc.quanlianbao.cn/mobile/#/login",
+      "tokenUnchanged": false,
+      "top": "topResumedActivity=ActivityRecord{4666075 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity t16}",
+      "focus": "mCurrentFocus=Window{2a73674 u0 com.quanlian.office.debug/com.quanlian.office.MainActivity}",
+      "fatalLog": "none"
+    }
+  ]
+}
