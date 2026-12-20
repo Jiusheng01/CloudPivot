@@ -117,13 +117,13 @@
 | `dev.ps1 install` | Success | 0 | 原始 v0.3.0 安装成功（devices 在线）；`launch/screenshot/logs` 经 adb 实测通过，`dev.ps1` 封装路径待下一轮用脚本复跑 |
 | `dev.ps1 stop` | [WARN] no running emulator | 0 | 安全空操作 |
 | `run-tests.ps1` | RESULT=BLOCKED | 2 | start-emulator BLOCKED，其余步骤 NOT_RUN |
-| `perf-baseline.ps1` | [BLOCKED] | 2 | 设备未在线；脚本待模拟器可用后运行 |
-| 功能回归用例 | 已就绪 | — | `docs/testing/EMULATOR-REGRESSION-CASES.md`（18 项 + 扫码专项，全部 BLOCKED） |
+| `perf-baseline.ps1` | PASS（已实测） | 0 | 原始 v0.3.0 冷/热启动各 10 次（`artifacts/perf/perf-baseline-emulator-v0.3.0-original-20261220-111252.json`） |
+| 功能回归用例 | 已执行（部分 PASS） | — | `docs/testing/EMULATOR-REGRESSION-CASES.md`（18 项 + 扫码专项，结果已回填） |
 | AEHD v2.2 包暂存 | PASS（下载/解压/哈希） | — | `D:/android-dev/dl/aehd-v2.2`，待管理员执行 `silent_install.bat` |
 
-## 7. 结论
+## 7. 结论（2026-12-20 更新）
 
 - 工具链、SDK 34 + API 35 系统镜像、轻量 AVD、AEHD 2.2 硬件加速、统一脚本入口均已就绪（PASS）；模拟器启动验收全部通过（§5）。
-- 原始 v0.3.0 模拟器回归已开始：01~05/11/12 PASS；06 登录及登录后用例等待用户在模拟器窗口手动登录（BLOCKED）。
-- 性能基线首批数据已采集（ADB 冷/热启动各 10 次；登录页 CDP 热/冷缓存各 10 次），见 `docs/testing/PERFORMANCE-BASELINE.md` §5；登录后指标 NOT_RUN。
-- 环境限制：宿主机 8GB，窗口模式模拟器运行时可用内存约 0.2GB，导致启动 16 分钟并出现一次 SystemUI ANR；后续性能对比保持无窗口模式（`-Headless`）并确保内存充足；软件渲染 `swiftshader_indirect` 参数必须前后一致。
+- 原始 v0.3.0 模拟器功能回归（18 项 + 扫码专项）**已执行完毕**：14 项功能 + 2 项次 PASS；09 应用详情内容为空 FAIL（TD-03 复现）；13/14 文件能力 BLOCKED（无入口）；S-01 扫码页+虚拟预览 PASS；S-02 NOT_RUN；S-03 EMULATOR_LIMITATION。详见 `docs/testing/EMULATOR-REGRESSION-CASES.md`。
+- 性能基线：ADB 冷/热启动与内存/帧、登录页 CDP 热/冷缓存、登录后冷启动/标签切换/进入返回均已采集；数据与口径见 `docs/testing/PERFORMANCE-BASELINE.md` §5–§6；**登录后 CDP 指标仍为 NOT_RUN**（release 包不可调试，需 debug 包再登录一次）。
+- 环境限制：宿主机 8GB，窗口模式模拟器运行时可用内存紧（曾约 0.2GB，启动 16 分钟并出现一次 SystemUI ANR）；界面为 English（账号语言）；软件渲染 `swiftshader_indirect` 下加载缓慢。正式前后对比统一用同一模式与参数，并确保宿主机内存充足。

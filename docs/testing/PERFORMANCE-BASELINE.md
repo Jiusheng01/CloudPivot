@@ -113,3 +113,61 @@ node scripts/testing/perf-webview.mjs --port 9223 --repeats 10 --cold-cache --ou
 ### 5.4 与原始审计的关系
 
 以上数据只建立“原始版本现状”，**未据此认定任何缺陷原因**；P1 优化候选按 `docs/audit/MAINACTIVITY_DEEP_AUDIT.md` 与本次实测共同排序，每项优化后需同环境复测并对比（见主控文档）。
+
+## 6. 登录后实测：原始 v0.3.0（2026-12-20，用户手动登录态）
+
+> 环境与 §5.1 相同：`CloudPivot_Dev_API35` / emulator-5554 / API 35 / 720×1600@320dpi / `-gpu swiftshader_indirect`（软件渲染）/ AEHD 2.2 / 无任何 P1 修改的原始正式包 `com.quanlian.office` v0.3.0。
+> 差异：本节为**窗口模式**模拟器（用户需在窗口内手动登录）；网络走移动网络 eth0（`PARTIAL_CONNECTIVITY`，WebView HTTPS 正常）；宿主机 8GB 内存下可用内存偏紧。
+> 凭据红线：登录由用户在模拟器界面手动完成，脚本仅做点击/读取 UI 文本做出现判定，**不读取、不写入**任何账号/密码/Token/Cookie。
+
+### 6.1 冷启动 → Home 可交互（uiautomator dump 轮询法，10 轮）
+
+方法：`am force-stop com.quanlian.office` → 等 2.5s → `am start -W -n .../SplashActivity` → 反复 `uiautomator dump /sdcard/ui.xml` + `cat`（每次前先 `rm -f` 防止读到上一屏残留），直到 UI 文本同时含 `To-do Task` 与 `My Favorites`。单次 dump 往返约 2.7s，检测精度约 ±1–3s；加载动画期间 dump 可能等待/失败。**方法本身明显干扰软件渲染下的页面加载，仅适合同方法（优化前后）相对对比，不代表真机。**
+
+| 指标 | n | min | median | P90 | max |
+|---|---|---|---|---|---|
+| `am start -W` TotalTime (ms) | 10 | 3263 | 4124 | 6291 | 6851 |
+| `am start -W` WaitTime (ms) | 10 | 3443 | 4552.5 | 6428 | 7025 |
+| 冷启动 → Home 可交互 (s) | 8（2 轮 120s 未检出，记 null） | 94.4 | 105.0 | 126.2 | 126.2 |
+
+- Raw TotalTime (ms)：`[5336, 3546, 4702, 6291, 3263, 5762, 6851, 3395, 3521, 3357]`
+- Raw Home 可交互 (s)：`[114.8, 101.1, 126.2, 123.6, 94.4, 108.9, null, 100.2, 96.4, null]`
+- 文件：`artifacts/perf/postlogin-v0.3.0-original-cold.json` / `.log`
+
+**轻量对照（截图序列，1 次样本）**：`am force-stop` 后按 3s 间隔截图（`artifacts/emulator/regression/restart/t03~t48.png`）：加载期显示 Splash“网络较慢，仍在安全加载中…”，t36 时标题已为 Home 但内容区空白，t48 首页内容完整（约 40–48s 量级）。与 uiautomator 轮询法（105s 中位）差异很大，原因是轮询 dump 增加 CPU/无障碍开销且等待加载动画空闲；**两种方法不可混用**，P1 前后对比必须用同一方法。
+
+期间观察（logcat，脱敏）：
+- 前端 console：`Uncaught (in promise) CanceledError: interrupt`（90411.160df1fb.js）、`Uncaught ReferenceError: languages is not defined`（96555.832083bb.js）。
+- HWUI `Davey! duration` 记录到 1080ms / 2410ms / 1069ms / 6049ms（软件渲染 + 首屏）。
+
+### 6.2 标签切换与二级页进入/返回（uiautomator 轮询，10 轮；单位秒）
+
+| 操作（判定文本） | n | min | median | P90 | max |
+|---|---|---|---|---|---|
+| Home → Apps（`机械租赁项目管理` 出现） | 10 | 4.316 | 6.788 | 9.490 | 9.827 |
+| Apps → 应用详情（`默认` 消失且详情标题+`Search` 出现） | 10 | 3.951 | 4.414 | 5.207 | 5.290 |
+| 详情 → 返回列表（点击左上角返回箭头，`默认` 重现） | 10 | 4.929 | 8.267 | 9.505 | 9.917 |
+| Apps → Workflow Center（`Paused`/`No result` 出现） | 10 | 3.880 | 5.330 | 6.521 | 6.891 |
+| Workflow Center → Home（`To-do Task` 出现） | 10 | 3.657 | 3.999 | 5.502 | 5.746 |
+
+- 文件：`artifacts/perf/postlogin-v0.3.0-original-interact.json`（由运行日志 `postlogin-v0.3.0-original.log` 重建，n=10 完整）。
+- 说明：检测延迟 ≤1 次 dump（约 2.7s）。“应用详情”判定仅表示标题/搜索框出现；其内容区为空（TD-03 复现），**不代表详情页可用**。
+
+### 6.3 其他已观察项（单次，非 10 次统计，仅记录）
+
+| 场景 | 实测 | 备注 |
+|---|---|---|
+| 后台恢复（Home → 经 SplashActivity 切回） | `TotalTime 802ms` / `WaitTime 1158ms`，直接回到离开时的 Settings 标签，无重载 | `35-resume-from-bg.png` |
+| 进程重启后冷启动（`am start -W`） | `TotalTime 3532ms` | 首次（`restart/` 序列） |
+| 退出登录 → 登录页出现 | 确认退出后约 60–90s 出现登录页（期间 `#/login` 返回 401） | `43~48-logout-*.png` |
+| 退出后再次 force-stop 冷启动 | 85s 仍 Loading；110–125s 显示登录页（无残留登录态） | `49~53-relaunch-after-logout-*.png` |
+
+### 6.4 未测项（NOT_RUN）
+
+- 登录后首页的 CDP 指标（FCP/LCP/TTFB/资源瀑布/长任务/重复请求）：release 包不开启 WebView 调试；`com.quanlian.office.debug` 需用户再次手动登录后才能采集。
+- 页面级重复请求与网络瀑布、DNS/TCP/TLS 分段（需 CDP + 全新 WebView 进程）。
+
+### 6.5 基线状态与 P1 排序依据
+
+- 基线状态：原始 v0.3.0 已具备可对比基线——ADB 冷/热启动与内存/帧（§5.2）、登录页 CDP 热/冷缓存（§5.3）、登录后冷启动与标签切换/进入返回（§6.1–6.2）。
+- P1 候选（静态审计 `docs/audit/MAINACTIVITY_DEEP_AUDIT.md` + 本次实测）：F-02 `saveBase64` 主线程解码/写盘与先解码后限大小、F-01 JS 桥来源校验依赖主框架 URL（iframe 可调用）、F-04 `onDestroy` 未 detach/未清理 Runnable、F-03 滚动高频写 `swipeRefresh.isEnabled`、F-08 Cookie 同步调用。每项必须有明确问题、修改依据、同环境同方法复测结果（见 `CLOUDPIVOT_MASTER_EXECUTION.md`）。

@@ -1,0 +1,11 @@
+cold round 1: {"am_total_ms": 5336, "am_wait_ms": 5470, "am_start_cmd_s": 8.289, "home_interactive_s": 114.795}
+cold round 2: {"am_total_ms": 3546, "am_wait_ms": 3851, "am_start_cmd_s": 4.443, "home_interactive_s": 101.126}
+cold round 3: {"am_total_ms": 4702, "am_wait_ms": 5254, "am_start_cmd_s": 5.672, "home_interactive_s": 126.197}
+cold round 4: {"am_total_ms": 6291, "am_wait_ms": 6420, "am_start_cmd_s": 7.491, "home_interactive_s": 123.604}
+cold round 5: {"am_total_ms": 3263, "am_wait_ms": 3475, "am_start_cmd_s": 4.006, "home_interactive_s": 94.367}
+cold round 6: {"am_total_ms": 5762, "am_wait_ms": 6428, "am_start_cmd_s": 6.771, "home_interactive_s": 108.931}
+cold round 7: {"am_total_ms": 6851, "am_wait_ms": 7025, "am_start_cmd_s": 7.763, "home_interactive_s": null}
+cold round 8: {"am_total_ms": 3395, "am_wait_ms": 3561, "am_start_cmd_s": 3.871, "home_interactive_s": 100.247}
+cold round 9: {"am_total_ms": 3521, "am_wait_ms": 3573, "am_start_cmd_s": 3.892, "home_interactive_s": 96.409}
+cold round 10: {"am_total_ms": 3357, "am_wait_ms": 3443, "am_start_cmd_s": 3.689, "home_interactive_s": null}
+saved artifacts/perf/postlogin-v0.3.0-original-cold.json

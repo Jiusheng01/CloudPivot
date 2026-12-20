@@ -1,0 +1,15 @@
+interact round 1: {"apps_from_home": 4.579, "detail_open": 4.097, "detail_back": 9.505, "workflow_from_home": 3.88, "home_from_workflow": 5.502}
+interact round 2: {"apps_from_home": 9.827, "detail_open": 4.355, "detail_back": 8.377, "workflow_from_home": 6.497, "home_from_workflow": 4.403}
+interact round 3: {"apps_from_home": 6.539, "detail_open": 4.472, "detail_back": 5.092, "workflow_from_home": 6.521, "home_from_workflow": 4.071}
+interact round 4: {"apps_from_home": 5.907, "detail_open": 4.134, "detail_back": 4.929, "workflow_from_home": 4.387, "home_from_workflow": 3.749}
+interact round 5: {"apps_from_home": 7.149, "detail_open": 4.928, "detail_back": 8.555, "workflow_from_home": 5.482, "home_from_workflow": 3.844}
+interact round 6: {"apps_from_home": 4.316, "detail_open": 4.894, "detail_back": 8.157, "workflow_from_home": 6.268, "home_from_workflow": 5.746}
+interact round 7: {"apps_from_home": 9.49, "detail_open": 3.951, "detail_back": 9.917, "workflow_from_home": 6.891, "home_from_workflow": 4.32}
+interact round 8: {"apps_from_home": 6.691, "detail_open": 4.243, "detail_back": 8.675, "workflow_from_home": 4.278, "home_from_workflow": 3.749}
+interact round 9: {"apps_from_home": 6.886, "detail_open": 5.207, "detail_back": 5.889, "workflow_from_home": 5.178, "home_from_workflow": 3.928}
+interact round 10: {"apps_from_home": 9.476, "detail_open": 5.29, "detail_back": 5.791, "workflow_from_home": 4.783, "home_from_workflow": 3.657}
+cold round 1: {"am_total_ms": 3892, "am_wait_ms": 3940, "am_start_cmd_s": 4.289, "home_interactive_s": 11.04}
+cold round 2: {"am_total_ms": 5498, "am_wait_ms": 5794, "am_start_cmd_s": 6.13, "home_interactive_s": null}
+cold round 3: {"am_total_ms": 4448, "am_wait_ms": 4485, "am_start_cmd_s": 5.044, "home_interactive_s": 96.408}
+cold round 4: {"am_total_ms": 3873, "am_wait_ms": 4025, "am_start_cmd_s": 4.238, "home_interactive_s": 10.888}
+cold round 5: {"am_total_ms": 3835, "am_wait_ms": 3871, "am_start_cmd_s": 4.166, "home_interactive_s": 95.991}

@@ -1,0 +1,96 @@
+{
+  "label": "postlogin-v0.3.0-original-cold",
+  "serial": "emulator-5554",
+  "package": "com.quanlian.office",
+  "repeats": 10,
+  "started": "2026-12-20 12:13:46",
+  "method": "uiautomator dump polling (stale-file guarded)",
+  "cold": {
+    "raw": [
+      {
+        "am_total_ms": 5336,
+        "am_wait_ms": 5470,
+        "am_start_cmd_s": 8.289,
+        "home_interactive_s": 114.795
+      },
+      {
+        "am_total_ms": 3546,
+        "am_wait_ms": 3851,
+        "am_start_cmd_s": 4.443,
+        "home_interactive_s": 101.126
+      },
+      {
+        "am_total_ms": 4702,
+        "am_wait_ms": 5254,
+        "am_start_cmd_s": 5.672,
+        "home_interactive_s": 126.197
+      },
+      {
+        "am_total_ms": 6291,
+        "am_wait_ms": 6420,
+        "am_start_cmd_s": 7.491,
+        "home_interactive_s": 123.604
+      },
+      {
+        "am_total_ms": 3263,
+        "am_wait_ms": 3475,
+        "am_start_cmd_s": 4.006,
+        "home_interactive_s": 94.367
+      },
+      {
+        "am_total_ms": 5762,
+        "am_wait_ms": 6428,
+        "am_start_cmd_s": 6.771,
+        "home_interactive_s": 108.931
+      },
+      {
+        "am_total_ms": 6851,
+        "am_wait_ms": 7025,
+        "am_start_cmd_s": 7.763,
+        "home_interactive_s": null
+      },
+      {
+        "am_total_ms": 3395,
+        "am_wait_ms": 3561,
+        "am_start_cmd_s": 3.871,
+        "home_interactive_s": 100.247
+      },
+      {
+        "am_total_ms": 3521,
+        "am_wait_ms": 3573,
+        "am_start_cmd_s": 3.892,
+        "home_interactive_s": 96.409
+      },
+      {
+        "am_total_ms": 3357,
+        "am_wait_ms": 3443,
+        "am_start_cmd_s": 3.689,
+        "home_interactive_s": null
+      }
+    ],
+    "summary": {
+      "am_total_ms": {
+        "n": 10,
+        "min": 3263,
+        "median": 4124.0,
+        "p90": 6291,
+        "max": 6851
+      },
+      "am_wait_ms": {
+        "n": 10,
+        "min": 3443,
+        "median": 4552.5,
+        "p90": 6428,
+        "max": 7025
+      },
+      "home_interactive_s": {
+        "n": 8,
+        "min": 94.367,
+        "median": 105.029,
+        "p90": 126.197,
+        "max": 126.197
+      }
+    }
+  },
+  "finished": "2026-12-20 12:33:15"
+}

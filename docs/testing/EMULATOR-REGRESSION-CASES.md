@@ -1,7 +1,7 @@
 # 模拟器功能回归用例（原始 v0.3.0，18 项 + 扫码专项）
 
 > 日期：2026-12-20
-> 状态：**执行中（2026-12-20）** —— 硬件加速已解除（AEHD 2.2，accel 0）；01~05、11、12 已 PASS；06 起登录后用例等待用户在模拟器窗口手动登录；扫码硬件能力待测。
+> 状态：**已完成（2026-12-20）** —— 用户在模拟器窗口手动登录成功。01~08、10、11、12、15、16、17、18 **PASS**；09 应用详情二级页内容为空（TD-03 复现）**FAIL**（Workflow Center 业务页正常）；13/14 **BLOCKED**（无可用附件/上传入口）；扫码 S-01 扫码页+虚拟预览 **PASS**，S-02 识别 NOT_RUN，S-03 **EMULATOR_LIMITATION**。
 > 对象：未做任何 P1 修改的原始版本 —— 优先 `release/cloudpivot-mobile-v0.3.0.apk`（5,285,971 B，SHA256 `690a1b57ffafd6b1dff0562402f70890a39a55928396f50073c5892d87e07ec1`）；需要 WebView 调试时用 debug 验证包 `com.quanlian.office.debug`（`app-debug.apk`，6,544,011 B，SHA256 `8d4823a09d3a34486309b5dff799d4112f1f4e354f65b741640c9b83cec907a0`）。
 > 口径：**PASS** 实际测试通过｜**FAIL** 实际测试失败｜**BLOCKED** 缺外部条件｜**NOT_RUN** 未执行｜**EMULATOR_LIMITATION** 模拟器无法完整验证的硬件能力。禁止把 NOT_RUN/BLOCKED/EMULATOR_LIMITATION 记为 PASS。
 > 设备约束：所有命令必须显式 `-s emulator-5554`；不触碰任何真机 serial。
@@ -11,11 +11,11 @@
 
 | 条件 | 验证方式 | 当前状态 |
 |---|---|---|
-| 硬件加速可用 | `emulator -accel-check` 退出码 0 | **BLOCKED**（当前退出码 11） |
+| 硬件加速可用 | `emulator -accel-check` 退出码 0 | PASS（AEHD 2.2，`accel: 0`） |
 | AVD 存在 | `avdmanager list avd` 含 `CloudPivot_Dev_API35` | PASS |
-| 模拟器启动并可识别 | `dev.ps1 start` 退出码 0 → `adb -s emulator-5554 devices` 显示 `device` | **BLOCKED** |
-| 系统启动完成 | `adb -s emulator-5554 shell getprop sys.boot_completed` = `1` | **BLOCKED** |
-| 网络/HTTPS/云枢域名可达 | 系统浏览器或 curl 实测业务域名 | **BLOCKED** |
+| 模拟器启动并可识别 | `start-emulator.ps1` 启动 → `adb -s emulator-5554 devices` 显示 `device` | PASS（无窗口首启约 136s；窗口模式约 16 分钟，内存分页所致） |
+| 系统启动完成 | `adb -s emulator-5554 shell getprop sys.boot_completed` = `1` | PASS（API 35 / Android 15 / x86_64） |
+| 网络/HTTPS/云枢域名可达 | 应用 WebView 实测加载登录页 | PASS（`https://zc.quanlianbao.cn/mobile/#/login`） |
 | 原始 APK 校验 | `sha256sum` 与上表一致 | PASS（仅文件校验） |
 
 ## 1. 证据与命令约定
@@ -34,26 +34,26 @@
 | 03 | 启动页 | 启动后截图 + 加载期截图 | 显示「云核」图标 + 「云枢 CloudPivot」+ 加载进度条/「正在加载云枢移动端…」「HTTPS 安全连接」 | `artifacts/emulator/regression/03-splash-4s.png`、`04-after-12s.png` | **PASS**（2026-12-20） |
 | 04 | 品牌 Logo | 检查启动页、登录页、关于页、设置页品牌图形 | 启动页/工具栏/关于/设置均为「云核」图标 + 「云枢 CloudPivot」；无旧品牌残留/裁切 | 03、06、09、11 号截图 | **PASS**（2026-12-20） |
 | 05 | 登录页 | 等待 H5 加载（约 25s，软件渲染/首启偏慢）；点击账号输入框 | 登录页显示（奥哲·云枢登录页、账号/密码、登录按钮、当前组织、切换组织）；URL `https://zc.quanlianbao.cn/mobile/#/login`；前端 8.6.51；点击输入框获得焦点、页面不跳动；AVD `hw.keyboard=yes` 时 `mInputShown=true` 无软键盘遮挡（无硬件键盘遮挡场景待窗口模式复看） | `06-after-57s.png`、`07-login-keyboard.png`、`13-windowed-login-ready.png`（网络恢复后同页）、`16-login-page-windowed.png` | **PASS**（软键盘遮挡：`hw.keyboard=no` 时未复测，标注部分覆盖） |
-| 06 | 授权测试账号登录 | **由用户在模拟器界面手动输入**测试账号密码并提交（不记录凭据） | 登录成功进入工作台/首页；`fps`/页面正常；未出现证书/域名错误；失败时保留错误提示截图并标 FAIL | 登录前后截图、脱敏 logcat | **BLOCKED**（需用户在模拟器手动登录） |
-| 07 | 工作台 | 登录后观察首页 | 工作台内容加载完成（非空壳/非占位）；与真机 `evidence/device-v0.3.0/debug/20-home-light.png` 对照无回归 | 工作台截图 | **BLOCKED** |
-| 08 | 应用列表 | 导航到应用/应用中心列表页 | 列表可见、可滚动；条目来自真实接口（与 `data-*`/接口档案口径一致）；空列表按实际标注 | 列表截图、日志 | **BLOCKED** |
-| 09 | 业务页面 | 从应用列表进入任一可用业务页 | 页面加载完成，非空白；已知问题 TD-03（应用详情二级页内容为空）单独记录实际表现，不掩盖 | 业务页截图 | **BLOCKED** |
-| 10 | 页面返回 | 系统返回键 | 原生页 About→Settings→MainActivity 逐级返回，不退出 App；H5 业务页返回待登录后测 | `12-back-to-main.png`（返回后登录页状态保留） | **部分 PASS**（原生返回 PASS；H5 返回 **BLOCKED** 待登录） |
-| 11 | 设置 | 工具栏 ⋮ → 设置 | 设置页正常渲染：云枢品牌头、HTTPS、服务器地址 `https://zc.quanlianbao.cn`、保存并重新加载、清除缓存、退出登录并清除会话、关于云枢、底部版本 0.3.0 (Build 7)；不崩溃 | `09-settings.png`、`10-settings-bottom.png` | **PASS**（2026-12-20） |
+| 06 | 授权测试账号登录 | 用户在模拟器窗口手动输入授权账号并登录（不记录凭据） | 登录成功进入工作台/首页；无证书/域名错误 | `artifacts/emulator/regression/20-after-login.png`（登录后 Home；界面语言 English，账号设置） | **PASS**（2026-12-20，用户手动完成） |
+| 07 | 工作台 | 登录后观察首页 | 工作台内容加载完成（非空壳/非占位）；与真机对照无回归 | `20-after-login.png`：显示 Home、To-do Task（To-do/Done/Circulate/My Workflow）、My Favorites（真实空态 "There is currently no application, click to add"）、My Chart（真实空态）、底部 4 标签；无崩溃 | **PASS**（2026-12-20） |
+| 08 | 应用列表 | 底部 Apps 标签 | 列表可见；条目来自真实接口 | `21-apps.png`（骨架屏+loading，切换后约 10s 内）、`22-apps-loaded.png`：「默认」/「众创」标签，默认下 1 个应用「机械租赁项目管理」 | **PASS**（2026-12-20） |
+| 09 | 业务页面 | 点击应用进入详情；另到 Workflow Center 业务页 | 页面加载完成，非空白；TD-03 单独记录实际表现 | `23-app-detail-loading.png`/`24-app-detail.png`/`25-app-detail-40s.png`（3 张 MD5 完全相同）：标题「机械租赁项目管理」+ 搜索栏正常，但**内容区持续空白超过 40s**，复现已知 TD-03（原因未确认）；`28-workflow-center.png`：Workflow Center 正常（To-do/Done/Circulate/My Workflow、All 0/Paused 0、空态 "No result"、新建按钮） | **FAIL（TD-03 复现）**｜Workflow Center 业务页 **PASS** |
+| 10 | 页面返回 | 原生返回键 / H5 返回箭头 | 不退出 App；返回上一级路由 | `26-back-to-apps.png`（详情页左上角返回箭头→应用列表）；`27-system-back.png`（Apps 标签下系统 BACK 仍停留在 App，未退出）；`33-back-from-scan.png`（扫码页系统 BACK 返回 H5 Settings）；`12-back-to-main.png`（原生逐级返回） | **PASS**（2026-12-20） |
+| 11 | 设置 | 原生：工具栏 ⋮ → 设置；H5：底部 Settings 标签 | 原生设置页正常；H5 个人中心正常 | 原生：`09-settings.png`、`10-settings-bottom.png`；H5：`29-h5-settings.png`（Version V8.6.51、Switch English、Deptment） | **PASS**（2026-12-20） |
 | 12 | 关于 | 设置 → 关于云枢 | 显示云核 Logo、云枢 CloudPivot、版本 0.3.0 (Build 7)、产品介绍、隐私与数据、安全特性；无旧版本号残留 | `11-about.png` | **PASS**（2026-12-20） |
-| 13 | 文件选择 | 在可上传文件的 H5 页面点击文件选择（如审批/表单附件入口，需业务账号权限） | 拉起系统文件选择器（`app_process` 无崩溃）；选中文件后 H5 收到结果；取消不崩溃 | 选择器截图、回调日志 | **BLOCKED**（依赖授权业务页面；无入口时标 BLOCKED 并说明） |
-| 14 | 文件下载 | 在可下载附件/Blob 下载的页面触发下载 | 下载桥正常触发：保存到应用外部/下载目录（按 MainActivity 现有实现）；通知/提示符合实现；文件大小与内容正确 | 截图、`/sdcard/Download` 或应用目录 `ls -la`、日志 | **BLOCKED** |
-| 15 | 后台恢复 | 打开业务页后按 Home（`KEYCODE_HOME`），再从最近任务切回 | 返回后 WebView 页面保留，不整页重载/白屏；登录态保持 | 切回前后截图、日志 | **BLOCKED** |
-| 16 | 进程重启 | `adb -s emulator-5554 shell am kill com.quanlian.office`（或 `am force-stop`）后重新启动 | 应用重新启动并恢复到可用状态（登录态按实现保留/回登录页，不崩溃、不白屏） | 重启前后截图、logcat | **BLOCKED** |
-| 17 | 登录态恢复 | 冷启动后进入首页，或直接从后台恢复 | 已登录会话保持（除非用户执行清除会话/退出登录）；Cookie/localStorage 与原生同步正常；回登录页时登录流程可用 | 首页/登录页截图、脱敏日志 | **BLOCKED** |
-| 18 | 退出登录 | 通过应用/关于页的退出登录入口（或 H5 退出）退出 | 回到登录页；会话清除；再次进入不残留上一天登录态 | 退出后截图 | **BLOCKED**（正式包退出会清会话，需用户同意后执行） |
+| 13 | 文件选择 | 在可上传文件的 H5 页面点击文件选择 | 拉起系统文件选择器；选中文件后 H5 收到结果；取消不崩溃 | 未触发：唯一应用详情页内容为空（TD-03），Workflow Center 无待办/流程数据，H5 内无上传入口（`<input type=file>` 无法到达）；未伪造入口 | **BLOCKED**（无可用附件/上传入口） |
+| 14 | 文件下载 | 在可下载附件/Blob 下载的页面触发下载 | 下载桥正常触发；保存位置/内容正确 | 未触发：同 13，无附件入口/数据 | **BLOCKED** |
+| 15 | 后台恢复 | H5 Settings 标签按 Home → `am start -W -n .../SplashActivity` 切回 | 返回后页面保留、不整页重载/白屏；登录态保持 | `35-resume-from-bg.png`：直接回到离开时的 Settings 标签；输出 `Activity not started, its current task has been brought to the front`，`TotalTime 802ms / WaitTime 1158ms` | **PASS**（2026-12-20） |
+| 16 | 进程重启 | `am force-stop com.quanlian.office` → `am start -W -n .../SplashActivity` | 重新启动可用，不崩溃 | `TotalTime 3532ms`；`artifacts/emulator/regression/restart/t03~t09`（启动页加载中）、`t36`（Home 标题出现，内容空白）、`t48`（首页内容完整）；无 FATAL；logcat 见前端 `ReferenceError: languages is not defined` 与 HWUI 长帧 6049ms（已记入性能观察） | **PASS**（2026-12-20；软件渲染下首页完整约 40~48s） |
+| 17 | 登录态恢复 | force-stop 冷启动后 | 已登录会话保持，不要求重新登录 | `restart/t36.png`、`restart/t48.png`：冷启动后直接进入 Home 工作台（未回登录页） | **PASS**（2026-12-20） |
+| 18 | 退出登录 | ⋮ → 设置 → 滚动到「退出登录并清除会话」→ 确认框「退出登录?」→ 点「退出并清除」 | 回到登录页；会话清除；再次进入不残留登录态 | `42-logout-dialog.png`（确认框：将清除网页登录会话、Cookie 与本地网页存储）、`43~48-logout-*.png`（Loading 后进入登录页：欢迎使用奥哲·云枢/账号/密码/登录/当前组织 美霖创服）；logcat `AxiosError: 401` on `#/login`；force-stop 冷启动后仍停登录页（`49~53-relaunch-after-logout-*.png`，`#/login` 401，85s Loading，110–125s 登录页） | **PASS**（2026-12-20；退出后重新加载约 60–90s，软件渲染） |
 
 ## 3. 扫码专项（能力边界单列）
 
 | 用例 | 方法 | 预期 | 状态标注 |
 |---|---|---|---|
-| S-01 模拟器虚拟摄像头扫码 | AVD 已配 `hw.camera.back=virtualscene`；先尝试用虚拟场景中的二维码图片/受控测试输入完成扫码 | 摄像头预览可用、可识别受控二维码并返回结果 | 可实际执行后按结果记 PASS/FAIL；**不作为真实摄像头硬件验收** |
-| S-02 二维码图片导入 / 受控测试输入 | 若虚拟场景无法提供稳定二维码，则用受控测试输入验证扫码回调链路 | 扫码结果回调进入 H5 页面 | 验证回调链路，不代表相机能力 |
+| S-01 模拟器扫码页/虚拟摄像头预览 | 点顶部扫码图标 → 系统相机权限弹窗 → While using the app | 扫码页打开；相机预览可用 | **PASS（仅扫码页与预览链路）**：`30-scan-entry.png`（H5 扫一扫页 + 权限请求）、`31-scan-permission.png`（"Allow 云枢 to take pictures..."）、`32-scan-after-grant.png`（原生 `com.quanlian.office.scan.ScanActivity` 虚拟摄像头 virtualscene 预览 + 扫码框 + "将二维码放入框内，即可自动识别"）；`dumpsys package` → `CAMERA: granted=true`。**不作为真实摄像头验收** |
+| S-02 二维码识别 | 虚拟场景（棋盘格）不含二维码；未做受控二维码导入 | 识别结果回调进入 H5 | **NOT_RUN**（未验证识别链路） |
 | S-03 真实摄像头扫码（硬件能力） | 模拟器无真实光学摄像头与对焦 | 无法验证 | **EMULATOR_LIMITATION**（不得宣称真机扫码通过） |
 
 ## 4. 结果记录模板
@@ -67,11 +67,13 @@ WebView 版本：`adb -s emulator-5554 shell dumpsys package com.google.android.
 | # | 用例 | 结果(PASS/FAIL/BLOCKED/NOT_RUN/EMULATOR_LIMITATION) | 证据路径 | 备注 |
 ```
 
-## 5. 当前结论（2026-12-20 更新）
+## 5. 当前结论（2026-12-20 更新，全部执行完毕）
 
-- **已解除**：硬件加速（AEHD 2.2，`accel: 0`）；模拟器启动验收通过（无窗口首启约 136s；窗口模式因宿主机可用内存仅约 0.2GB 分页交换，启动约 16 分钟）。
-- **PASS**：01 安装、02 启动、03 启动页、04 品牌 Logo、05 登录页、11 设置、12 关于；10 原生返回 PASS、H5 返回待测。
-- **BLOCKED 待用户操作**：06 授权账号登录及后续 07~09、13~14、15~18（登录需在模拟器窗口由用户手动输入账号密码；不得写入命令/日志）。
-- **NOT_RUN**：扫码 S-01/S-02；S-03 真实摄像头 = **EMULATOR_LIMITATION**。
-- 环境备注：窗口模式模拟器网络走移动网络 eth0（`PARTIAL_CONNECTIVITY`），WebView 仍成功加载 HTTPS 登录页；无窗口首启走 WiFi 正常。
+- **PASS（16 项次）**：01 安装、02 启动、03 启动页、04 品牌 Logo、05 登录页、06 登录（用户手动）、07 工作台、08 应用列表、10 页面返回（原生+H5+扫码返回+系统 BACK）、11 设置（原生 + H5 Settings 标签）、12 关于、15 后台恢复、16 进程重启、17 登录态恢复、18 退出登录；09 的 Workflow Center 业务页正常；扫码 S-01 扫码页+虚拟预览。
+- **FAIL**：09 应用详情二级页内容区持续为空 ≥40s（3 张截图 MD5 一致）——复现已知问题 TD-03，原因未确认，未掩盖。
+- **BLOCKED**：13 文件选择、14 文件下载（唯一应用详情页为空、无待办/流程数据，H5 无上传/附件入口，无法触发；未伪造入口）。
+- **NOT_RUN**：S-02 二维码识别（虚拟场景棋盘格无可识别二维码）。
+- **EMULATOR_LIMITATION**：S-03 真实摄像头扫码硬件能力。
+- 环境备注：窗口模式模拟器网络走移动网络 eth0（`PARTIAL_CONNECTIVITY`），WebView 加载 HTTPS 正常；软件渲染 `swiftshader_indirect` 下页面加载/首屏明显偏慢（冷启动首页完整：截图观察 ≈40–48s；uiautomator 轮询中位 105s；退出后登录页约 60–90s），所有数据仅作同环境相对对比。
+- 证据：`artifacts/emulator/regression/`（20~53 号截图、restart/ 序列、ui-probe.xml）；性能数据 `artifacts/perf/` 与 `docs/testing/PERFORMANCE-BASELINE.md` §5–§6。
 - 真机历史验证见 `evidence/device-v0.3.0/`、`docs/test-report.md`、`docs/visual-review.md`；本次模拟器回归独立成卷，不冒充真机结果。
