@@ -176,4 +176,6 @@
     <string name="ws_error_body">服务器返回异常，请稍后重试。</string>
     <string name="ws_open_web">打开云枢 WebView</string>
     <string name="ws_retry">重试</string>
+    <string name="ws_probe_run">数据链路自检（无凭据请求）</string>
+    <string name="ws_probe_rerun">重新自检</string>
 </resources>

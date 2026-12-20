@@ -45,7 +45,9 @@ import com.quanlian.office.feature.application.AppsScreen
 import com.quanlian.office.feature.message.MessageScreen
 import com.quanlian.office.feature.profile.ProfileScreen
 import com.quanlian.office.feature.todo.TodoScreen
+import com.quanlian.office.feature.workspace.WorkspaceDataProbe
 import com.quanlian.office.feature.workspace.WorkspaceScreen
+import com.quanlian.office.BuildConfig
 
 /**
  * P2 原生架构演示壳（独立于 MainActivity）：
@@ -169,6 +171,13 @@ fun NativeDemoApp(
                                     context.getString(R.string.scan_camera_permission_message),
                                 )
                             scanLauncher.launch(options)
+                        },
+                        // 阶段二十七：Debug 专用数据链路自检（无凭据请求，预期 401 → Unauthorized 或 Offline）
+                        // 作为 LazyColumn 尾部 item 注入，避免嵌套滚动容器（LazyColumn 不得放入 verticalScroll Column）
+                        debugFooter = if (BuildConfig.DEBUG) {
+                            { WorkspaceDataProbe(Modifier.padding(top = 12.dp)) }
+                        } else {
+                            null
                         },
                     )
                 }

@@ -39,6 +39,7 @@ import com.quanlian.office.core.designsystem.cp
 /**
  * 原生工作台静态原型（P2）：
  * 仅展示设计系统、页面骨架与 WebView/壳能力跳转；不接入任何业务数据，不展示虚构指标。
+ * debugFooter：Debug 构建专用的尾部附加内容槽（如数据链路自检），Release 恒为 null。
  */
 @Composable
 fun WorkspaceScreen(
@@ -46,6 +47,7 @@ fun WorkspaceScreen(
     onOpenSettings: () -> Unit,
     onOpenAbout: () -> Unit,
     onScan: () -> Unit,
+    debugFooter: (@Composable () -> Unit)? = null,
 ) {
     val palette = MaterialTheme.cp
     LazyColumn(
@@ -171,6 +173,11 @@ fun WorkspaceScreen(
                 color = palette.textTertiary,
                 textAlign = TextAlign.Center,
             )
+        }
+
+        // Debug 附加内容（数据链路自检等）；Release 不注入
+        if (debugFooter != null) {
+            item { debugFooter() }
         }
     }
 }
