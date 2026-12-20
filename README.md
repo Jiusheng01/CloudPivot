@@ -1,6 +1,19 @@
-# 云枢 CloudPivot
+<p align="center">
+  <img alt="云核 Cloud Core" src="docs/brand/cloudpivot-logo-mark-blue-1024.png" width="96">
+</p>
 
-面向私有化奥哲云枢 8.6.51 的独立移动客户端，非奥哲官方 App。客户端复用云枢移动端 `/mobile/`：原生处理扫码、设置、缓存和错误提示，表单与审批仍由云枢后台处理。
+<h1 align="center">云枢 CloudPivot</h1>
+
+<p align="center">给私有化部署的奥哲云枢做的独立移动客户端，非奥哲官方 App。</p>
+
+<p align="center">
+  <a href="https://github.com/Jiusheng01/CloudPivot/releases/tag/cloudpivot-v0.3.0-baseline">下载 Android 内测版 →</a> ·
+  <a href="docs/README.md">文档</a> ·
+  <a href="CONTRIBUTING.md">开发与提交</a> ·
+  <a href="SECURITY.md">安全反馈</a>
+</p>
+
+现有基线对接奥哲云枢 8.6.51。审批和表单继续使用云枢移动端 `/mobile/`，客户端负责原生扫码、文件选择、设置和连接错误提示。使用时需要公司授权的云枢账号和可访问的服务器；本仓库不是云枢服务端。
 
 ## 先看你要做什么
 
@@ -12,6 +25,11 @@
 | **查看 iPhone 工程** | [iOS 工程说明](https://github.com/Jiusheng01/CloudPivot/blob/ci/ios-simulator-build/ios/README.md) · [通过的 Actions 构建](https://github.com/Jiusheng01/CloudPivot/actions/runs/50646631860) | Xcode 16.4 无签名模拟器编译通过；未签名、未在真机验证、没有 iPhone 安装包 |
 
 APK 放在 GitHub Releases，不在源码目录里。iOS 工程暂留 `ci/ios-simulator-build` 分支，签名和分发暂停；Actions 的模拟器产物会过期，不能装在 iPhone 上。
+
+## 反馈与发布
+
+- 普通 Bug：先查 [已知问题](release/已知问题.md)，再用 [Bug 反馈模板](https://github.com/Jiusheng01/CloudPivot/issues/new?template=bug_report.md)。安全问题请走 [私下反馈](SECURITY.md)，不要贴到 Issue。
+- 准备更新安装包：按 [发布检查单](docs/release-checklist.md) 记录版本、签名、安装验证和已知限制。编译通过不等于可分发。
 
 ## 仓库结构
 
