@@ -35,7 +35,7 @@
 | F-02 | 高（性能/稳定） | `saveBase64` 在 UI 线程做 Base64 解码（≤20MB）与磁盘写入，且先解码后限大小 | 主线程阻塞/OOM | `603-635` | **已修复（P1-F02）**：字符数预检（28M，解码前）→ 可信域名校验（主线程）→ 独立单线程后台解码/写盘（MediaStore/公共 Downloads）→ 主线程 Handler 提示；失败清理半成品条目 |
 | F-03 | 中（性能） | 每个滚动事件设置 `swipeRefresh.isEnabled` | 过度 UI 更新 | `192-194` | **已修复（P1-F03）**：滚动监听缓存上次状态，仅当 `scrollY <= 0` 结果变化时才写 `swipeRefresh.isEnabled`（避免每帧触发 `SwipeRefreshLayout.setEnabled`/重绘） |
 | F-04 | 中 | `onDestroy` 未 detach WebView、未清理延时 Runnable 与回调字段 | 生命周期/泄漏 | `188`、`824-833` | **已修复（P1-F04）**：`removeCallbacksAndMessages(null)`；回传 `filePathCallback(null)` 并清空 chooser/download/camera 待处理字段；`networkMonitor.stop()`、`bridgeToken=""`、关闭后台执行器；移除 JS 桥、置空 `webChromeClient`、换空 `WebViewClient`、从父容器 `removeView`、`removeAllViews()` 后 `destroy()` |
-| F-05 | 中 | `handleUri` 未区分主框架/子框架导航（iframe 可能触发外跳或顶层 loadUrl） | 导航逻辑 | `277-279`、`499-531` | observed |
+| F-05 | 中 | `handleUri` 未区分主框架/子框架导航（iframe 可能触发外跳或顶层 loadUrl） | 导航逻辑 | `277-279`、`499-531` | **已修复（P1-F05）**：`shouldOverrideUrlLoading` 传入 `request.isForMainFrame`；子框架仅允许可信 https 在框内加载，非可信域名/明文 http/外部 scheme（tel/mailto/geo/intent 等）一律拦截且绝不 `webView.loadUrl` 或启动外部应用 |
 | F-06 | 中 | `isPortalHomeUrl` 将所有"无 hash"URL 视作门户首页 | 返回键语义 | `412-418` | inferred；需真机核实 H5 URL 形态 |
 | F-07 | 中 | `updateToolbar` 以标题含「登录」判定登录页，可能误判业务页 | UI 语义 | `429` | observed（仅 UI，不影响安全） |
 | F-08 | 中 | 主线程同步 Cookie 调用（`flush`/`getCookie`） | 主线程阻塞候选 | `576`、`810` | **已修复（P1-F08）**：`CookieManager` 单例仍在主线程获取；`onPause` 的 `flush()` 与下载时的 `getCookie()`+`DownloadManager.enqueue` 均迁至专用单线程 `cookieExecutor`（守护线程），结果经主线程 Handler 提示；`onDestroy` 关闭执行器（`shutdown` 允许在途 flush 完成） |

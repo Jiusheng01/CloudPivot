@@ -294,7 +294,7 @@ class MainActivity : AppCompatActivity() {
         }
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                return handleUri(request.url)
+                return handleUri(request.url, request.isForMainFrame)
             }
 
             override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
@@ -515,36 +515,44 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ---------- URL 处理与安全边界 ----------
-    /** @return true 表示由本方法处理（不交给 WebView 加载）。 */
-    private fun handleUri(uri: Uri): Boolean {
+    /**
+     * 统一处理 WebView 导航请求（审计 F-05 修复：区分主框架/子框架）。
+     * - 主框架：沿用原有白名单/外跳/HTTP 升级策略；
+     * - 子框架（iframe）：可信 https 允许在框内加载；非可信域名、明文 http、外部 scheme 一律拦截，
+     *   且绝不调用 webView.loadUrl（防止不可信 iframe 劫持主框架或弹出外部应用/拨号）。
+     * @return true 表示由本方法处理（不交给 WebView 加载）。
+     */
+    private fun handleUri(uri: Uri, isMainFrame: Boolean = true): Boolean {
         val scheme = uri.scheme?.lowercase() ?: return true
         return when (scheme) {
             "https" -> {
                 if (AppPrefs.isTrustedHost(this, uri.host)) {
-                    false // 可信域名：WebView 内加载
+                    false // 可信域名：WebView 内加载（主框架与可信子框架均放行）
                 } else {
-                    openExternal(uri)
+                    if (isMainFrame) openExternal(uri)
                     true
                 }
             }
             "http" -> {
-                // 禁止明文 HTTP：可信域名升级为 HTTPS 重新加载；其他域名不加载
-                if (AppPrefs.isTrustedHost(this, uri.host)) {
-                    val upgraded = uri.buildUpon().scheme("https").build()
-                    webView.loadUrl(upgraded.toString())
-                } else {
-                    Toast.makeText(this, R.string.error_generic, Toast.LENGTH_SHORT).show()
+                // 禁止明文 HTTP：仅主框架可升级为 HTTPS 重新加载；子框架直接拦截
+                if (isMainFrame) {
+                    if (AppPrefs.isTrustedHost(this, uri.host)) {
+                        val upgraded = uri.buildUpon().scheme("https").build()
+                        webView.loadUrl(upgraded.toString())
+                    } else {
+                        Toast.makeText(this, R.string.error_generic, Toast.LENGTH_SHORT).show()
+                    }
                 }
                 true
             }
             "tel", "mailto", "sms", "geo" -> {
-                openExternal(uri)
+                if (isMainFrame) openExternal(uri)
                 true
             }
             "intent", "file", "content", "javascript", "data", "blob" -> true // 一律拦截
             else -> {
-                // 第三方 App scheme 尝试交给系统处理
-                openExternal(uri)
+                // 第三方 App scheme 仅允许主框架交给系统处理
+                if (isMainFrame) openExternal(uri)
                 true
             }
         }

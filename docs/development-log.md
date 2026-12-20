@@ -190,3 +190,8 @@
 - 问题（审计 F-08）：`onPause` 主线程调用会阻塞的 `CookieManager.flush()`；下载回调主线程调用 `CookieManager.getCookie(url)`。
 - 改动（`MainActivity.kt`）：新增 `cookieExecutor`（单线程守护线程 `cloudpivot-cookie`）；`onPause` 后台执行 `flush()`；`handleDownload` 的 Cookie 读取 + `DownloadManager.enqueue` 后台执行，结果统一经 `notifyDownloadToast`（原 `notifyBridgeResult` 更名）回主线程；`onDestroy` 调用 `shutdown()`。
 - 验证：debug 构建成功；模拟器安装启动，HOME 切后台再经 SplashActivity 回到前台（MainActivity resumed），无崩溃/ANR/`cookie flush failed`。未完成真实下载链路触发（登录页无下载入口，且模拟器网络较慢）。
+
+### P1-F05：子框架导航隔离
+- 问题（审计 F-05）：`shouldOverrideUrlLoading` 未区分主/子框架，不可信 iframe 的外链会触发外部浏览器/拨号，可信 http iframe 会调用 `webView.loadUrl` 把主框架顶掉。
+- 改动（`MainActivity.kt`）：`handleUri(uri, isMainFrame)`；子框架 `https` 仅可信域名放行（返回 false），其余 scheme/域名一律返回 true 拦截；`tel/mailto/sms/geo` 与未知 scheme 仅主框架 `openExternal`；`http` 仅主框架可信域名升级 HTTPS 重新加载。
+- 验证：debug 构建成功；CDP 注入 `https://example.com/`、`http://zc.quanlianbao.cn/mobile/`、`tel:10086` 三个 iframe，页面仍在应用内 SPA（路由正常切到 `#/login`，`__qlBridgeToken` 仍为 32 且未刷新=未整页重载），top activity 仍为 `com.quanlian.office.debug/.MainActivity`，无外部应用打开、无崩溃。证据 `artifacts/emulator/f05-01-iframe-blocked.png`。
