@@ -10,6 +10,7 @@
 - **GitHub 同步（PASS，2026-12-20）**：远程 `origin` = `https://github.com/Jiusheng01/CloudPivot.git`（Private，推送前为空）；审计结论：全部历史提交无账号/密码/Token/Cookie/签名密钥/个人敏感数据（`docs/audit/GITHUB-PREPUBLISH-AUDIT.md`）；`.gitignore` 加固（构建缓存、临时 APK、密钥、`__pycache__`、`.env`、`release/*.apk|aab`）；推送 `master`（`b1837d4`）、`feature/cloudpivot-native-evolution`、Tag `cloudpivot-v0.3.0-baseline`，未 force push、未合并 master、未推送 `backup/v0.2.0-snapshot`。
 - **后续同步约定**：独立任务完成并回归通过 → 更新本文件 → Commit → Push 当前分支；重大功能走 PR；正式 APK 走 GitHub Releases。
 - **P1-F02（PASS，2026-12-20）**：`DownloadBridge.saveBase64` 移出主线程——Base64 字符数预检（28M，解码前）→ 主线程可信域名校验 → 单线程后台解码/写盘（MediaStore/公共 Downloads，失败清理 `IS_PENDING` 半成品）→ 主线程 Handler 提示；`onDestroy` 关闭执行器。验证：debug 构建成功；模拟器 CDP 实测小文件 16B、16M base64→12MB 文件 SHA256 一致、29M 字符超限拒绝且不落盘。残余：JNI 字符串跨桥拷贝仍随 payload 线性耗时（桥接线程，非主线程）。
+- **P1-F01（PASS，2026-12-20）**：下载桥来源隔离——主框架 `onPageFinished` 轮换 128-bit 随机令牌并注入 `window.__qlBridgeToken`（仅主框架），`onPageStarted` 吊销；`saveBase64(name,mime,base64,token)` 需常量时间令牌匹配 + 可信域名；blob shim 自动回传令牌。验证：debug 构建成功；CDP 实测无令牌（3 参）报 Method not found、错误令牌被静默拒绝（仅合法调用生成 9B 文件）；即使 WebView 停在错误页桥对象仍可见，证明令牌门禁必要。残余：未在真实登录页的跨域 iframe 场景复测（模拟器当前停在错误页，页面容器缺失无法注入 iframe）。
 
 **阶段二十四完成：模拟器环境就绪 / 自动化脚本重写 / P0 审计 / 原始 v0.3.0 模拟器回归（18 项）+ 性能基线建立（2026-12-20）。**
 

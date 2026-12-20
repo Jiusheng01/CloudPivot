@@ -170,3 +170,8 @@
 - 改动（`MainActivity.kt`）：新增 `MAX_BRIDGE_BASE64_CHARS=28*1024*1024` 入参字符数预检；`bridgeSaveExecutor` 单线程后台执行解码与写盘（`saveToMediaStore`/`saveToPublicDownloads`，失败清理 `IS_PENDING` 半成品）；结果经 `mainHandler` 提示并跳过已销毁 Activity；`onDestroy` 关闭执行器。
 - 验证（debug 包 `com.quanlian.office.debug`，模拟器）：构建 `assembleDebug` 成功；CDP 调用桥接——小文件 16B 内容正确；16M base64（12MB 解码）SHA256 与预期一致；29M 字符超限入参被解码前拒绝且未生成文件；调用后页面 JS 正常。证据 `artifacts/emulator/f02-*.png`。
 - 残余：JNI 字符串跨桥拷贝仍随 payload 线性耗时（16M 字符 ≈3.1s、29M ≈5.6s，发生在 WebView 桥接线程，不在 Android 主线程）；如需进一步降低需改分片协议（暂不做）。
+
+### P1-F01：下载桥令牌隔离（iframe 防护）
+- 问题（审计 F-01）：`DownloadBridge` 仅校验主框架 URL，页面内不可信 iframe 也能调用 `saveBase64`；且实测即使 WebView 处于网络错误页，`window.CloudPivotDownload` 依旧存在。
+- 改动（`MainActivity.kt`）：`onPageFinished` 用 `SecureRandom` 生成 128-bit 十六进制令牌写入 `bridgeToken` 并通过主框架 `evaluateJavascript` 注入 `window.__qlBridgeToken`；`onPageStarted` 立即清空令牌；`saveBase64(fileName,mimeType,base64,token)` 首行常量时间校验令牌（空/错/旧令牌拒绝）；blob 下载 shim 调用时回传 `window.__qlBridgeToken`。
+- 验证（debug 包，模拟器 / CDP）：`window.__qlBridgeToken` 长度 32；3 参旧式调用 → `Method not found`；32 位错误令牌 → 静默拒绝无文件；正确令牌 → 生成 `ql_f01_ok.txt`（9B）；错误令牌不产生文件。证据记录于 PROGRESS。

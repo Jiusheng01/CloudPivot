@@ -55,6 +55,7 @@ import com.quanlian.office.util.AppPrefs
 import com.quanlian.office.util.NetworkMonitor
 import java.io.File
 import java.io.FileOutputStream
+import java.security.SecureRandom
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
@@ -100,6 +101,10 @@ class MainActivity : AppCompatActivity() {
     private var h5Title: String? = null
     private var lastErrorTime = 0L
     private var lastBackPressTime = 0L
+    /** 每次主框架页面加载完成时轮换的桥接令牌（仅注入主框架；跨域 iframe 无法读取，审计 F-01）。 */
+    @Volatile
+    private var bridgeToken: String = ""
+    private val secureRandom = SecureRandom()
     private val mainHandler = Handler(Looper.getMainLooper())
     /** blob 下载桥专用后台线程：Base64 解码与文件写盘不占用主线程（单线程保序，避免并发写同名文件）。 */
     private val bridgeSaveExecutor: ExecutorService = Executors.newSingleThreadExecutor { runnable ->
@@ -289,6 +294,7 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
                 super.onPageStarted(view, url, favicon)
+                bridgeToken = "" // 新导航开始即吊销旧令牌，加载完成后再注入新令牌
                 progress.isVisible = true
                 if (!firstPageFinished && !loadingView.isVisible) {
                     showLoading(R.string.loading_initial)
@@ -613,7 +619,8 @@ class MainActivity : AppCompatActivity() {
      */
     private inner class DownloadBridge {
         @JavascriptInterface
-        fun saveBase64(fileName: String, mimeType: String, base64: String) {
+        fun saveBase64(fileName: String, mimeType: String, base64: String, token: String?) {
+            if (!tokenMatches(token)) return
             if (base64.length > MAX_BRIDGE_BASE64_CHARS) {
                 notifyBridgeResult(R.string.download_failed)
                 return
@@ -715,9 +722,16 @@ class MainActivity : AppCompatActivity() {
         view.evaluateJavascript(js, null)
     }
 
-    /** 注入脚本：拦截 blob: 链接的下载点击，转为原生保存（受上面 DownloadBridge 的域名校验保护）。 */
+    /**
+     * 注入脚本（仅主框架执行）：
+     * 1) 写入本页桥接令牌，并在调用 blob 下载桥时回传，防止不可信子框架直接调用桥（F-01）；
+     * 2) 拦截 blob: 链接的下载点击，转为原生保存（受 DownloadBridge 的令牌+域名校验保护）。
+     */
     private fun injectBlobDownloadShim(view: WebView) {
+        val token = ByteArray(16).also { secureRandom.nextBytes(it) }.joinToString("") { "%02x".format(it) }
+        bridgeToken = token
         val js = "(function(){" +
+            "window.__qlBridgeToken='" + token + "';" +
             "if(window.__qlDownloadHooked)return;window.__qlDownloadHooked=true;" +
             "document.addEventListener('click',function(e){" +
             "var a=e.target&&e.target.closest?e.target.closest('a[download]'):null;if(!a)return;" +
@@ -726,10 +740,19 @@ class MainActivity : AppCompatActivity() {
             "fetch(href).then(function(r){return r.blob()}).then(function(b){" +
             "if(b.size>20971520){return;}" +
             "var fr=new FileReader();fr.onload=function(){var s=String(fr.result);var i=s.indexOf(',');" +
-            "if(window." + BRIDGE_NAME + "&&i>0){window." + BRIDGE_NAME + ".saveBase64(a.download||('download_'+Date.now()),b.type||'application/octet-stream',s.substring(i+1));}};" +
+            "if(window." + BRIDGE_NAME + "&&i>0){window." + BRIDGE_NAME + ".saveBase64(a.download||('download_'+Date.now()),b.type||'application/octet-stream',s.substring(i+1),window.__qlBridgeToken||'');}};" +
             "fr.readAsDataURL(b);}).catch(function(){});" +
             "},true);})();"
         view.evaluateJavascript(js, null)
+    }
+
+    /** 常量时间比较桥接令牌；令牌为空（页面未加载完成/正在导航）时一律拒绝。 */
+    private fun tokenMatches(token: String?): Boolean {
+        val expected = bridgeToken
+        if (expected.isEmpty() || token.isNullOrEmpty() || token.length != expected.length) return false
+        var diff = 0
+        for (i in expected.indices) diff = diff or (expected[i].code xor token[i].code)
+        return diff == 0
     }
 
     // ---------- 页面加载、加载态与错误处理 ----------
