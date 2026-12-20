@@ -38,7 +38,7 @@
 | F-05 | 中 | `handleUri` 未区分主框架/子框架导航（iframe 可能触发外跳或顶层 loadUrl） | 导航逻辑 | `277-279`、`499-531` | observed |
 | F-06 | 中 | `isPortalHomeUrl` 将所有"无 hash"URL 视作门户首页 | 返回键语义 | `412-418` | inferred；需真机核实 H5 URL 形态 |
 | F-07 | 中 | `updateToolbar` 以标题含「登录」判定登录页，可能误判业务页 | UI 语义 | `429` | observed（仅 UI，不影响安全） |
-| F-08 | 中 | 主线程同步 Cookie 调用（`flush`/`getCookie`） | 主线程阻塞候选 | `576`、`810` | observed；影响待实测 |
+| F-08 | 中 | 主线程同步 Cookie 调用（`flush`/`getCookie`） | 主线程阻塞候选 | `576`、`810` | **已修复（P1-F08）**：`CookieManager` 单例仍在主线程获取；`onPause` 的 `flush()` 与下载时的 `getCookie()`+`DownloadManager.enqueue` 均迁至专用单线程 `cookieExecutor`（守护线程），结果经主线程 Handler 提示；`onDestroy` 关闭执行器（`shutdown` 允许在途 flush 完成） |
 | F-09 | 低 | `showError` 300ms 去抖 + `stopLoading` 引发的二次错误依赖去抖吞掉 | 逻辑脆弱 | `749-775`、`72`、`759` | observed |
 | F-10 | 低 | `MediaStore` 写入失败时 `IS_PENDING=1` 空条目残留；`openOutputStream` 可能返回 null | 异常处理 | `615-628` | observed |
 | F-11 | 低 | `onShowFileChooser` 未授权相机时先请求相机权限（即使只选文件也弹权限） | UX | `378-389` | observed |

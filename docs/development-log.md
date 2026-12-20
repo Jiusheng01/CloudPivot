@@ -185,3 +185,8 @@
 - 问题（审计 F-03）：`setOnScrollChangeListener` 每帧直接写 `swipeRefresh.isEnabled = scrollY <= 0`。
 - 改动（`MainActivity.kt`）：计算 `enabled` 后仅在与当前 `swipeRefresh.isEnabled` 不同时赋值。
 - 验证：debug 构建成功；模拟器（清数据冷启动）安装启动并执行 3 次上下滑动无崩溃/应用 ANR（页面仍在 H5 Loading，未取得滚动帧率前后对比）。
+
+### P1-F08：Cookie 同步调用移出主线程
+- 问题（审计 F-08）：`onPause` 主线程调用会阻塞的 `CookieManager.flush()`；下载回调主线程调用 `CookieManager.getCookie(url)`。
+- 改动（`MainActivity.kt`）：新增 `cookieExecutor`（单线程守护线程 `cloudpivot-cookie`）；`onPause` 后台执行 `flush()`；`handleDownload` 的 Cookie 读取 + `DownloadManager.enqueue` 后台执行，结果统一经 `notifyDownloadToast`（原 `notifyBridgeResult` 更名）回主线程；`onDestroy` 调用 `shutdown()`。
+- 验证：debug 构建成功；模拟器安装启动，HOME 切后台再经 SplashActivity 回到前台（MainActivity resumed），无崩溃/ANR/`cookie flush failed`。未完成真实下载链路触发（登录页无下载入口，且模拟器网络较慢）。

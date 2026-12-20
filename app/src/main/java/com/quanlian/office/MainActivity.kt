@@ -110,6 +110,10 @@ class MainActivity : AppCompatActivity() {
     private val bridgeSaveExecutor: ExecutorService = Executors.newSingleThreadExecutor { runnable ->
         Thread(runnable, "cloudpivot-save").apply { isDaemon = true }
     }
+    /** Cookie 同步调用（getCookie/flush）专用后台线程：避免 WebView Cookie 持久化阻塞主线程（审计 F-08）。 */
+    private val cookieExecutor: ExecutorService = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "cloudpivot-cookie").apply { isDaemon = true }
+    }
 
     /** 首屏/重试加载超时兜底：官方 H5 首屏正常约 8~12s，25s 仍未完成则提示重试。 */
     private val loadTimeoutRunnable = Runnable {
@@ -582,23 +586,32 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.download_failed, Toast.LENGTH_SHORT).show()
             return
         }
-        val action = {
+        val appContext = applicationContext
+        // CookieManager 单例在主线程获取；getCookie/入队下载在后台线程执行，避免同步读取 Cookie 阻塞主线程（F-08）
+        val cookieManager = CookieManager.getInstance()
+        val action: () -> Unit = {
             try {
-                val fileName = URLUtil.guessFileName(url, contentDisposition, mimeType)
-                val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
-                val request = DownloadManager.Request(uri).apply {
-                    setMimeType(mimeType)
-                    addRequestHeader("User-Agent", userAgent)
-                    CookieManager.getInstance().getCookie(url)?.let { addRequestHeader("Cookie", it) }
-                    setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                    setTitle(fileName)
-                    setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
+                cookieExecutor.execute {
+                    try {
+                        val fileName = URLUtil.guessFileName(url, contentDisposition, mimeType)
+                        val dm = appContext.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+                        val request = DownloadManager.Request(uri).apply {
+                            setMimeType(mimeType)
+                            addRequestHeader("User-Agent", userAgent)
+                            cookieManager.getCookie(url)?.let { addRequestHeader("Cookie", it) }
+                            setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                            setTitle(fileName)
+                            setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
+                        }
+                        dm.enqueue(request)
+                        notifyDownloadToast(R.string.download_started)
+                    } catch (e: Exception) {
+                        Log.w(TAG, "download failed", e)
+                        notifyDownloadToast(R.string.download_failed)
+                    }
                 }
-                dm.enqueue(request)
-                Toast.makeText(this, R.string.download_started, Toast.LENGTH_SHORT).show()
-            } catch (e: Exception) {
-                Log.w(TAG, "download failed", e)
-                Toast.makeText(this, R.string.download_failed, Toast.LENGTH_SHORT).show()
+            } catch (e: RejectedExecutionException) {
+                Log.w(TAG, "download rejected: activity destroyed")
             }
         }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
@@ -623,7 +636,7 @@ class MainActivity : AppCompatActivity() {
         fun saveBase64(fileName: String, mimeType: String, base64: String, token: String?) {
             if (!tokenMatches(token)) return
             if (base64.length > MAX_BRIDGE_BASE64_CHARS) {
-                notifyBridgeResult(R.string.download_failed)
+                notifyDownloadToast(R.string.download_failed)
                 return
             }
             val safeName = fileName.replace(Regex("[\\\\/:*?\"<>|]"), "_").ifBlank { "download_${System.currentTimeMillis()}" }
@@ -638,7 +651,7 @@ class MainActivity : AppCompatActivity() {
                         try {
                             val bytes = Base64.decode(base64, Base64.DEFAULT)
                             if (bytes.size > MAX_BRIDGE_DOWNLOAD_BYTES) {
-                                notifyBridgeResult(R.string.download_failed)
+                                notifyDownloadToast(R.string.download_failed)
                                 return@execute
                             }
                             val ok = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -646,10 +659,10 @@ class MainActivity : AppCompatActivity() {
                             } else {
                                 saveToPublicDownloads(safeName, bytes)
                             }
-                            notifyBridgeResult(if (ok) R.string.download_complete else R.string.download_failed)
+                            notifyDownloadToast(if (ok) R.string.download_complete else R.string.download_failed)
                         } catch (e: Exception) {
                             Log.w(TAG, "bridge save failed", e)
-                            notifyBridgeResult(R.string.download_failed)
+                            notifyDownloadToast(R.string.download_failed)
                         }
                     }
                 } catch (e: RejectedExecutionException) {
@@ -689,7 +702,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /** 下载桥结果提示：可在任意线程调用，统一回主线程并跳过已销毁的 Activity。 */
-    private fun notifyBridgeResult(@StringRes res: Int) {
+    private fun notifyDownloadToast(@StringRes res: Int) {
         mainHandler.post {
             if (!isFinishing && !isDestroyed) {
                 Toast.makeText(applicationContext, res, Toast.LENGTH_SHORT).show()
@@ -879,7 +892,19 @@ class MainActivity : AppCompatActivity() {
 
     override fun onPause() {
         webView.onPause()
-        CookieManager.getInstance().flush()
+        // Cookie 持久化会阻塞调用线程（审计 F-08）：在主线程取单例，flush 放到专用后台线程顺序执行
+        val cookieManager = CookieManager.getInstance()
+        try {
+            cookieExecutor.execute {
+                try {
+                    cookieManager.flush()
+                } catch (e: Exception) {
+                    Log.w(TAG, "cookie flush failed", e)
+                }
+            }
+        } catch (e: RejectedExecutionException) {
+            Log.w(TAG, "cookie flush rejected: activity destroyed")
+        }
         super.onPause()
     }
 
@@ -911,6 +936,7 @@ class MainActivity : AppCompatActivity() {
         } catch (e: Exception) {
         }
         bridgeSaveExecutor.shutdown()
+        cookieExecutor.shutdown()
         try {
             webView.removeJavascriptInterface(BRIDGE_NAME)
             webView.stopLoading()
