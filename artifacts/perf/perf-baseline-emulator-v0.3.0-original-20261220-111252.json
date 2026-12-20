@@ -1,0 +1,284 @@
+﻿{
+    "meta":  {
+                 "label":  "emulator-v0.3.0-original",
+                 "timestamp":  "2026-12-20T11:09:33",
+                 "serial":  "emulator-5554",
+                 "isEmulator":  true,
+                 "package":  "com.quanlian.office",
+                 "activity":  "com.quanlian.office.SplashActivity",
+                 "androidRelease":  "15",
+                 "androidSdk":  "35",
+                 "deviceModel":  "sdk_gphone64_x86_64",
+                 "webview":  "Current WebView package (name, version): (com.google.android.webview, 124.0.6367.219)",
+                 "repeats":  10,
+                 "settleSec":  3,
+                 "note":  "am start -W reflects activity startup only, not WebView page interactive time"
+             },
+    "records":  [
+                    {
+                        "phase":  "cold",
+                        "run":  1,
+                        "memPssKb":  54448,
+                        "gfxTotalFrames":  7,
+                        "gfxJankyFrames":  7,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  3085,
+                        "amStartWaitTimeMs":  3198
+                    },
+                    {
+                        "phase":  "cold",
+                        "run":  2,
+                        "memPssKb":  55065,
+                        "gfxTotalFrames":  13,
+                        "gfxJankyFrames":  13,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  3362,
+                        "amStartWaitTimeMs":  3533
+                    },
+                    {
+                        "phase":  "cold",
+                        "run":  3,
+                        "memPssKb":  54520,
+                        "gfxTotalFrames":  2,
+                        "gfxJankyFrames":  2,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  3510,
+                        "amStartWaitTimeMs":  3665
+                    },
+                    {
+                        "phase":  "cold",
+                        "run":  4,
+                        "memPssKb":  54646,
+                        "gfxTotalFrames":  16,
+                        "gfxJankyFrames":  14,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  3278,
+                        "amStartWaitTimeMs":  3372
+                    },
+                    {
+                        "phase":  "cold",
+                        "run":  5,
+                        "memPssKb":  54222,
+                        "gfxTotalFrames":  11,
+                        "gfxJankyFrames":  11,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  3184,
+                        "amStartWaitTimeMs":  3266
+                    },
+                    {
+                        "phase":  "cold",
+                        "run":  6,
+                        "memPssKb":  53775,
+                        "gfxTotalFrames":  7,
+                        "gfxJankyFrames":  7,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  3120,
+                        "amStartWaitTimeMs":  3251
+                    },
+                    {
+                        "phase":  "cold",
+                        "run":  7,
+                        "memPssKb":  54145,
+                        "gfxTotalFrames":  7,
+                        "gfxJankyFrames":  7,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  3276,
+                        "amStartWaitTimeMs":  3703
+                    },
+                    {
+                        "phase":  "cold",
+                        "run":  8,
+                        "memPssKb":  54610,
+                        "gfxTotalFrames":  8,
+                        "gfxJankyFrames":  8,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  3359,
+                        "amStartWaitTimeMs":  3533
+                    },
+                    {
+                        "phase":  "cold",
+                        "run":  9,
+                        "memPssKb":  55056,
+                        "gfxTotalFrames":  5,
+                        "gfxJankyFrames":  5,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  3303,
+                        "amStartWaitTimeMs":  3578
+                    },
+                    {
+                        "phase":  "cold",
+                        "run":  10,
+                        "memPssKb":  54928,
+                        "gfxTotalFrames":  10,
+                        "gfxJankyFrames":  10,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  3220,
+                        "amStartWaitTimeMs":  3642
+                    },
+                    {
+                        "phase":  "warm",
+                        "run":  1,
+                        "memPssKb":  72985,
+                        "gfxTotalFrames":  110,
+                        "gfxJankyFrames":  107,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  null,
+                        "amStartWaitTimeMs":  1750
+                    },
+                    {
+                        "phase":  "warm",
+                        "run":  2,
+                        "memPssKb":  72211,
+                        "gfxTotalFrames":  183,
+                        "gfxJankyFrames":  178,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  null,
+                        "amStartWaitTimeMs":  665
+                    },
+                    {
+                        "phase":  "warm",
+                        "run":  3,
+                        "memPssKb":  71755,
+                        "gfxTotalFrames":  285,
+                        "gfxJankyFrames":  278,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  null,
+                        "amStartWaitTimeMs":  627
+                    },
+                    {
+                        "phase":  "warm",
+                        "run":  4,
+                        "memPssKb":  72506,
+                        "gfxTotalFrames":  353,
+                        "gfxJankyFrames":  344,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  null,
+                        "amStartWaitTimeMs":  769
+                    },
+                    {
+                        "phase":  "warm",
+                        "run":  5,
+                        "memPssKb":  75200,
+                        "gfxTotalFrames":  416,
+                        "gfxJankyFrames":  406,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  null,
+                        "amStartWaitTimeMs":  640
+                    },
+                    {
+                        "phase":  "warm",
+                        "run":  6,
+                        "memPssKb":  73586,
+                        "gfxTotalFrames":  494,
+                        "gfxJankyFrames":  484,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  null,
+                        "amStartWaitTimeMs":  592
+                    },
+                    {
+                        "phase":  "warm",
+                        "run":  7,
+                        "memPssKb":  72950,
+                        "gfxTotalFrames":  564,
+                        "gfxJankyFrames":  553,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  null,
+                        "amStartWaitTimeMs":  591
+                    },
+                    {
+                        "phase":  "warm",
+                        "run":  8,
+                        "memPssKb":  72266,
+                        "gfxTotalFrames":  638,
+                        "gfxJankyFrames":  626,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  null,
+                        "amStartWaitTimeMs":  619
+                    },
+                    {
+                        "phase":  "warm",
+                        "run":  9,
+                        "memPssKb":  71957,
+                        "gfxTotalFrames":  672,
+                        "gfxJankyFrames":  659,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  null,
+                        "amStartWaitTimeMs":  1316
+                    },
+                    {
+                        "phase":  "warm",
+                        "run":  10,
+                        "memPssKb":  73500,
+                        "gfxTotalFrames":  686,
+                        "gfxJankyFrames":  673,
+                        "cpuPct":  null,
+                        "amStartTotalTimeMs":  null,
+                        "amStartWaitTimeMs":  546
+                    }
+                ],
+    "summary":  [
+                    {
+                        "phase":  "cold",
+                        "metric":  "amStartTotalTimeMs",
+                        "n":  10,
+                        "min":  3085,
+                        "median":  3277,
+                        "p90":  3362,
+                        "max":  3510
+                    },
+                    {
+                        "phase":  "cold",
+                        "metric":  "amStartWaitTimeMs",
+                        "n":  10,
+                        "min":  3198,
+                        "median":  3533,
+                        "p90":  3665,
+                        "max":  3703
+                    },
+                    {
+                        "phase":  "cold",
+                        "metric":  "memPssKb",
+                        "n":  10,
+                        "min":  53775,
+                        "median":  54565,
+                        "p90":  55056,
+                        "max":  55065
+                    },
+                    {
+                        "phase":  "cold",
+                        "metric":  "gfxJankyFrames",
+                        "n":  10,
+                        "min":  2,
+                        "median":  7.5,
+                        "p90":  13,
+                        "max":  14
+                    },
+                    {
+                        "phase":  "warm",
+                        "metric":  "amStartWaitTimeMs",
+                        "n":  10,
+                        "min":  546,
+                        "median":  633.5,
+                        "p90":  1316,
+                        "max":  1750
+                    },
+                    {
+                        "phase":  "warm",
+                        "metric":  "memPssKb",
+                        "n":  10,
+                        "min":  71755,
+                        "median":  72728,
+                        "p90":  73586,
+                        "max":  75200
+                    },
+                    {
+                        "phase":  "warm",
+                        "metric":  "gfxJankyFrames",
+                        "n":  10,
+                        "min":  107,
+                        "median":  445,
+                        "p90":  659,
+                        "max":  673
+                    }
+                ]
+}

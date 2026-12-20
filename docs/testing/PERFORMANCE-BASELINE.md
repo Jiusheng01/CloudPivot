@@ -58,3 +58,58 @@ node scripts/testing/perf-webview.mjs --port 9223 --repeats 10 --cold-cache --ou
 - Perfetto：模拟器内 `perfetto` 可抓取系统 trace 作为补充（本期未接入脚本；如需可追加 `adb shell perfetto` 配置）。
 - H5 层数据依赖真实登录会话；无授权测试账号时登录后页面指标标记 BLOCKED（登录页本身无需凭据可测）。
 - 扫码/摄像头虚拟化在模拟器上属受控能力，与性能基线无关；真实硬件能力标记 EMULATOR_LIMITATION。
+
+## 5. 首次实测记录：原始 v0.3.0（2026-12-20，模拟器）
+
+### 5.1 测试环境（所有本轮数据共用）
+
+| 项 | 值 |
+|---|---|
+| 模拟器 | `CloudPivot_Dev_API35`，`emulator-5554`，emulator 37.3.10，Android 15（API 35），x86_64 |
+| 显示 | 720×1600 / 320dpi；GPU 后端 `-gpu swiftshader_indirect`（**软件渲染**，与后续对比必须保持同参数） |
+| 加速 | AEHD 2.2（`emulator -accel-check` → accel 0） |
+| 内存 | AVD 配置 2048M，API 35 启动自动抬至 2560M；宿主机 8GB（窗口模式下可用内存一度仅约 0.2GB，出现分页/一次 SystemUI ANR） |
+| 网络 | 模拟器 NAT（首次无窗口启动走 WiFi `AndroidWifi` 10.0.2.16；后一次窗口启动走移动网络 eth0 10.0.2.15，`PARTIAL_CONNECTIVITY` 但 HTTPS 加载成功） |
+| WebView | `com.google.android.webview` 124.0.6367.219 |
+| 被测包 | `com.quanlian.office` v0.3.0（versionCode 7，原始正式包，未做 P1 修改）；CDP 用 `com.quanlian.office.debug`（同源码 debug 包） |
+| 原始数据 | `artifacts/perf/perf-baseline-emulator-v0.3.0-original-20261220-111252.json`、`artifacts/perf/webview-login-hot-v0.3.0.json`、`artifacts/perf/webview-login-cold-v0.3.0.json`、`artifacts/perf/perf-baseline-run.log` |
+
+> 口径：以下仅为**同一模拟器/软件渲染环境**下的原始基线，用于同一环境下 P1 前后相对对比，不代表真机性能。无窗口启动（截图验收用）与窗口启动（待用户手动登录）的渲染/内存状态不同，跨模式数值不可直接比较。
+
+### 5.2 ADB 侧：冷启动 / 热启动（各 10 次）
+
+| 阶段 | 指标 | n | min | median | P90 | max |
+|---|---|---|---|---|---|---|
+| 冷启动（`am force-stop` 后 `am start -W -S`） | TotalTime (ms) | 10 | 3085 | 3277 | 3362 | 3510 |
+| 冷启动 | WaitTime (ms) | 10 | 3198 | 3533 | 3665 | 3703 |
+| 冷启动 | 内存 TOTAL PSS (KB) | 10 | 53775 | 54565 | 55056 | 55065 |
+| 热启动（Home 后 `am start -W`） | WaitTime (ms) | 10 | 546 | 633.5 | 1316 | 1750 |
+| 热启动 | TOTAL PSS (KB) | 10 | 71755 | 72728 | 73586 | 75200 |
+
+说明：
+- 热启动时 `am start -W` 不输出 `TotalTime`（目标 Activity 已在栈顶/任务复用），脚本记录为空；热启动以 `WaitTime` 为准。此为采集侧缺口，下轮可仅用 WaitTime 对比或在脚本中补 `TotalTime` 兼容解析。
+- `dumpsys gfxinfo` 的 Janky frames 为**进程累计值**（冷启动 2~14/7~16；热启动累计增长到 673/686），不能直接当作单次启动掉帧率；需要单次掉帧时应先 `am force-stop` 再采或在 P1 评估中改为固定采样窗口。
+
+### 5.3 WebView 侧：登录页（CDP + Web Performance API，各 10 次）
+
+| 指标 | 热缓存（默认，10 次） min / median / P90 / max | 冷缓存（`Network.setCacheDisabled`，10 次） min / median / P90 / max |
+|---|---|---|
+| TTFB (ms) | 613.5 / 1192.6 / 1612.4 / 2825.8 | 646.2 / 1841.4 / 3267.5 / 19075.1 |
+| DOMContentLoaded (ms) | 1803.8 / 2982.7 / 4372.4 / 5408.1 | load 事件 10 次均未在 45s 等待内触发（n/a） |
+| load (ms) | 1814.6 / 2987.9 / 4377.2 / 5408.8 | n/a（同上） |
+| FCP (ms) | 2166.4 / 3292.8 / 4453.9 / 5373 | 6314.8 / 8396.6 / 9490.9 / 26751.3 |
+| 资源条目数 | 12 / 14 / 14 / 14 | 5 / 6 / 6 / 6 |
+| 导航资源 transferSize (B) | 8649 / 8747 / 8747 / 8747 | 8649 / 8747 / 8747 / 8747 |
+| 重复请求组 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| JS 长任务数量 | 2 / 3 / 3 / 5 | 0 / 1 / 2 / 5 |
+| JS 长任务总时长 (ms) | 504 / 647 / 703 / 713 | 0 / 69.5 / 185 / 501 |
+
+说明与限制：
+- DNS/TCP/TLS 列均为 0：页面为 SPA 且 CDP reload 复用已建立的连接/内存缓存，`PerformanceNavigationTiming` 未给出可分离的分段值；不代表没有网络耗时（见 TTFB/response）。要分离 DNS/TCP/TLS 需在全新 WebView 进程或清空连接后测，列入 P1 前补测项。
+- 冷缓存下 10 次 `Page.loadEventFired` 均在 45s 内未触发（资源被禁用缓存 + 软件渲染 + 宿主机内存压力），因此无 DCL/load 汇总；FCP/TTFB 仍有效。该结果同时提示冷缓存场景的加载完成时间可能在数十秒量级，P1 后应复测同条件对比。
+- 登录页资源数 14（热缓存）/ 6（冷缓存）；冷缓存下 `load` 未完成说明有资源/脚本在等待，需结合 `docs/audit/MAINACTIVITY_DEEP_AUDIT.md` 的 F-01~F-14 在 P1 中复核是否存在重复初始化/阻塞。
+- 页面级 DOM 交互（点击输入、路由切换）与登录后首页指标尚未测（需手动登录后执行）；未测项仍为 **NOT_RUN / BLOCKED**。
+
+### 5.4 与原始审计的关系
+
+以上数据只建立“原始版本现状”，**未据此认定任何缺陷原因**；P1 优化候选按 `docs/audit/MAINACTIVITY_DEEP_AUDIT.md` 与本次实测共同排序，每项优化后需同环境复测并对比（见主控文档）。

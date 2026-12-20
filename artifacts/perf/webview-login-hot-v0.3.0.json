@@ -1,0 +1,1171 @@
+{
+  "meta": {
+    "timestamp": "2026-12-20T03:14:44.617Z",
+    "port": "9223",
+    "repeats": 10,
+    "coldCache": false,
+    "settleMs": 1500,
+    "pageUrlSafe": "https://zc.quanlianbao.cn/mobile/",
+    "browser": "Chrome/124.0.6367.219"
+  },
+  "summary": {
+    "dnsMs": {
+      "n": 10,
+      "min": 0,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "tcpMs": {
+      "n": 10,
+      "min": 0,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "tlsMs": {
+      "n": 10,
+      "min": 0,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "ttfbMs": {
+      "n": 10,
+      "min": 613.5,
+      "median": 1192.6,
+      "p90": 1612.4,
+      "max": 2825.8
+    },
+    "responseMs": {
+      "n": 10,
+      "min": 625.9,
+      "median": 1313,
+      "p90": 1949.7,
+      "max": 2355.2
+    },
+    "domContentLoadedMs": {
+      "n": 10,
+      "min": 1803.8,
+      "median": 2982.7,
+      "p90": 4372.4,
+      "max": 5408.1
+    },
+    "loadMs": {
+      "n": 10,
+      "min": 1814.6,
+      "median": 2987.9,
+      "p90": 4377.2,
+      "max": 5408.8
+    },
+    "fcpMs": {
+      "n": 10,
+      "min": 2166.4,
+      "median": 3292.8,
+      "p90": 4453.9,
+      "max": 5373
+    },
+    "resourceCount": {
+      "n": 10,
+      "min": 12,
+      "median": 14,
+      "p90": 14,
+      "max": 14
+    },
+    "transferSize": {
+      "n": 10,
+      "min": 8649,
+      "median": 8747,
+      "p90": 8747,
+      "max": 8747
+    },
+    "duplicateGroups": {
+      "n": 10,
+      "min": 0,
+      "median": 0,
+      "p90": 0,
+      "max": 0
+    },
+    "longTaskCount": {
+      "n": 10,
+      "min": 2,
+      "median": 3,
+      "p90": 3,
+      "max": 5
+    },
+    "longTaskTotalMs": {
+      "n": 10,
+      "min": 504,
+      "median": 647,
+      "p90": 703,
+      "max": 713
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "loadEventFired": true,
+      "probe": {
+        "url": "https://zc.quanlianbao.cn/mobile/",
+        "title": "",
+        "readyState": "complete",
+        "nav": {
+          "dnsMs": 0,
+          "tcpMs": 0,
+          "tlsMs": 0,
+          "ttfbMs": 1234.5,
+          "responseMs": 2355.1999999999534,
+          "domContentLoadedMs": 4372.399999999907,
+          "loadMs": 4377.199999999953,
+          "transferSize": 8747,
+          "encodedBodySize": 8447
+        },
+        "paints": {
+          "first-paint": 4453.9,
+          "first-contentful-paint": 4453.9
+        },
+        "resources": {
+          "count": 12,
+          "totalTransferSize": 300,
+          "totalEncodedBodySize": 808861,
+          "byType": {
+            "script": {
+              "count": 10,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "xmlhttprequest": {
+              "count": 1,
+              "transferSize": 300,
+              "durationMs": 1091.1999999999534
+            }
+          },
+          "slowest": [
+            {
+              "url": "https://zc.quanlianbao.cn/cdn-cgi/rum",
+              "type": "xmlhttprequest",
+              "durationMs": 1091.2,
+              "transferSize": 300
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/18155.5eea559e.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/83254.be8e5948.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/65338.f7a56e67.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/75256.18f3a875.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/96555.832083bb.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/19079.a96a18f1.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/main.88d7605f.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            }
+          ]
+        },
+        "duplicates": [],
+        "longTasks": {
+          "count": 3,
+          "totalMs": 575,
+          "maxMs": 436
+        }
+      }
+    },
+    {
+      "run": 2,
+      "loadEventFired": true,
+      "probe": {
+        "url": "https://zc.quanlianbao.cn/mobile/",
+        "title": "",
+        "readyState": "complete",
+        "nav": {
+          "dnsMs": 0,
+          "tcpMs": 0,
+          "tlsMs": 0,
+          "ttfbMs": 1300.3999999999069,
+          "responseMs": 733.6000000000931,
+          "domContentLoadedMs": 2610.5999999998603,
+          "loadMs": 2611.1999999999534,
+          "transferSize": 8747,
+          "encodedBodySize": 8447
+        },
+        "paints": {
+          "first-paint": 2727,
+          "first-contentful-paint": 2727
+        },
+        "resources": {
+          "count": 14,
+          "totalTransferSize": 2756,
+          "totalEncodedBodySize": 810717,
+          "byType": {
+            "script": {
+              "count": 10,
+              "transferSize": 0,
+              "durationMs": 94.19999999995343
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "xmlhttprequest": {
+              "count": 2,
+              "transferSize": 2289,
+              "durationMs": 2023.6999999999534
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 467,
+              "durationMs": 326.5
+            }
+          },
+          "slowest": [
+            {
+              "url": "https://zc.quanlianbao.cn/cdn-cgi/rum",
+              "type": "xmlhttprequest",
+              "durationMs": 1195,
+              "transferSize": 300
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/user/public/system/config",
+              "type": "xmlhttprequest",
+              "durationMs": 828.7,
+              "transferSize": 1989
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/favicon.ico",
+              "type": "other",
+              "durationMs": 326.5,
+              "transferSize": 467
+            },
+            {
+              "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+              "type": "script",
+              "durationMs": 94.2,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/18155.5eea559e.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/83254.be8e5948.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/65338.f7a56e67.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/75256.18f3a875.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            }
+          ]
+        },
+        "duplicates": [],
+        "longTasks": {
+          "count": 3,
+          "totalMs": 703,
+          "maxMs": 356
+        }
+      }
+    },
+    {
+      "run": 3,
+      "loadEventFired": true,
+      "probe": {
+        "url": "https://zc.quanlianbao.cn/mobile/",
+        "title": "",
+        "readyState": "complete",
+        "nav": {
+          "dnsMs": 0,
+          "tcpMs": 0,
+          "tlsMs": 0,
+          "ttfbMs": 1150.6000000000931,
+          "responseMs": 1127,
+          "domContentLoadedMs": 2816.3000000000466,
+          "loadMs": 2822.7000000001863,
+          "transferSize": 8747,
+          "encodedBodySize": 8447
+        },
+        "paints": {
+          "first-paint": 3034.1,
+          "first-contentful-paint": 3034.1
+        },
+        "resources": {
+          "count": 14,
+          "totalTransferSize": 2295,
+          "totalEncodedBodySize": 810723,
+          "byType": {
+            "script": {
+              "count": 10,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "xmlhttprequest": {
+              "count": 2,
+              "transferSize": 2295,
+              "durationMs": 999.5
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 38.299999999813735
+            }
+          },
+          "slowest": [
+            {
+              "url": "https://zc.quanlianbao.cn/user/public/system/config",
+              "type": "xmlhttprequest",
+              "durationMs": 742.3,
+              "transferSize": 1995
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/cdn-cgi/rum",
+              "type": "xmlhttprequest",
+              "durationMs": 257.2,
+              "transferSize": 300
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/favicon.ico",
+              "type": "other",
+              "durationMs": 38.3,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/18155.5eea559e.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/83254.be8e5948.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/65338.f7a56e67.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/75256.18f3a875.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/96555.832083bb.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            }
+          ]
+        },
+        "duplicates": [],
+        "longTasks": {
+          "count": 3,
+          "totalMs": 654,
+          "maxMs": 330
+        }
+      }
+    },
+    {
+      "run": 4,
+      "loadEventFired": true,
+      "probe": {
+        "url": "https://zc.quanlianbao.cn/mobile/",
+        "title": "",
+        "readyState": "complete",
+        "nav": {
+          "dnsMs": 0,
+          "tcpMs": 0,
+          "tlsMs": 0,
+          "ttfbMs": 2825.8000000000466,
+          "responseMs": 1949.6999999999534,
+          "domContentLoadedMs": 5408.09999999986,
+          "loadMs": 5408.800000000047,
+          "transferSize": 8747,
+          "encodedBodySize": 8447
+        },
+        "paints": {
+          "first-paint": 5373,
+          "first-contentful-paint": 5373
+        },
+        "resources": {
+          "count": 14,
+          "totalTransferSize": 2277,
+          "totalEncodedBodySize": 810705,
+          "byType": {
+            "script": {
+              "count": 10,
+              "transferSize": 0,
+              "durationMs": 76.30000000004657
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "xmlhttprequest": {
+              "count": 2,
+              "transferSize": 2277,
+              "durationMs": 991.8999999999069
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 35.699999999953434
+            }
+          },
+          "slowest": [
+            {
+              "url": "https://zc.quanlianbao.cn/user/public/system/config",
+              "type": "xmlhttprequest",
+              "durationMs": 707.6,
+              "transferSize": 1977
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/cdn-cgi/rum",
+              "type": "xmlhttprequest",
+              "durationMs": 284.3,
+              "transferSize": 300
+            },
+            {
+              "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+              "type": "script",
+              "durationMs": 76.3,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/favicon.ico",
+              "type": "other",
+              "durationMs": 35.7,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/18155.5eea559e.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/83254.be8e5948.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/65338.f7a56e67.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/75256.18f3a875.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            }
+          ]
+        },
+        "duplicates": [],
+        "longTasks": {
+          "count": 3,
+          "totalMs": 713,
+          "maxMs": 376
+        }
+      }
+    },
+    {
+      "run": 5,
+      "loadEventFired": true,
+      "probe": {
+        "url": "https://zc.quanlianbao.cn/mobile/",
+        "title": "",
+        "readyState": "complete",
+        "nav": {
+          "dnsMs": 0,
+          "tcpMs": 0,
+          "tlsMs": 0,
+          "ttfbMs": 713.8999999999069,
+          "responseMs": 1498.9000000001397,
+          "domContentLoadedMs": 2658.6999999999534,
+          "loadMs": 2674.6999999999534,
+          "transferSize": 8649,
+          "encodedBodySize": 8349
+        },
+        "paints": {
+          "first-paint": 3228.4,
+          "first-contentful-paint": 3228.4
+        },
+        "resources": {
+          "count": 14,
+          "totalTransferSize": 2289,
+          "totalEncodedBodySize": 810717,
+          "byType": {
+            "script": {
+              "count": 10,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "xmlhttprequest": {
+              "count": 2,
+              "transferSize": 2289,
+              "durationMs": 1087
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 67.19999999995343
+            }
+          },
+          "slowest": [
+            {
+              "url": "https://zc.quanlianbao.cn/user/public/system/config",
+              "type": "xmlhttprequest",
+              "durationMs": 740.8,
+              "transferSize": 1989
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/cdn-cgi/rum",
+              "type": "xmlhttprequest",
+              "durationMs": 346.2,
+              "transferSize": 300
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/favicon.ico",
+              "type": "other",
+              "durationMs": 67.2,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/18155.5eea559e.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/83254.be8e5948.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/65338.f7a56e67.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/75256.18f3a875.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/96555.832083bb.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            }
+          ]
+        },
+        "duplicates": [],
+        "longTasks": {
+          "count": 2,
+          "totalMs": 569,
+          "maxMs": 306
+        }
+      }
+    },
+    {
+      "run": 6,
+      "loadEventFired": true,
+      "probe": {
+        "url": "https://zc.quanlianbao.cn/mobile/",
+        "title": "",
+        "readyState": "complete",
+        "nav": {
+          "dnsMs": 0,
+          "tcpMs": 0,
+          "tlsMs": 0,
+          "ttfbMs": 1056.3000000000466,
+          "responseMs": 1622.8999999999069,
+          "domContentLoadedMs": 3222.5,
+          "loadMs": 3225.4000000001397,
+          "transferSize": 8649,
+          "encodedBodySize": 8349
+        },
+        "paints": {
+          "first-paint": 2903.5,
+          "first-contentful-paint": 3357.1
+        },
+        "resources": {
+          "count": 14,
+          "totalTransferSize": 2290,
+          "totalEncodedBodySize": 810718,
+          "byType": {
+            "script": {
+              "count": 9,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "other": {
+              "count": 2,
+              "transferSize": 0,
+              "durationMs": 138.5999999998603
+            },
+            "xmlhttprequest": {
+              "count": 2,
+              "transferSize": 2290,
+              "durationMs": 1813.5
+            }
+          },
+          "slowest": [
+            {
+              "url": "https://zc.quanlianbao.cn/user/public/system/config",
+              "type": "xmlhttprequest",
+              "durationMs": 1251.5,
+              "transferSize": 1990
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/cdn-cgi/rum",
+              "type": "xmlhttprequest",
+              "durationMs": 562,
+              "transferSize": 300
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/favicon.ico",
+              "type": "other",
+              "durationMs": 84.2,
+              "transferSize": 0
+            },
+            {
+              "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+              "type": "other",
+              "durationMs": 54.4,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/18155.5eea559e.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/83254.be8e5948.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/65338.f7a56e67.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/75256.18f3a875.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            }
+          ]
+        },
+        "duplicates": [],
+        "longTasks": {
+          "count": 2,
+          "totalMs": 617,
+          "maxMs": 342
+        }
+      }
+    },
+    {
+      "run": 7,
+      "loadEventFired": true,
+      "probe": {
+        "url": "https://zc.quanlianbao.cn/mobile/",
+        "title": "",
+        "readyState": "complete",
+        "nav": {
+          "dnsMs": 0,
+          "tcpMs": 0,
+          "tlsMs": 0,
+          "ttfbMs": 1612.3999999999069,
+          "responseMs": 1005,
+          "domContentLoadedMs": 3149.100000000093,
+          "loadMs": 3153.100000000093,
+          "transferSize": 8747,
+          "encodedBodySize": 8447
+        },
+        "paints": {
+          "first-paint": 3786.2,
+          "first-contentful-paint": 3786.2
+        },
+        "resources": {
+          "count": 14,
+          "totalTransferSize": 2289,
+          "totalEncodedBodySize": 810717,
+          "byType": {
+            "script": {
+              "count": 10,
+              "transferSize": 0,
+              "durationMs": 89.69999999995343
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "xmlhttprequest": {
+              "count": 2,
+              "transferSize": 2289,
+              "durationMs": 1042.8000000002794
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 76.69999999995343
+            }
+          },
+          "slowest": [
+            {
+              "url": "https://zc.quanlianbao.cn/user/public/system/config",
+              "type": "xmlhttprequest",
+              "durationMs": 740.9,
+              "transferSize": 1989
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/cdn-cgi/rum",
+              "type": "xmlhttprequest",
+              "durationMs": 301.9,
+              "transferSize": 300
+            },
+            {
+              "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+              "type": "script",
+              "durationMs": 89.7,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/favicon.ico",
+              "type": "other",
+              "durationMs": 76.7,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/18155.5eea559e.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/83254.be8e5948.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/65338.f7a56e67.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/75256.18f3a875.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            }
+          ]
+        },
+        "duplicates": [],
+        "longTasks": {
+          "count": 2,
+          "totalMs": 696,
+          "maxMs": 439
+        }
+      }
+    },
+    {
+      "run": 8,
+      "loadEventFired": true,
+      "probe": {
+        "url": "https://zc.quanlianbao.cn/mobile/",
+        "title": "",
+        "readyState": "complete",
+        "nav": {
+          "dnsMs": 0,
+          "tcpMs": 0,
+          "tlsMs": 0,
+          "ttfbMs": 1041.3000000000466,
+          "responseMs": 1741.3000000000466,
+          "domContentLoadedMs": 3474,
+          "loadMs": 3476.3000000000466,
+          "transferSize": 8747,
+          "encodedBodySize": 8447
+        },
+        "paints": {
+          "first-paint": 3733.5,
+          "first-contentful-paint": 3733.5
+        },
+        "resources": {
+          "count": 13,
+          "totalTransferSize": 300,
+          "totalEncodedBodySize": 809028,
+          "byType": {
+            "script": {
+              "count": 10,
+              "transferSize": 0,
+              "durationMs": 214.9000000001397
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "xmlhttprequest": {
+              "count": 1,
+              "transferSize": 300,
+              "durationMs": 319.69999999995343
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 60
+            }
+          },
+          "slowest": [
+            {
+              "url": "https://zc.quanlianbao.cn/cdn-cgi/rum",
+              "type": "xmlhttprequest",
+              "durationMs": 319.7,
+              "transferSize": 300
+            },
+            {
+              "url": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+              "type": "script",
+              "durationMs": 214.9,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/favicon.ico",
+              "type": "other",
+              "durationMs": 60,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/18155.5eea559e.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/83254.be8e5948.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/65338.f7a56e67.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/75256.18f3a875.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/96555.832083bb.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            }
+          ]
+        },
+        "duplicates": [],
+        "longTasks": {
+          "count": 5,
+          "totalMs": 504,
+          "maxMs": 227
+        }
+      }
+    },
+    {
+      "run": 9,
+      "loadEventFired": true,
+      "probe": {
+        "url": "https://zc.quanlianbao.cn/mobile/",
+        "title": "",
+        "readyState": "complete",
+        "nav": {
+          "dnsMs": 0,
+          "tcpMs": 0,
+          "tlsMs": 0,
+          "ttfbMs": 1284.5,
+          "responseMs": 625.8999999999069,
+          "domContentLoadedMs": 2372.100000000093,
+          "loadMs": 2389.899999999907,
+          "transferSize": 8747,
+          "encodedBodySize": 8447
+        },
+        "paints": {
+          "first-paint": 3053.7,
+          "first-contentful-paint": 3053.7
+        },
+        "resources": {
+          "count": 14,
+          "totalTransferSize": 2294,
+          "totalEncodedBodySize": 810722,
+          "byType": {
+            "script": {
+              "count": 10,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "xmlhttprequest": {
+              "count": 2,
+              "transferSize": 2294,
+              "durationMs": 2317.4000000001397
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 33.4000000001397
+            }
+          },
+          "slowest": [
+            {
+              "url": "https://zc.quanlianbao.cn/user/public/system/config",
+              "type": "xmlhttprequest",
+              "durationMs": 1543.7,
+              "transferSize": 1994
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/cdn-cgi/rum",
+              "type": "xmlhttprequest",
+              "durationMs": 773.7,
+              "transferSize": 300
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/favicon.ico",
+              "type": "other",
+              "durationMs": 33.4,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/18155.5eea559e.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/83254.be8e5948.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/65338.f7a56e67.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/75256.18f3a875.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/96555.832083bb.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            }
+          ]
+        },
+        "duplicates": [],
+        "longTasks": {
+          "count": 3,
+          "totalMs": 672,
+          "maxMs": 342
+        }
+      }
+    },
+    {
+      "run": 10,
+      "loadEventFired": true,
+      "probe": {
+        "url": "https://zc.quanlianbao.cn/mobile/",
+        "title": "",
+        "readyState": "complete",
+        "nav": {
+          "dnsMs": 0,
+          "tcpMs": 0,
+          "tlsMs": 0,
+          "ttfbMs": 613.5,
+          "responseMs": 714.8999999999069,
+          "domContentLoadedMs": 1803.8000000000466,
+          "loadMs": 1814.6000000000931,
+          "transferSize": 8747,
+          "encodedBodySize": 8447
+        },
+        "paints": {
+          "first-paint": 2166.4,
+          "first-contentful-paint": 2166.4
+        },
+        "resources": {
+          "count": 14,
+          "totalTransferSize": 2290,
+          "totalEncodedBodySize": 810718,
+          "byType": {
+            "script": {
+              "count": 10,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "link": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 0
+            },
+            "xmlhttprequest": {
+              "count": 2,
+              "transferSize": 2290,
+              "durationMs": 1332.7000000001863
+            },
+            "other": {
+              "count": 1,
+              "transferSize": 0,
+              "durationMs": 53.299999999813735
+            }
+          },
+          "slowest": [
+            {
+              "url": "https://zc.quanlianbao.cn/user/public/system/config",
+              "type": "xmlhttprequest",
+              "durationMs": 1040.6,
+              "transferSize": 1990
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/cdn-cgi/rum",
+              "type": "xmlhttprequest",
+              "durationMs": 292.1,
+              "transferSize": 300
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/favicon.ico",
+              "type": "other",
+              "durationMs": 53.3,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/18155.5eea559e.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/83254.be8e5948.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/65338.f7a56e67.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/75256.18f3a875.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            },
+            {
+              "url": "https://zc.quanlianbao.cn/mobile/js/96555.832083bb.js",
+              "type": "script",
+              "durationMs": 0,
+              "transferSize": 0
+            }
+          ]
+        },
+        "duplicates": [],
+        "longTasks": {
+          "count": 3,
+          "totalMs": 640,
+          "maxMs": 323
+        }
+      }
+    }
+  ]
+}

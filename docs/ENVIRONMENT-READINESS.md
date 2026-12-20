@@ -56,20 +56,25 @@
 
 > 备注：API 35 镜像启动日志出现 `Increasing RAM size to 2560MB`，为 emulator 对 API 35 的最低内存要求，AVD 配置值仍为 2048M。另存有一个旧 AVD `CloudPivot_Pixel_8`（1080×2400/420dpi/1536M），不用于本项目测试，未删除。
 
-## 4. 硬件加速检查（关键阻塞）
+## 4. 硬件加速检查（已解除：AEHD 2.2）
 
 | 检查 | 实测结果 | 结论 |
 |---|---|---|
-| `emulator -accel-check` | 退出码 **11**，输出 `accel: 11 / Unable to open AEHD device: ERROR_ACCESS_DENIED` | **BLOCKED** |
-| 原因核实 | 驱动不存在（`C:/Windows/System32/drivers/aehd.sys` 缺失、无 `aehd` 服务、`Get-PnpDevice` 无 AEHD 设备），emulator 找不到 AEHD 设备节点即报 `ERROR_ACCESS_DENIED`；**并非**已有驱动但权限被拒 | 已定位 |
-| AEHD 驱动 | 未安装；官方 v2.2 安装包已下载暂存至 `D:/android-dev/dl/aehd-v2.2/` | 待管理员安装 |
+| `emulator -accel-check` | **退出码 0**：`accel: 0 / AEHD (version 2.2) is installed and usable.` | **PASS**（2026-12-20，用户以管理员执行方案 A 后） |
+| 安装后核实 | `C:/Windows/System32/drivers/aehd.sys` 存在（403,080 B，2024-03-27）；服务 `aehd` 状态 Running / StartType System；当前会话仍非管理员但驱动已由用户提权安装 | PASS |
+| AEHD 驱动 | 已安装官方 v2.2（暂存包 `D:/android-dev/dl/aehd-v2.2/`） | **PASS** |
 | WHPX | `HypervisorPlatform` 可选功能 Disabled（InstallState=2）；`HypervisorPresent=False` | 未启用 |
 | Hyper-V | hypervisor 未运行；`HvHost` 服务存在（Stopped/Manual） | 无冲突（Hyper-V 也未启用；与 AEHD 兼容性前提满足） |
-| 尝试软件模拟（TCG） | 官方日志明确拒绝：`x86_64 emulation currently requires hardware acceleration!`（`start-tcg.log`）；早期 `start-tcg2.log` 中 TCG 尝试崩溃（exit 139），均不可用 | FAIL（不作为方案） |
+| 软件模拟（TCG） | 曾尝试：官方明确拒绝 `x86_64 emulation currently requires hardware acceleration!`（`start-tcg.log`）；`start-tcg2.log` 崩溃（exit 139） | 不采用（已无需使用） |
 
 证据：`artifacts/emulator/start-attempt.log`（默认检查失败）、`start-tcg.log`（TCG 被拒绝）、`start-tcg2.log`（TCG 崩溃）、`artifacts/env/emulator-readiness.txt`。
 
-### 解除阻塞的管理员操作（二选一，需用户授权/管理员终端；当前会话非管理员，不自动提权）
+### 解除过程记录（2026-12-20：用户已执行方案 A）
+
+- 用户以管理员执行 `D://android-dev//dl//aehd-v2.2//silent_install.bat`；随后验证 `accel: 0`、服务 `aehd` Running、`aehd.sys` 存在。
+- 未启用 WHPX、未改安全配置、未重启。
+
+以下为原始备选方案（留档）：
 
 - **方案 A（AEHD v2.2，已下载好，通常无需重启）**
   1. 以管理员身份运行：`D:\android-dev\dl\aehd-v2.2\silent_install.bat`（自动 UAC 提权；脚本执行 `RUNDLL32 SETUPAPI.DLL,InstallHinfSection DefaultInstall 132 .\aehd.Inf` 后 `sc start aehd`）。或管理员 cmd 中：`cd /d D:\android-dev\dl\aehd-v2.2 && silent_install.bat`。
@@ -87,14 +92,17 @@
 
 ## 5. 模拟器启动验收（3.4）逐项状态
 
-| 检查项 | 状态 | 说明 |
+| 检查项 | 状态 | 实测证据（2026-12-20） |
 |---|---|---|
 | AVD 成功创建 | **PASS** | 见 §3 |
-| 模拟器成功启动 | **BLOCKED** | 无可用 hypervisor；`dev.ps1 start` 返回退出码 2 |
-| ADB 识别模拟器（`emulator-5554`） | **BLOCKED** | 无运行中的模拟器（`adb devices` 为空） |
-| `sys.boot_completed=1` | **BLOCKED** | 同上 |
-| 桌面正常显示 / 网络 / HTTPS / 云枢域名访问 | **BLOCKED** | 同上 |
-| 模拟器截图 / 安装 APK | **BLOCKED** | 同上（脚本已就绪：`dev.ps1 screenshot / install`） |
+| 模拟器成功启动 | **PASS** | 无窗口模式（`-Headless -gpu swiftshader_indirect -no-snapshot-load`）约 **136s** 完成启动；窗口模式因宿主机可用内存仅约 0.2GB 发生分页交换，启动约 16 分钟（环境限制，已记录） |
+| ADB 识别模拟器（`emulator-5554`） | **PASS** | `adb devices -l` → `emulator-5554 device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64` |
+| `sys.boot_completed=1` | **PASS** | Android 15（API 35），x86_64，`wm size 720×1600 / density 320`；WebView `com.google.android.webview 124.0.6367.219` |
+| 桌面正常显示 | **PASS** | `artifacts/emulator/screenshots/accept-02-home-after-wait.png`（唤醒并等待后桌面正常；启动瞬间截图曾因渲染未完成全黑） |
+| 网络 | **PASS（带备注）** | 无窗口首启：WiFi `AndroidWifi` 10.0.2.16，网关/外网/DNS 均通；窗口启动：移动网络 eth0 10.0.2.15，`PARTIAL_CONNECTIVITY`（系统联网校验地址被宿主机沙箱拦截），但 WebView 仍成功加载 HTTPS |
+| HTTPS / 云枢域名访问 | **PASS** | 应用 WebView 加载 `https://zc.quanlianbao.cn/mobile/#/login` 成功（console 前端版本 8.6.51，未登录 401 由页面处理）；截图 `artifacts/emulator/regression/06-after-57s.png` |
+| 模拟器截图 | **PASS** | `adb -s emulator-5554 exec-out screencap -p` 正常（`artifacts/emulator/`） |
+| 安装 APK | **PASS** | `dev.ps1 install -ApkPath release/cloudpivot-mobile-v0.3.0.apk` → `Success`；versionName 0.3.0 / versionCode 7（`artifacts/emulator/acceptance-20261220/acceptance.txt`） |
 
 ## 6. 自动化脚本实测记录
 
@@ -105,8 +113,8 @@
 | `dev.ps1 check` | RESULT=PASS | 0 | 工具链/AVD 全 OK；`ACCEL=BLOCKED` 单独报告 |
 | `dev.ps1 validate` | RESULT=PASS | 0 | 15 个脚本 AST/BOM/编码校验通过 |
 | `dev.ps1 build -Flavor debug` | BUILD SUCCESSFUL | 0 | `app-debug.apk` 6,544,011 B，SHA256 `8d4823a09d3a34486309b5dff799d4112f1f4e354f65b741640c9b83cec907a0` |
-| `dev.ps1 start` | [BLOCKED] | 2 | 明确给出加速不可用与两种管理员修复方案，不启动进程 |
-| `dev.ps1 install / launch / screenshot / logs` | [BLOCKED] | 2 | 设备未在线；未触碰任何物理设备 |
+| `dev.ps1 start` | PASS（解除加速后实测） | 0 | 经 `start-emulator.ps1 -Headless` 约 136s 启动成功；此前 BLOCKED 记录保留于历史证据 |
+| `dev.ps1 install` | Success | 0 | 原始 v0.3.0 安装成功（devices 在线）；`launch/screenshot/logs` 经 adb 实测通过，`dev.ps1` 封装路径待下一轮用脚本复跑 |
 | `dev.ps1 stop` | [WARN] no running emulator | 0 | 安全空操作 |
 | `run-tests.ps1` | RESULT=BLOCKED | 2 | start-emulator BLOCKED，其余步骤 NOT_RUN |
 | `perf-baseline.ps1` | [BLOCKED] | 2 | 设备未在线；脚本待模拟器可用后运行 |
@@ -115,6 +123,7 @@
 
 ## 7. 结论
 
-- 工具链、SDK 34 + API 35 系统镜像、轻量 AVD、统一脚本入口均已就绪（PASS）。
-- **唯一关键阻塞**：Windows 侧无可用硬件加速（WHPX 未启用 / AEHD 未安装，且当前非管理员）。已暂存官方 **AEHD v2.2**（管理员运行 `D:\android-dev\dl\aehd-v2.2\silent_install.bat`，通常无需重启），或管理员启用 WHPX 并重启（二选一）。
-- 该阻塞导致：模拟器启动验收、原始版模拟器功能回归、真实性能基线、P1 实测对比全部处于 **BLOCKED/NOT_RUN**。在此之前不修改 WebView 核心实现。
+- 工具链、SDK 34 + API 35 系统镜像、轻量 AVD、AEHD 2.2 硬件加速、统一脚本入口均已就绪（PASS）；模拟器启动验收全部通过（§5）。
+- 原始 v0.3.0 模拟器回归已开始：01~05/11/12 PASS；06 登录及登录后用例等待用户在模拟器窗口手动登录（BLOCKED）。
+- 性能基线首批数据已采集（ADB 冷/热启动各 10 次；登录页 CDP 热/冷缓存各 10 次），见 `docs/testing/PERFORMANCE-BASELINE.md` §5；登录后指标 NOT_RUN。
+- 环境限制：宿主机 8GB，窗口模式模拟器运行时可用内存约 0.2GB，导致启动 16 分钟并出现一次 SystemUI ANR；后续性能对比保持无窗口模式（`-Headless`）并确保内存充足；软件渲染 `swiftshader_indirect` 参数必须前后一致。

@@ -9,7 +9,9 @@
 
 - **基线核实**：v0.3.0 / versionCode 7 / commit `b1837d4`；`master` 原样；基线 Tag `cloudpivot-v0.3.0-baseline`；开发分支 `feature/cloudpivot-native-evolution`；debug applicationId `com.quanlian.office.debug`；主控文档 `D:/AndroidProjects/CLOUDPIVOT_MASTER_EXECUTION.md`。
 - **环境（PASS）**：SDK `D:/android-dev/sdk`（platform 34、build-tools 34.0.0、platform-tools 37.0.3、cmdline-tools latest、emulator 37.3.10）、API 35 镜像 `google_apis/x86_64` rev 9（3.5GB）、JDK 17、Gradle 8.7；轻量 AVD `CloudPivot_Dev_API35` 已创建（2 vCPU / 2048M / 720×1600 / 320dpi / 8GB 数据分区 / GPU 启用 / Quick Boot / 虚拟摄像头）。
-- **关键阻塞（BLOCKED）**：硬件加速不可用——`emulator -accel-check` 退出码 11（AEHD 驱动不存在、`HypervisorPlatform` 未启用、`HypervisorPresent=False`、当前非管理员）；TCG 软件模拟被官方拒绝（`x86_64 emulation currently requires hardware acceleration`）。已下载暂存官方 **AEHD v2.2** 至 `D:/android-dev/dl/aehd-v2.2`（zip SHA256 `d3468deb…d8a19`）：管理员运行 `silent_install.bat` 即可（通常无需重启）；或管理员启用 WHPX 并重启（二选一）。因此：模拟器启动验收、原始 v0.3.0 的 18 项功能回归、真实性能基线均 **BLOCKED/NOT_RUN**。
+- **硬件加速（PASS，2026-12-20）**：用户已以管理员运行 AEHD v2.2 `silent_install.bat`；`emulator -accel-check` → accel 0（AEHD 2.2 installed and usable）。无窗口启动约 136s；窗口模式因宿主机可用内存约 0.2GB 启动约 16 分钟（分页交换）。
+- **原始 v0.3.0 模拟器回归（进行中）**：01 安装、02 启动、03 启动页、04 品牌、05 登录页、11 设置、12 关于 PASS；10 原生返回 PASS；06 登录及登录后用例等待用户在模拟器窗口手动登录；性能基线首批已采集（`docs/testing/PERFORMANCE-BASELINE.md` §5）。
+- **（历史）原阻塞记录**：硬件加速不可用——`emulator -accel-check` 退出码 11（AEHD 驱动不存在、`HypervisorPlatform` 未启用、`HypervisorPresent=False`、当前非管理员）；TCG 软件模拟被官方拒绝（`x86_64 emulation currently requires hardware acceleration`）。已下载暂存官方 **AEHD v2.2** 至 `D:/android-dev/dl/aehd-v2.2`（zip SHA256 `d3468deb…d8a19`）：管理员运行 `silent_install.bat` 即可（通常无需重启）；或管理员启用 WHPX 并重启（二选一）。因此：模拟器启动验收、原始 v0.3.0 的 18 项功能回归、真实性能基线均 **BLOCKED/NOT_RUN**。
 - **回归用例（就绪，BLOCKED）**：`docs/testing/EMULATOR-REGRESSION-CASES.md`（18 项 + 扫码专项 S-01~S-03，全部标 BLOCKED；真实摄像头能力预留 EMULATOR_LIMITATION 标注）。
 - **脚本（PASS）**：新增 `scripts/android/lib/AndroidEnv.ps1`（统一 SDK/JDK/Gradle/AVD 解析、进程捕获、超时、serial 校验）；重写 11 个脚本 + 统一入口 `scripts/android/dev.ps1`（check/start/build/install/launch/screenshot/logs/test/regression/stop/validate）+ `validate-scripts.ps1`（AST + UTF-8 BOM + 严格 UTF-8）。15 个 ps1 全部 PASS；实测：`check` PASS(0)、`build -Flavor debug` BUILD SUCCESSFUL(0)、`start/install/launch/screenshot/logs/run-tests` 正确 BLOCKED(2)、`stop` WARN(0)。
 - **审计（PASS，静态）**：`docs/audit/PROJECT_AUDIT.md`、`SECURITY_AUDIT.md`、`DEPENDENCY_INVENTORY.md`、`FEATURE_INVENTORY.md`、`AUTH_RESEARCH.md`、`MAINACTIVITY_DEEP_AUDIT.md`（18 项逐条结论 + F-01~F-14）。最高优先：F-01 JS 桥来源校验依赖主框架 URL（不可信 iframe 可调用）、F-02 `saveBase64` 主线程解码/写盘；其余见报告。
@@ -34,7 +36,9 @@
 - [x] 阶段二十四：P0 审计（工程/安全/依赖/功能/认证/MainActivity 18 项深度审计）
 - [x] 阶段二十四：性能基线脚本与方案（ADB + CDP，≥10 次，min/median/P90/max）
 - [x] 阶段二十四：模拟器功能回归用例（`docs/testing/EMULATOR-REGRESSION-CASES.md`，18 项 + 扫码专项）+ 官方 AEHD v2.2 离线暂存（`D:/android-dev/dl/aehd-v2.2`）
-- [ ] 阶段二十四（BLOCKED）：模拟器硬件加速（管理员运行已暂存 AEHD `silent_install.bat`，或启用 WHPX 并重启）→ 启动验收 → 原始 v0.3.0 模拟器回归 → 性能基线 → P1
+- [x] 阶段二十四：硬件加速解除（AEHD 2.2，accel 0）+ 模拟器启动验收（PASS）+ 原始 v0.3.0 安装/启动/登录页/设置/关于/原生返回（PASS）
+- [x] 阶段二十四：首批性能基线（冷/热启动 ×10、登录页 CDP 热/冷缓存 ×10）
+- [ ] 阶段二十四（待用户手动登录）：登录后 07~09、13~18 回归 + 登录后性能指标 + 扫码专项 → P1
 - [x] 继承勘察成果（40 路由、370 接口、认证/表单/流程分析）
 - [x] 工具链（JDK 17、SDK 34、build-tools 34.0.0、Gradle 8.7、ADB 37.0.3、Appium 2.19 + UiAutomator2）
 - [x] v0.1.0~v0.1.3：原生壳、扫码专项、真机测试与发布

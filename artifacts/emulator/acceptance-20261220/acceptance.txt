@@ -1,0 +1,31 @@
+== adb devices ==
+List of devices attached
+emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:3
+
+== boot ==
+sys.boot_completed=1
+release=15
+sdk=35
+abi=x86_64
+== wm ==
+Physical size: 720x1600
+Physical density: 320
+== webview ==
+  Current WebView package (name, version): (com.google.android.webview, 124.0.6367.219)
+    Valid package com.google.android.webview (versionName: 124.0.6367.219, versionCode: 636771938, targetSdkVersion: 34) is  installed/enabled for all users
+== app package ==
+    versionCode=7 minSdk=24 targetSdk=34
+    versionName=0.3.0
+      firstInstallTime=2026-12-20 11:06:05
+== net ==
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+15: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    inet 10.0.2.15/24 brd 10.0.2.255 scope global eth0
+10.0.2.0/24 dev eth0 proto kernel scope link src 10.0.2.15 
+== accel-check ==
+accel:
+0
+AEHD (version 2.2) is installed and usable.
+accel
+exit=0

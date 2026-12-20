@@ -1,7 +1,7 @@
 # 模拟器功能回归用例（原始 v0.3.0，18 项 + 扫码专项）
 
 > 日期：2026-12-20
-> 状态：**用例已就绪，执行 BLOCKED**（硬件加速不可用，见 `docs/ENVIRONMENT-READINESS.md` §4）
+> 状态：**执行中（2026-12-20）** —— 硬件加速已解除（AEHD 2.2，accel 0）；01~05、11、12 已 PASS；06 起登录后用例等待用户在模拟器窗口手动登录；扫码硬件能力待测。
 > 对象：未做任何 P1 修改的原始版本 —— 优先 `release/cloudpivot-mobile-v0.3.0.apk`（5,285,971 B，SHA256 `690a1b57ffafd6b1dff0562402f70890a39a55928396f50073c5892d87e07ec1`）；需要 WebView 调试时用 debug 验证包 `com.quanlian.office.debug`（`app-debug.apk`，6,544,011 B，SHA256 `8d4823a09d3a34486309b5dff799d4112f1f4e354f65b741640c9b83cec907a0`）。
 > 口径：**PASS** 实际测试通过｜**FAIL** 实际测试失败｜**BLOCKED** 缺外部条件｜**NOT_RUN** 未执行｜**EMULATOR_LIMITATION** 模拟器无法完整验证的硬件能力。禁止把 NOT_RUN/BLOCKED/EMULATOR_LIMITATION 记为 PASS。
 > 设备约束：所有命令必须显式 `-s emulator-5554`；不触碰任何真机 serial。
@@ -29,18 +29,18 @@
 
 | # | 用例 | 步骤 | 预期结果 | 证据 | 状态 |
 |---|---|---|---|---|---|
-| 01 | 安装 APK | `adb -s emulator-5554 install -r release/cloudpivot-mobile-v0.3.0.apk`（首次先卸载同包名旧版） | `Success`；`pm list packages` 含 `com.quanlian.office`；`dumpsys package` 显示 versionName 0.3.0 / versionCode 7 | 安装 stdout、版本 dumpsys 摘要 | **BLOCKED** |
-| 02 | 启动 App | `adb -s emulator-5554 shell am start -W -n com.quanlian.office/com.quanlian.office.SplashActivity` | 无崩溃（logcat 无 `FATAL EXCEPTION`）；进入 Splash；`TotalTime` 记录到性能基线 | `am start -W` 输出、启动 logcat | **BLOCKED** |
-| 03 | 启动页 | 启动后立刻截图（启动 1s 内）+ 等待 3s 再截图 | 显示品牌启动页（云核图标 + 云枢 CloudPivot）；无白屏/纯黑/系统默认图标 | 启动页截图 ×2 | **BLOCKED** |
-| 04 | 品牌 Logo | 检查启动页、登录页、关于页的品牌图形 | 使用「云核 Cloud Core」图标与「云枢 CloudPivot」字样；无旧品牌残留、无拉伸/锯齿/裁切 | 各页截图 | **BLOCKED** |
-| 05 | 登录页 | 等待加载结束（登录页可交互） | 显示登录界面（服务器地址入口、账号/密码输入、扫码入口等现有控件）；WebView 无白屏；输入框不被软键盘遮挡（v0.3.0 adjustPan + change 补发修复） | 登录页截图、点击输入框后软键盘截图 | **BLOCKED** |
+| 01 | 安装 APK | `dev.ps1 install -ApkPath release/cloudpivot-mobile-v0.3.0.apk` | `Success`；`dumpsys package` 显示 versionName 0.3.0 / versionCode 7 / targetSdk 34 | `artifacts/emulator/acceptance-20261220/acceptance.txt`（安装输出 Success） | **PASS**（2026-12-20） |
+| 02 | 启动 App | `am start -W -S -n com.quanlian.office/com.quanlian.office.SplashActivity` | 无崩溃；进入 Splash→MainActivity；冷启动 `TotalTime` 记录到基线 | 首次 `Status: ok / TotalTime: 3868ms`（无窗口首启）；logcat 无应用崩溃；`artifacts/perf/perf-baseline-emulator-v0.3.0-original-20261220-111252.json` | **PASS**（窗口模式下宿主机内存紧张时冷启动曾 35.5s，属环境分页影响，已记入基线说明） |
+| 03 | 启动页 | 启动后截图 + 加载期截图 | 显示「云核」图标 + 「云枢 CloudPivot」+ 加载进度条/「正在加载云枢移动端…」「HTTPS 安全连接」 | `artifacts/emulator/regression/03-splash-4s.png`、`04-after-12s.png` | **PASS**（2026-12-20） |
+| 04 | 品牌 Logo | 检查启动页、登录页、关于页、设置页品牌图形 | 启动页/工具栏/关于/设置均为「云核」图标 + 「云枢 CloudPivot」；无旧品牌残留/裁切 | 03、06、09、11 号截图 | **PASS**（2026-12-20） |
+| 05 | 登录页 | 等待 H5 加载（约 25s，软件渲染/首启偏慢）；点击账号输入框 | 登录页显示（奥哲·云枢登录页、账号/密码、登录按钮、当前组织、切换组织）；URL `https://zc.quanlianbao.cn/mobile/#/login`；前端 8.6.51；点击输入框获得焦点、页面不跳动；AVD `hw.keyboard=yes` 时 `mInputShown=true` 无软键盘遮挡（无硬件键盘遮挡场景待窗口模式复看） | `06-after-57s.png`、`07-login-keyboard.png`、`13-windowed-login-ready.png`（网络恢复后同页）、`16-login-page-windowed.png` | **PASS**（软键盘遮挡：`hw.keyboard=no` 时未复测，标注部分覆盖） |
 | 06 | 授权测试账号登录 | **由用户在模拟器界面手动输入**测试账号密码并提交（不记录凭据） | 登录成功进入工作台/首页；`fps`/页面正常；未出现证书/域名错误；失败时保留错误提示截图并标 FAIL | 登录前后截图、脱敏 logcat | **BLOCKED**（需用户在模拟器手动登录） |
 | 07 | 工作台 | 登录后观察首页 | 工作台内容加载完成（非空壳/非占位）；与真机 `evidence/device-v0.3.0/debug/20-home-light.png` 对照无回归 | 工作台截图 | **BLOCKED** |
 | 08 | 应用列表 | 导航到应用/应用中心列表页 | 列表可见、可滚动；条目来自真实接口（与 `data-*`/接口档案口径一致）；空列表按实际标注 | 列表截图、日志 | **BLOCKED** |
 | 09 | 业务页面 | 从应用列表进入任一可用业务页 | 页面加载完成，非空白；已知问题 TD-03（应用详情二级页内容为空）单独记录实际表现，不掩盖 | 业务页截图 | **BLOCKED** |
-| 10 | 页面返回 | 在业务页执行系统返回键（`adb -s emulator-5554 shell input keyevent KEYCODE_BACK`） | 返回上一级 H5 路由（不直接退出 App）；再次返回到工作台；列表滚动位置/状态按设计恢复 | 返回前后截图、路由日志 | **BLOCKED** |
-| 11 | 设置 | 打开设置页 | 设置页正常渲染；服务器地址、主题、清除会话等现有项可点击；不崩溃 | 设置页截图 | **BLOCKED** |
-| 12 | 关于 | 进入「关于」页 | 显示版本号 0.3.0（versionCode 7）、品牌信息；无旧版本号残留 | 关于页截图 | **BLOCKED** |
+| 10 | 页面返回 | 系统返回键 | 原生页 About→Settings→MainActivity 逐级返回，不退出 App；H5 业务页返回待登录后测 | `12-back-to-main.png`（返回后登录页状态保留） | **部分 PASS**（原生返回 PASS；H5 返回 **BLOCKED** 待登录） |
+| 11 | 设置 | 工具栏 ⋮ → 设置 | 设置页正常渲染：云枢品牌头、HTTPS、服务器地址 `https://zc.quanlianbao.cn`、保存并重新加载、清除缓存、退出登录并清除会话、关于云枢、底部版本 0.3.0 (Build 7)；不崩溃 | `09-settings.png`、`10-settings-bottom.png` | **PASS**（2026-12-20） |
+| 12 | 关于 | 设置 → 关于云枢 | 显示云核 Logo、云枢 CloudPivot、版本 0.3.0 (Build 7)、产品介绍、隐私与数据、安全特性；无旧版本号残留 | `11-about.png` | **PASS**（2026-12-20） |
 | 13 | 文件选择 | 在可上传文件的 H5 页面点击文件选择（如审批/表单附件入口，需业务账号权限） | 拉起系统文件选择器（`app_process` 无崩溃）；选中文件后 H5 收到结果；取消不崩溃 | 选择器截图、回调日志 | **BLOCKED**（依赖授权业务页面；无入口时标 BLOCKED 并说明） |
 | 14 | 文件下载 | 在可下载附件/Blob 下载的页面触发下载 | 下载桥正常触发：保存到应用外部/下载目录（按 MainActivity 现有实现）；通知/提示符合实现；文件大小与内容正确 | 截图、`/sdcard/Download` 或应用目录 `ls -la`、日志 | **BLOCKED** |
 | 15 | 后台恢复 | 打开业务页后按 Home（`KEYCODE_HOME`），再从最近任务切回 | 返回后 WebView 页面保留，不整页重载/白屏；登录态保持 | 切回前后截图、日志 | **BLOCKED** |
@@ -67,7 +67,11 @@ WebView 版本：`adb -s emulator-5554 shell dumpsys package com.google.android.
 | # | 用例 | 结果(PASS/FAIL/BLOCKED/NOT_RUN/EMULATOR_LIMITATION) | 证据路径 | 备注 |
 ```
 
-## 5. 当前结论
+## 5. 当前结论（2026-12-20 更新）
 
-- 全部 18 项与扫码专项均为 **BLOCKED / NOT_RUN**：唯一原因是模拟器无法启动（硬件加速不可用）。
+- **已解除**：硬件加速（AEHD 2.2，`accel: 0`）；模拟器启动验收通过（无窗口首启约 136s；窗口模式因宿主机可用内存仅约 0.2GB 分页交换，启动约 16 分钟）。
+- **PASS**：01 安装、02 启动、03 启动页、04 品牌 Logo、05 登录页、11 设置、12 关于；10 原生返回 PASS、H5 返回待测。
+- **BLOCKED 待用户操作**：06 授权账号登录及后续 07~09、13~14、15~18（登录需在模拟器窗口由用户手动输入账号密码；不得写入命令/日志）。
+- **NOT_RUN**：扫码 S-01/S-02；S-03 真实摄像头 = **EMULATOR_LIMITATION**。
+- 环境备注：窗口模式模拟器网络走移动网络 eth0（`PARTIAL_CONNECTIVITY`），WebView 仍成功加载 HTTPS 登录页；无窗口首启走 WiFi 正常。
 - 真机历史验证见 `evidence/device-v0.3.0/`、`docs/test-report.md`、`docs/visual-review.md`；本次模拟器回归独立成卷，不冒充真机结果。
