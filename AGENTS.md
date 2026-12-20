@@ -101,3 +101,13 @@ python /c/Users/Ben/.agents/skills/apk-reverse/scripts/dex_strings.py evidence/a
 - `scan/ScanActivity.kt` + `ScanViewfinderView.kt`：品牌扫码页、横竖屏自适应取景框与绿色光波。
 - `gradle.properties`：品牌（`APP_NAME=\u4e91\u67a2`）/包名/版本/服务器/入口配置（中文必须 `\uXXXX` 转义）。
 - 设计资产：`docs/brand/`（Logo 母版/SVG/导出/预览）、`design/explore_logos.py` 与 `design/generate_brand_assets.py` 可复现生成；主题 `res/values{,-night}/themes.xml`、`values/colors.xml`、`values-v31/themes.xml`。
+
+## 8. GitHub 远程同步（2026-12-20 起）
+
+- 仓库：`https://github.com/Jiusheng01/CloudPivot.git`（**Private**，remote 名 `origin`；审计见 `docs/audit/GITHUB-PREPUBLISH-AUDIT.md`）。
+- 远程分支：`master`（稳定基线 `b1837d4`）、`feature/cloudpivot-native-evolution`（开发分支，HEAD 随任务推进）；Tag `cloudpivot-v0.3.0-baseline` → `b1837d4`。
+- 同步节奏：**每完成一个独立开发任务**（构建 → 安装/回归测试 → 同参数复测通过）→ 更新 `docs/PROGRESS.md` 与相关报告（测试报告/性能基线/已知问题/架构文档）→ 一次 Commit → `git push origin <当前分支>`。
+- 重大功能通过 Pull Request 合入；不在本地直接合并 `master`；**禁止 force push、禁止改写已推送历史**。
+- 正式 APK 通过 GitHub Releases 管理并附 SHA256，不提交到源码目录（`release/*.apk` 已忽略），`release/` 仅保留安装/更新/已知问题/校验文本。
+- 不上传凭据、Token、Cookie、签名文件、原始业务数据与未脱敏的日志/截图；仓库保持 Private。提交前按 `.gitignore` 与敏感信息检查清单自查。
+- `backup/v0.2.0-snapshot` 仅保留在本地，不推送远程。

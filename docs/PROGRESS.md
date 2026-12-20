@@ -1,9 +1,14 @@
 # 开发进度（PROGRESS）
 
-> 最后更新：2026-12-20（阶段二十四：环境就绪、脚本重写、P0 审计、原始 v0.3.0 模拟器回归与性能基线）
-> 续跑顺序：`AGENTS.md` → `README.md` → 本文件 → `docs/development-log.md` → `docs/test-report.md` → `docs/ENVIRONMENT-READINESS.md` → `docs/audit/MAINACTIVITY_DEEP_AUDIT.md` → `docs/testing/PERFORMANCE-BASELINE.md` → `docs/research/api-validation/API-VALIDATION-REPORT.md`
+> 最后更新：2026-12-20（阶段二十五启动：GitHub 私有仓库同步 + 上传前安全审计）
+> 续跑顺序：`AGENTS.md` → `README.md` → 本文件 → `docs/development-log.md` → `docs/test-report.md` → `docs/ENVIRONMENT-READINESS.md` → `docs/audit/MAINACTIVITY_DEEP_AUDIT.md` → `docs/testing/PERFORMANCE-BASELINE.md` → `docs/research/api-validation/API-VALIDATION-REPORT.md` → `docs/audit/GITHUB-PREPUBLISH-AUDIT.md`
 
 ## 当前阶段
+
+**阶段二十五进行中：GitHub 同步已建立，进入 P1 优化。**
+
+- **GitHub 同步（PASS，2026-12-20）**：远程 `origin` = `https://github.com/Jiusheng01/CloudPivot.git`（Private，推送前为空）；审计结论：全部历史提交无账号/密码/Token/Cookie/签名密钥/个人敏感数据（`docs/audit/GITHUB-PREPUBLISH-AUDIT.md`）；`.gitignore` 加固（构建缓存、临时 APK、密钥、`__pycache__`、`.env`、`release/*.apk|aab`）；推送 `master`（`b1837d4`）、`feature/cloudpivot-native-evolution`、Tag `cloudpivot-v0.3.0-baseline`，未 force push、未合并 master、未推送 `backup/v0.2.0-snapshot`。
+- **后续同步约定**：独立任务完成并回归通过 → 更新本文件 → Commit → Push 当前分支；重大功能走 PR；正式 APK 走 GitHub Releases。
 
 **阶段二十四完成：模拟器环境就绪 / 自动化脚本重写 / P0 审计 / 原始 v0.3.0 模拟器回归（18 项）+ 性能基线建立（2026-12-20）。**
 

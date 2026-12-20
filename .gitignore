@@ -15,3 +15,44 @@ captures/
 local.env
 node_modules/
 .DS_Store
+
+# ---- GitHub 同步加固（2026-12-20）----
+# 构建缓存 / 临时产物 / 本机工具输出（不入库）
+.kotlin/
+out/
+app/release/
+app/debug/
+scripts/build/
+*.hprof
+*.class
+*.tmp
+*.bak
+*.swp
+*~
+__pycache__/
+*.pyc
+.vscode/
+artifacts/**/tmp/
+
+# 凭据 / 签名 / 密钥（永不入库；.gitignore 不能清除已进入历史的内容）
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.der
+*.mobileprovision
+.netrc
+.git-credentials
+**/keystore/*.jks
+**/keystore/*.keystore
+
+# 逆向/审计中间产物默认忽略（已归档的 evidence/audit/*/classes.dex 为例外）
+*.dex
+!evidence/audit/*/classes.dex
+
+# 正式 APK 走 GitHub Releases，不直接提交到源码目录
+release/*.apk
+release/*.aab
