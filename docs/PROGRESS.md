@@ -9,6 +9,7 @@
 
 - **GitHub 同步（PASS，2026-12-20）**：远程 `origin` = `https://github.com/Jiusheng01/CloudPivot.git`（Private，推送前为空）；审计结论：全部历史提交无账号/密码/Token/Cookie/签名密钥/个人敏感数据（`docs/audit/GITHUB-PREPUBLISH-AUDIT.md`）；`.gitignore` 加固（构建缓存、临时 APK、密钥、`__pycache__`、`.env`、`release/*.apk|aab`）；推送 `master`（`b1837d4`）、`feature/cloudpivot-native-evolution`、Tag `cloudpivot-v0.3.0-baseline`，未 force push、未合并 master、未推送 `backup/v0.2.0-snapshot`。
 - **后续同步约定**：独立任务完成并回归通过 → 更新本文件 → Commit → Push 当前分支；重大功能走 PR；正式 APK 走 GitHub Releases。
+- **P1-F02（PASS，2026-12-20）**：`DownloadBridge.saveBase64` 移出主线程——Base64 字符数预检（28M，解码前）→ 主线程可信域名校验 → 单线程后台解码/写盘（MediaStore/公共 Downloads，失败清理 `IS_PENDING` 半成品）→ 主线程 Handler 提示；`onDestroy` 关闭执行器。验证：debug 构建成功；模拟器 CDP 实测小文件 16B、16M base64→12MB 文件 SHA256 一致、29M 字符超限拒绝且不落盘。残余：JNI 字符串跨桥拷贝仍随 payload 线性耗时（桥接线程，非主线程）。
 
 **阶段二十四完成：模拟器环境就绪 / 自动化脚本重写 / P0 审计 / 原始 v0.3.0 模拟器回归（18 项）+ 性能基线建立（2026-12-20）。**
 

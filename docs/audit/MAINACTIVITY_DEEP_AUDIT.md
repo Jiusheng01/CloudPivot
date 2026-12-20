@@ -32,7 +32,7 @@
 | 编号 | 级别 | 标题 | 类型 | 位置 | 状态 |
 |---|---|---|---|---|---|
 | F-01 | 高（安全） | JS 桥 `DownloadBridge` 来源校验用主框架 URL，可被不可信 iframe 调用 | 安全边界 | `272`、`603-607` | observed；H5 是否含第三方 iframe 待核实 |
-| F-02 | 高（性能/稳定） | `saveBase64` 在 UI 线程做 Base64 解码（≤20MB）与磁盘写入，且先解码后限大小 | 主线程阻塞/OOM | `603-635` | observed（P1 候选，需基线与复现） |
+| F-02 | 高（性能/稳定） | `saveBase64` 在 UI 线程做 Base64 解码（≤20MB）与磁盘写入，且先解码后限大小 | 主线程阻塞/OOM | `603-635` | **已修复（P1-F02）**：字符数预检（28M，解码前）→ 可信域名校验（主线程）→ 独立单线程后台解码/写盘（MediaStore/公共 Downloads）→ 主线程 Handler 提示；失败清理半成品条目 |
 | F-03 | 中（性能） | 每个滚动事件设置 `swipeRefresh.isEnabled` | 过度 UI 更新 | `192-194` | observed（P1 候选，需实测） |
 | F-04 | 中 | `onDestroy` 未 detach WebView、未清理延时 Runnable 与回调字段 | 生命周期/泄漏 | `188`、`824-833` | observed |
 | F-05 | 中 | `handleUri` 未区分主框架/子框架导航（iframe 可能触发外跳或顶层 loadUrl） | 导航逻辑 | `277-279`、`499-531` | observed |

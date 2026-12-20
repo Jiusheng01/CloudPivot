@@ -155,3 +155,18 @@
 - 真机（Xiaomi 15 / Android 17）：正式版直接覆盖 v0.2.1 成功并保留登录态；桌面显示「云枢」+ 云核图标（`01-home-icon.png`）；启动页（深色系统下仍浅色 `02`）、加载态（`03`）、首页（`04`/`11`）、H5 标签（`59~61`）、应用详情与返回（`63~65`）、首页返回 Toast（`57/58`）、扫一扫（`08`、`66`）、设置/关于/退出确认（`68~71`、`05~07`）、断网错误页与恢复自动重试（`09/10`）、generic 错误页（`74`）、深浅色切换均通过；冷启动 `TotalTime 145ms`、PSS ≈ 144 MB、1 WebView/60 View（`evidence/logs/release-coldstart.txt`、`release-meminfo.txt`）；Release CDP 不可用；全程无崩溃/ANR。
 - 文档与发布：`docs/visual-review.md`、`docs/brand-design.md`、`docs/ui-design-system.md`；更新 README、AGENTS、CHANGELOG、PROGRESS、test-report（第 14 节）、development-log、release 安装说明/更新说明/已知问题/version-info/SHA256SUMS。
 - 遗留：TD-03 应用详情二级页内容为空（H5 侧，复现）；L5 多组织隔离与写操作未验证；正式版清会话未直接复测（保留用户会话）。
+
+## 2026-12-20（阶段二十五）
+
+### GitHub 同步与上传前安全审计
+- 远程仓库 `https://github.com/Jiusheng01/CloudPivot.git`（Private，推送前为空、无分支/标签）；配置 `origin`（原无 remote）；未 force push。
+- 审计：遍历 15 个提交全部对象与 536 个受控文件，未发现账号/密码/Token/Cookie/签名私钥/云密钥/个人敏感数据；`*.jks/*.keystore/*.apk/*.env/local.properties` 从未入库；`live-session-wave*.json` 仅存结构摘要；详见 `docs/audit/GITHUB-PREPUBLISH-AUDIT.md`。
+- `.gitignore` 加固：构建缓存（`.kotlin/`、`out/`、`__pycache__/` 等）、凭据/签名（`.env*`、`*.p12/*.pem/*.key`、`**/keystore/*.jks`）、`*.dex`（保留 `evidence/audit/*/classes.dex`）、`release/*.apk|aab`。
+- 推送：`master`（`b1837d4`）、`feature/cloudpivot-native-evolution`（`e7d2d67`）、Tag `cloudpivot-v0.3.0-baseline`（→ `b1837d4`）；`backup/v0.2.0-snapshot` 仅本地保留；远端 SHA 与本地一致。
+- 后续约定写入 `AGENTS.md` §8：独立任务完成 → 更新 `docs/PROGRESS.md` → Commit → Push；重大功能 PR；正式 APK 走 GitHub Releases。
+
+### P1-F02：blob 下载桥移出主线程 + 解码前大小校验
+- 问题（审计 F-02）：`DownloadBridge.saveBase64` 在 `runOnUiThread` 内同步 `Base64.decode`（最大 20MB）并写盘，且先解码后判断大小。
+- 改动（`MainActivity.kt`）：新增 `MAX_BRIDGE_BASE64_CHARS=28*1024*1024` 入参字符数预检；`bridgeSaveExecutor` 单线程后台执行解码与写盘（`saveToMediaStore`/`saveToPublicDownloads`，失败清理 `IS_PENDING` 半成品）；结果经 `mainHandler` 提示并跳过已销毁 Activity；`onDestroy` 关闭执行器。
+- 验证（debug 包 `com.quanlian.office.debug`，模拟器）：构建 `assembleDebug` 成功；CDP 调用桥接——小文件 16B 内容正确；16M base64（12MB 解码）SHA256 与预期一致；29M 字符超限入参被解码前拒绝且未生成文件；调用后页面 JS 正常。证据 `artifacts/emulator/f02-*.png`。
+- 残余：JNI 字符串跨桥拷贝仍随 payload 线性耗时（16M 字符 ≈3.1s、29M ≈5.6s，发生在 WebView 桥接线程，不在 Android 主线程）；如需进一步降低需改分片协议（暂不做）。

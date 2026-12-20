@@ -55,6 +55,9 @@ import com.quanlian.office.util.AppPrefs
 import com.quanlian.office.util.NetworkMonitor
 import java.io.File
 import java.io.FileOutputStream
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
 
 /**
  * 云枢 CloudPivot 主界面：单 H5 容器承载公司云枢移动端（/mobile/），
@@ -66,6 +69,8 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val TAG = "CloudPivot"
         private const val MAX_BRIDGE_DOWNLOAD_BYTES = 20 * 1024 * 1024
+        /** Base64 字符数预检上限：20MB 二进制对应约 27.96M 字符，留少量余量；解码前拦截，避免超大入参先解码造成内存峰值。 */
+        private const val MAX_BRIDGE_BASE64_CHARS = 28 * 1024 * 1024
         private const val BRIDGE_NAME = "CloudPivotDownload"
         private const val SLOW_LOAD_DELAY_MS = 4_500L
         private const val LOAD_TIMEOUT_MS = 25_000L
@@ -96,6 +101,10 @@ class MainActivity : AppCompatActivity() {
     private var lastErrorTime = 0L
     private var lastBackPressTime = 0L
     private val mainHandler = Handler(Looper.getMainLooper())
+    /** blob 下载桥专用后台线程：Base64 解码与文件写盘不占用主线程（单线程保序，避免并发写同名文件）。 */
+    private val bridgeSaveExecutor: ExecutorService = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "cloudpivot-save").apply { isDaemon = true }
+    }
 
     /** 首屏/重试加载超时兜底：官方 H5 首屏正常约 8~12s，25s 仍未完成则提示重试。 */
     private val loadTimeoutRunnable = Runnable {
@@ -596,47 +605,86 @@ class MainActivity : AppCompatActivity() {
 
     /**
      * 仅暴露“保存用户主动触发的 blob 下载”能力，不提供任何读取/执行/认证相关方法。
-     * 调用前校验当前页面域名必须为可信域名，并限制单文件大小。
+     * 约束：
+     * 1) 主线程校验当前页面域名为可信域名后才入队；
+     * 2) 调用线程先按 Base64 字符数拦截超大入参（解码前），后台线程再校验解码后字节数；
+     * 3) Base64 解码与文件写盘在独立后台线程顺序执行，不阻塞主线程（审计 F-02）；
+     * 4) 结果经主线程 Handler 提示，Activity 已销毁时不弹 Toast。
      */
     private inner class DownloadBridge {
         @JavascriptInterface
         fun saveBase64(fileName: String, mimeType: String, base64: String) {
+            if (base64.length > MAX_BRIDGE_BASE64_CHARS) {
+                notifyBridgeResult(R.string.download_failed)
+                return
+            }
+            val safeName = fileName.replace(Regex("[\\\\/:*?\"<>|]"), "_").ifBlank { "download_${System.currentTimeMillis()}" }
+            val mime = mimeType.ifBlank { "application/octet-stream" }
             runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val host = Uri.parse(webView.url ?: "").host
+                if (!AppPrefs.isTrustedHost(this@MainActivity, host)) return@runOnUiThread
+                val appContext = applicationContext
                 try {
-                    val host = Uri.parse(webView.url ?: "").host
-                    if (!AppPrefs.isTrustedHost(this@MainActivity, host)) return@runOnUiThread
-                    val bytes = Base64.decode(base64, Base64.DEFAULT)
-                    if (bytes.size > MAX_BRIDGE_DOWNLOAD_BYTES) {
-                        Toast.makeText(this@MainActivity, R.string.download_failed, Toast.LENGTH_SHORT).show()
-                        return@runOnUiThread
-                    }
-                    val safeName = fileName.replace(Regex("[\\\\/:*?\"<>|]"), "_").ifBlank { "download_${System.currentTimeMillis()}" }
-                    val mime = mimeType.ifBlank { "application/octet-stream" }
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        val values = ContentValues().apply {
-                            put(MediaStore.Downloads.DISPLAY_NAME, safeName)
-                            put(MediaStore.Downloads.MIME_TYPE, mime)
-                            put(MediaStore.Downloads.IS_PENDING, 1)
+                    bridgeSaveExecutor.execute {
+                        try {
+                            val bytes = Base64.decode(base64, Base64.DEFAULT)
+                            if (bytes.size > MAX_BRIDGE_DOWNLOAD_BYTES) {
+                                notifyBridgeResult(R.string.download_failed)
+                                return@execute
+                            }
+                            val ok = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                                saveToMediaStore(appContext, safeName, mime, bytes)
+                            } else {
+                                saveToPublicDownloads(safeName, bytes)
+                            }
+                            notifyBridgeResult(if (ok) R.string.download_complete else R.string.download_failed)
+                        } catch (e: Exception) {
+                            Log.w(TAG, "bridge save failed", e)
+                            notifyBridgeResult(R.string.download_failed)
                         }
-                        val resolver = contentResolver
-                        val item = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                        if (item != null) {
-                            resolver.openOutputStream(item)?.use { it.write(bytes) }
-                            values.clear()
-                            values.put(MediaStore.Downloads.IS_PENDING, 0)
-                            resolver.update(item, values, null, null)
-                            Toast.makeText(this@MainActivity, R.string.download_complete, Toast.LENGTH_SHORT).show()
-                        }
-                    } else {
-                        val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).apply { mkdirs() }
-                        val out = File(dir, safeName)
-                        FileOutputStream(out).use { it.write(bytes) }
-                        Toast.makeText(this@MainActivity, R.string.download_complete, Toast.LENGTH_SHORT).show()
                     }
-                } catch (e: Exception) {
-                    Log.w(TAG, "bridge save failed", e)
-                    Toast.makeText(this@MainActivity, R.string.download_failed, Toast.LENGTH_SHORT).show()
+                } catch (e: RejectedExecutionException) {
+                    Log.w(TAG, "bridge save rejected: activity destroyed")
                 }
+            }
+        }
+    }
+
+    /** Android 10+：通过 MediaStore 写入公共 Downloads；失败时清理半成品条目。须在后台线程调用。 */
+    private fun saveToMediaStore(context: Context, safeName: String, mime: String, bytes: ByteArray): Boolean {
+        val values = ContentValues().apply {
+            put(MediaStore.Downloads.DISPLAY_NAME, safeName)
+            put(MediaStore.Downloads.MIME_TYPE, mime)
+            put(MediaStore.Downloads.IS_PENDING, 1)
+        }
+        val resolver = context.contentResolver
+        val item = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return false
+        return try {
+            val out = resolver.openOutputStream(item) ?: return false
+            out.use { it.write(bytes) }
+            values.clear()
+            values.put(MediaStore.Downloads.IS_PENDING, 0)
+            resolver.update(item, values, null, null)
+            true
+        } catch (e: Exception) {
+            runCatching { resolver.delete(item, null, null) }
+            throw e
+        }
+    }
+
+    /** Android 9 及以下：写入公共 Downloads 目录。须在后台线程调用。 */
+    private fun saveToPublicDownloads(safeName: String, bytes: ByteArray): Boolean {
+        val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).apply { mkdirs() }
+        FileOutputStream(File(dir, safeName)).use { it.write(bytes) }
+        return true
+    }
+
+    /** 下载桥结果提示：可在任意线程调用，统一回主线程并跳过已销毁的 Activity。 */
+    private fun notifyBridgeResult(@StringRes res: Int) {
+        mainHandler.post {
+            if (!isFinishing && !isDestroyed) {
+                Toast.makeText(applicationContext, res, Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -823,6 +871,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         cancelLoadingWatchdogs()
+        bridgeSaveExecutor.shutdown()
         try {
             webView.removeJavascriptInterface(BRIDGE_NAME)
             webView.stopLoading()
