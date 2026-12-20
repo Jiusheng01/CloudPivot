@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>F-03 滚动合成测试页（仅 Debug 内部验证）</title>
+<style>
+  body { margin:0; font-family: sans-serif; background:#f5f7fa; }
+  .item { padding:14px 16px; border-bottom:1px solid #e3e8ef; background:#fff; display:flex; align-items:center; gap:12px; }
+  .avatar { width:40px; height:40px; border-radius:12px; background:#eaf1ff; flex:none; }
+  .title { font-size:15px; color:#173b70; }
+  .sub { font-size:12px; color:#8a94a6; margin-top:3px; }
+  .marker { position:fixed; top:4px; right:8px; font-size:10px; color:#999; z-index:9; }
+</style>
+</head>
+<body>
+<div class="marker" id="m">rows=0</div>
+<div id="list"></div>
+<script>
+// 合成列表：?rows=100|500|1000；每项含文本与 DOM 更新定时器（高频状态变化场景）
+const params = new URLSearchParams(location.search);
+const rows = parseInt(params.get('rows') || '100', 10);
+const list = document.getElementById('list');
+const frag = document.createDocumentFragment();
+for (let i = 0; i < rows; i++) {
+  const d = document.createElement('div'); d.className = 'item';
+  d.innerHTML = '<div class="avatar"></div><div><div class="title">合成条目 #' + (i + 1) + '</div><div class="sub">滚动性能合成数据 · rows=' + rows + '</div></div>';
+  frag.appendChild(d);
+}
+list.appendChild(frag);
+document.getElementById('m').textContent = 'rows=' + rows;
+
+// 高频状态变化：每 500ms 更新一次可见项背景（模拟列表刷新）
+setInterval(() => {
+  const items = document.querySelectorAll('.item');
+  for (let k = 0; k < 20; k++) {
+    const el = items[Math.floor(Math.random() * items.length)];
+    if (el) el.firstChild.style.background = el.firstChild.style.background ? '' : '#dbe7ff';
+  }
+}, 500);
+</script>
+</body>
+</html>

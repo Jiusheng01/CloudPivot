@@ -1,0 +1,35 @@
+{
+ "run_at": "2026-12-20T21:31:58",
+ "device": "emulator-5554",
+ "gpu": "swiftshader_indirect",
+ "note": "synthetic scroll test; NOT real business list; emulator env",
+ "results": [
+  {
+   "rows": 100,
+   "url": "http://127.0.0.1:8090/f03-scroll-page.html?rows=100",
+   "gfx": {
+    "totalFrames": 454,
+    "jankyFrames": 454,
+    "totalPssKb": 114184
+   }
+  },
+  {
+   "rows": 500,
+   "url": "http://127.0.0.1:8090/f03-scroll-page.html?rows=500",
+   "gfx": {
+    "totalFrames": 676,
+    "jankyFrames": 676,
+    "totalPssKb": 111028
+   }
+  },
+  {
+   "rows": 1000,
+   "url": "http://127.0.0.1:8090/f03-scroll-page.html?rows=1000",
+   "gfx": {
+    "totalFrames": 670,
+    "jankyFrames": 670,
+    "totalPssKb": 112564
+   }
+  }
+ ]
+}

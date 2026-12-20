@@ -54,8 +54,9 @@ android {
             resValue "string", "app_name", "${appName}·验证"
         }
         release {
-            minifyEnabled false
-            shrinkResources false
+            // 阶段二十七：启用 R8 混淆/裁剪 + 资源收缩（首次启用；功能回归通过前不替换基线 APK）
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (keystoreFile.exists()) {
                 signingConfig signingConfigs.internal
