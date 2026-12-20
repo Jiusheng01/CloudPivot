@@ -29,12 +29,13 @@
 | build-tools | 34.0.0（`aapt2.exe` 存在） | PASS |
 | platforms | android-34（`android.jar` 存在） | PASS |
 | system image | `system-images/android-35/google_apis/x86_64` rev 9（约 3.5 GB） | PASS |
-| extras | `extras/google/usb_driver`（r13）；**无** AEHD 驱动包 | — |
+| extras | `extras/google/usb_driver`（r13）；sdkmanager 无 AEHD 包；已另行下载官方 **AEHD v2.2** 至 `D:/android-dev/dl/aehd-v2.2`（来源 GitHub `google/android-emulator-hypervisor-driver` release v2.2，资产经 `api.github.com` 获取） | 已就绪（待管理员安装） |
 | JDK | `D:/android-dev/jdk/jdk17.0.21_1`（Corretto 17） | PASS |
 | Gradle | `D:/android-dev/gradle/gradle-8.7/bin/gradle.bat` | PASS |
 | 环境变量 | 当前 shell 未全局设置 `ANDROID_HOME/ANDROID_SDK_ROOT/JAVA_HOME`；脚本通过 `scripts/android/lib/AndroidEnv.ps1` 统一解析并注入子进程 | PASS（脚本层已覆盖） |
 
 > AEHD 包状态：`sdkmanager --list` 中已无 `hypervisor` / `aehd` 相关包（Google 已将 AEHD 标记为 2026-12-31 停用，当前推荐 WHPX）。`extras/google` 下仅 `usb_driver`。
+> 已离线暂存 AEHD v2.2（2026-03-27 签名，GPLv2）：`D:/android-dev/dl/aehd-windows_v2_2_0.zip`（175,928 B，SHA256 `d3468debb88c706c5f45d2909d19a8db775ce9b31d9458579c705bdfc29d8a19`），解压目录 `D:/android-dev/dl/aehd-v2.2/`（`aehd.Sys`、`aehd.Inf`、`aehd.cat`、`silent_install.bat`、`silent_install_safe.bat`、`README.txt`）。**未安装**（需管理员）。
 
 ## 3. AVD（CloudPivot_Dev_API35）
 
@@ -60,24 +61,29 @@
 | 检查 | 实测结果 | 结论 |
 |---|---|---|
 | `emulator -accel-check` | 退出码 **11**，输出 `accel: 11 / Unable to open AEHD device: ERROR_ACCESS_DENIED` | **BLOCKED** |
-| AEHD 驱动 | `C:/Windows/System32/drivers/aehd.sys` 不存在；无 `aehd` 服务 | 未安装 |
-| WHPX | `HypervisorPlatform` 可选功能 Disabled；`HypervisorPresent=False` | 未启用 |
-| Hyper-V | hypervisor 未运行；`HvHost` 服务存在（Stopped/Manual） | 无冲突（Hyper-V 也未启用） |
-| 尝试软件模拟（TCG） | `ANDROID_I_WANT_MY_TCG=yes` + `-accel off` 可越过前置检查，但启动过程中崩溃（exit 139，gfxstream/vulkan + 1 vCPU 降级）；官方声明 `x86_64 emulation currently requires hardware acceleration` | FAIL（不可用，不作为方案） |
+| 原因核实 | 驱动不存在（`C:/Windows/System32/drivers/aehd.sys` 缺失、无 `aehd` 服务、`Get-PnpDevice` 无 AEHD 设备），emulator 找不到 AEHD 设备节点即报 `ERROR_ACCESS_DENIED`；**并非**已有驱动但权限被拒 | 已定位 |
+| AEHD 驱动 | 未安装；官方 v2.2 安装包已下载暂存至 `D:/android-dev/dl/aehd-v2.2/` | 待管理员安装 |
+| WHPX | `HypervisorPlatform` 可选功能 Disabled（InstallState=2）；`HypervisorPresent=False` | 未启用 |
+| Hyper-V | hypervisor 未运行；`HvHost` 服务存在（Stopped/Manual） | 无冲突（Hyper-V 也未启用；与 AEHD 兼容性前提满足） |
+| 尝试软件模拟（TCG） | 官方日志明确拒绝：`x86_64 emulation currently requires hardware acceleration!`（`start-tcg.log`）；早期 `start-tcg2.log` 中 TCG 尝试崩溃（exit 139），均不可用 | FAIL（不作为方案） |
 
-证据：`artifacts/emulator/start-attempt.log`（默认检查失败）、`start-tcg2.log`（TCG 崩溃）。
+证据：`artifacts/emulator/start-attempt.log`（默认检查失败）、`start-tcg.log`（TCG 被拒绝）、`start-tcg2.log`（TCG 崩溃）、`artifacts/env/emulator-readiness.txt`。
 
-### 解除阻塞的管理员操作（二选一，需用户授权/管理员终端）
+### 解除阻塞的管理员操作（二选一，需用户授权/管理员终端；当前会话非管理员，不自动提权）
 
-- **方案 A（推荐，WHPX，Google 现行推荐）**
-  1. 以管理员身份执行：`DISM /Online /Enable-Feature /FeatureName:HypervisorPlatform /All /NoRestart`（或「启用或关闭 Windows 功能」勾选 *Windows 虚拟机监控程序平台*）。
+- **方案 A（AEHD v2.2，已下载好，通常无需重启）**
+  1. 以管理员身份运行：`D:\android-dev\dl\aehd-v2.2\silent_install.bat`（自动 UAC 提权；脚本执行 `RUNDLL32 SETUPAPI.DLL,InstallHinfSection DefaultInstall 132 .\aehd.Inf` 后 `sc start aehd`）。或管理员 cmd 中：`cd /d D:\android-dev\dl\aehd-v2.2 && silent_install.bat`。
+  2. 验证：`sc query aehd` 应为 `RUNNING`；`C:\Windows\System32\drivers\aehd.sys` 应存在；`D:\android-dev\sdk\emulator\emulator.exe -accel-check` 应返回 `accel: 0`。
+  3. 直接执行 `scripts/android/dev.ps1 start`（无需重启即可尝试；若要求重启则重启后再试）。
+  - 前提：AEHD 与 Hyper-V/WHPX 互斥；本机当前 `HypervisorPresent=False`、WHPX 未启用，满足安装条件。若未来启用 WSL2/核心隔离等占用 hypervisor 的功能，需卸载 AEHD 改用 WHPX。
+  - 卸载：管理员运行 `silent_install.bat -u`。
+- **方案 B（WHPX，Google 现行推荐，需重启）**
+  1. 管理员执行：`DISM /Online /Enable-Feature /FeatureName:HypervisorPlatform /All /NoRestart`（或「启用或关闭 Windows 功能」勾选 *Windows 虚拟机监控程序平台*）。
   2. 重启电脑（必须）。
-  3. 验证：`emulator -accel-check` 退出码 0；再执行 `scripts/android/dev.ps1 start`。
-  - 说明：AEHD 于 2026-12-31 停用；本机当前未启用 Hyper-V，启用 WHPX 无 Hyper-V 冲突（若后续启用 WSL2/核心隔离等，WHPX 仍兼容，AEHD 则不兼容）。
-- **方案 B（旧方案，AEHD，不推荐）**
-  - 需以管理员安装 AEHD 2.x 驱动（sdkmanager 仓库已无该包，只能走外部发布渠道），安装后 `sc query aehd` 应显示 RUNNING；且须确保 Hyper-V/核心隔离等未占用 hypervisor。
+  3. 验证：`emulator -accel-check` 应返回 0（显示 WHPX 可用，版本号 ≥ 2.0）；再执行 `scripts/android/dev.ps1 start`。
+  - 注意：WHPX 与 AEHD **不要同时启用**；已装 AEHD 时先 `silent_install.bat -u`。
 
-> 依据补充指令：不擅自关闭 Windows 安全功能；需管理员/重启时记录为阻塞并继续其他任务。
+> 依据补充指令：不擅自关闭 Windows 安全功能；需管理员/重启时记录为阻塞并继续其他任务。以上方案仅启用/安装官方虚拟化加速组件，不修改安全防护配置。
 
 ## 5. 模拟器启动验收（3.4）逐项状态
 
@@ -104,9 +110,11 @@
 | `dev.ps1 stop` | [WARN] no running emulator | 0 | 安全空操作 |
 | `run-tests.ps1` | RESULT=BLOCKED | 2 | start-emulator BLOCKED，其余步骤 NOT_RUN |
 | `perf-baseline.ps1` | [BLOCKED] | 2 | 设备未在线；脚本待模拟器可用后运行 |
+| 功能回归用例 | 已就绪 | — | `docs/testing/EMULATOR-REGRESSION-CASES.md`（18 项 + 扫码专项，全部 BLOCKED） |
+| AEHD v2.2 包暂存 | PASS（下载/解压/哈希） | — | `D:/android-dev/dl/aehd-v2.2`，待管理员执行 `silent_install.bat` |
 
 ## 7. 结论
 
 - 工具链、SDK 34 + API 35 系统镜像、轻量 AVD、统一脚本入口均已就绪（PASS）。
-- **唯一关键阻塞**：Windows 侧无可用硬件加速（WHPX 未启用 / AEHD 未安装，且当前非管理员）。需管理员启用 WHPX 并重启（或安装 AEHD）。
+- **唯一关键阻塞**：Windows 侧无可用硬件加速（WHPX 未启用 / AEHD 未安装，且当前非管理员）。已暂存官方 **AEHD v2.2**（管理员运行 `D:\android-dev\dl\aehd-v2.2\silent_install.bat`，通常无需重启），或管理员启用 WHPX 并重启（二选一）。
 - 该阻塞导致：模拟器启动验收、原始版模拟器功能回归、真实性能基线、P1 实测对比全部处于 **BLOCKED/NOT_RUN**。在此之前不修改 WebView 核心实现。

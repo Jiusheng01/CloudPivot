@@ -43,3 +43,13 @@ accel
 
 ## sdkmanager --list (hypervisor/aehd matches)
 no 'hypervisor'/'aehd' package listed in repository
+
+## 2026-12-20 recheck: acceleration root cause + AEHD package staging
+emulator -accel-check exit=11 -> Unable to open AEHD device: ERROR_ACCESS_DENIED
+aehd.sys exists=False; aehd service absent; Get-PnpDevice AEHD none => driver not installed (not a permission fault on an existing driver)
+HypervisorPlatform InstallState=2 (Disabled); HypervisorPresent=False; IsAdmin=False
+TCG attempt log: "x86_64 emulation currently requires hardware acceleration!"
+AEHD package staged: D:/android-dev/dl/aehd-windows_v2_2_0.zip (175928 bytes)
+SHA256 d3468debb88c706c5f45d2909d19a8db775ce9b31d9458579c705bdfc29d8a19
+Extracted: D:/android-dev/dl/aehd-v2.2/ (aehd.Sys, aehd.Inf, aehd.cat, silent_install.bat, silent_install_safe.bat, README.txt)
+Status: NOT INSTALLED - requires administrator (user action; session is non-admin, no elevation attempted)
