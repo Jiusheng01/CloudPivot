@@ -1,0 +1,45 @@
+name: iOS simulator build
+
+on:
+  push:
+    branches:
+      - ci/ios-simulator-build
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-simulator.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: ios
+      - name: Record Xcode and SDK
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphonesimulator --show-sdk-version
+      - name: Test URL rules and compile unsigned iOS app
+        working-directory: ios
+        shell: bash
+        run: bash scripts/build.sh simulator
+      - name: Package simulator-only app
+        shell: bash
+        run: |
+          app="ios/output/DerivedData/Build/Products/Debug-iphonesimulator/CloudPivot.app"
+          test -x "$app/CloudPivot"
+          /usr/bin/ditto -c -k --sequesterRsrc --keepParent "$app" "$RUNNER_TEMP/CloudPivot-iOS-Simulator.zip"
+      - name: Upload simulator artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: CloudPivot-iOS-Simulator
+          path: ${{ runner.temp }}/CloudPivot-iOS-Simulator.zip
+          if-no-files-found: error
+          retention-days: 7
