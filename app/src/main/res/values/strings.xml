@@ -159,4 +159,21 @@
     <string name="p2_arch_2">未通过接口验证的功能不进入正式导航，不设置占位入口。</string>
     <string name="p2_arch_3">认证、会话与数据权限由云枢服务端统一控制。</string>
     <string name="p2_scan_result_toast">扫码成功，已识别二维码内容</string>
+    <!-- P3 原生工作台（阶段二十七）：仅真实接口数据；无虚构内容 -->
+    <string name="ws_section_me">当前用户</string>
+    <string name="ws_section_todo">待办概况</string>
+    <string name="ws_section_apps">常用应用</string>
+    <string name="ws_todo_pending">待办</string>
+    <string name="ws_todo_done">已办</string>
+    <string name="ws_todo_circulate">传阅</string>
+    <string name="ws_empty_title">暂无可展示数据</string>
+    <string name="ws_empty_body">当前账号暂无移动端应用与待办数据，可通过官方 WebView 使用完整功能。</string>
+    <string name="ws_offline_title">网络不可用</string>
+    <string name="ws_offline_body">网络连接失败或超时，请检查网络后重试。</string>
+    <string name="ws_unauth_title">登录状态已失效</string>
+    <string name="ws_unauth_body">会话已过期，请在官方登录页重新登录后返回。</string>
+    <string name="ws_error_title">数据加载失败</string>
+    <string name="ws_error_body">服务器返回异常，请稍后重试。</string>
+    <string name="ws_open_web">打开云枢 WebView</string>
+    <string name="ws_retry">重试</string>
 </resources>
