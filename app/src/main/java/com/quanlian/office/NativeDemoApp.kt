@@ -41,6 +41,7 @@ import com.quanlian.office.core.designsystem.CloudPivotTheme
 import com.quanlian.office.core.designsystem.cp
 import com.quanlian.office.core.navigation.NativeRoutes
 import com.quanlian.office.core.navigation.NativeTabs
+import com.quanlian.office.feature.application.AppsDataScreen
 import com.quanlian.office.feature.application.AppsScreen
 import com.quanlian.office.feature.message.MessageScreen
 import com.quanlian.office.feature.profile.ProfileScreen
@@ -188,7 +189,12 @@ fun NativeDemoApp(
                     TodoScreen(onOpenWebView = onOpenWebView)
                 }
                 composable(NativeRoutes.APPS) {
-                    AppsScreen(onOpenWebView = onOpenWebView)
+                    // P3 第二阶段：原生应用列表（已验证接口）；详情跳 WebView（TD-03 未解决）
+                    if (BuildConfig.DEBUG) {
+                        AppsDataScreen(onOpenWebView = onOpenWebView)
+                    } else {
+                        AppsScreen(onOpenWebView = onOpenWebView)
+                    }
                 }
                 composable(NativeRoutes.PROFILE) {
                     ProfileScreen(

@@ -1,7 +1,7 @@
 # P1 专项验证报告（F-01 / F-02 / F-03 / F-04 / F-05 / F-08）
 
-> 日期：2026-12-20
-> 分支：`feature/cloudpivot-native-evolution`（基于 `50b7296`）
+> 日期：2026-12-20（阶段二十六首轮；**阶段二十七补充复测**，见 §9）
+> 分支：`feature/cloudpivot-native-evolution`（基于 `50b7296`，阶段二十七续跑至 `fef2207`）
 > 被测包：debug 验证包 `com.quanlian.office.debug`（`app/build/outputs/apk/debug/app-debug.apk`，WebView 调试开启，**不发布**）
 > 设备：`emulator-5554`（AVD `CloudPivot_Dev_API35`，Android 15 / API 35 / x86_64，headless `swiftshader_indirect`）
 > 工具：`scripts/testing/p1-verify.mjs`（ADB + WebView CDP，只读查询与测试文件；证据输出 `artifacts/testing/p1/`）
@@ -120,3 +120,56 @@
 - 模拟器为 headless/软件渲染，网络慢，H5 冷加载常需 15–30s；不将环境等待误判为缺陷/性能收益。
 - 需用户手动登录模拟器后补测：F-01 登录后调用、F-03 帧率对比、F-08 下载链路、F-04 进程被杀恢复；TD-03 只读接口排查见 `docs/bugs/TD-03-APPLICATION-DETAIL-BLANK.md`。
 - 原始证据：`artifacts/testing/p1/`。
+
+## 9. 阶段二十七补充复测（2026-12-20，自主执行模式）
+
+> 本轮会话状态：模拟器 `localStorage.token` 不存在（只读 CDP 探测，`artifacts/p27/`）；项目内无已授权测试凭据的本地安全配置；尝试用系统注入的凭据占位符执行表单登录后确认占位符在本环境未填充实际值（无效凭据尝试即停止，未暴力重试）。**因此所有需要登录态的在线用例如实标记 BLOCKED，不以任何方式伪造会话。**
+
+### 9.1 F-01 下载桥安全（补充）
+
+| 检查项 | 结果 | 说明 |
+|---|---|---|
+| AndroidX WebKit `WebViewCompat.addWebMessageListener` 调研 | **PASS（评估记录，未替换实现）** | API 属 `androidx.webkit:webkit:1.11.0`（已引入），`WebViewFeature.WEB_MESSAGE_LISTENER` 在当前 WebView（Chrome/124）受支持；`allowedOriginRules` 可按来源放行（如 `https://zc.quanlianbao.cn`）、`isMainFrame`/`sourceOrigin` 在 `WebMessageCompat`/`WebMessageListenerCompat` 可获得。**结论**：技术可行，且能把「JS 桥对象对所有 frame 可见」收紧为「指定来源+主/子框架可见性可控」，优于现有 `addJavascriptInterface`+令牌。**未替换原因**：替换涉及 blob shim 全链路与回归（需登录态下载用例配合），且现实现（令牌+可信域+子框架拦截）经阶段二十六验证有效；列为下一阶段独立任务，经回归后再切。 |
+
+### 9.2 F-03 滚动性能（合成测试）
+
+| 检查项 | 结果 | 说明 |
+|---|---|---|
+| 合成页面构建（100/500/1000 行） | PASS | `artifacts/testing/f03-scroll-page.html`（仅 Debug/内部验证，不入正式导航）；本地 HTTP（adb reverse 8090）加载，规避 file:// 禁用 |
+| 连续滚动稳定性（各 60 次 swipe + 每 500ms 状态更新） | PASS | 三组均无崩溃/ANR，页面交互正常 |
+| PSS 内存 | PASS（相对值） | 114,184 / 111,028 / 112,564 KB（100/500/1000 行），行数增长对内存影响平缓 |
+| 帧耗时（gfxinfo janky/p90/p95/p99） | **EMULATOR_LIMITATION** | `swiftshader_indirect` 软件渲染下 janky=100%（454/454、676/676、670/670，`artifacts/testing/p1/f03-synth-*.json`）；软件渲染无法满足 16.67ms 帧截止，**帧率指标在本模拟器无区分度**，不得用于任何优化结论 |
+| 真实业务列表滚动对比 | BLOCKED | 需登录态进入真实列表页 |
+| F-03 修复（滚动去抖）收益判定 | 维持 BLOCKED | 同阶段二十六口径：改前/改后帧数据均无法在本环境采集；不冒充收益 |
+
+### 9.3 F-05 导航安全（静态审查补充）
+
+| 检查项 | 结果 | 说明 |
+|---|---|---|
+| HTTP 重定向 | PASS（代码审查） | 子框架拦截发生在 `shouldInterceptRequest`（资源请求层），重定向后的最终文档请求仍会再次经过该层；主框架 http→https 升级逻辑未变 |
+| 请求头缺失场景 | PASS（记录） | `Sec-Fetch-Dest` 缺失时退化为 `Accept: text/html` 判断；两者皆缺失时**不拦截**（放行）——这是已记录的启发式边界：**请求头启发式不是完整的来源安全保证**，纵深防御仍依赖主框架 `handleUri` 白名单 + 桥令牌 |
+| blob/data/about:blank | PASS（代码审查） | `shouldInterceptRequest` 只处理 http/https 文档；blob/data 子框架由 `handleUri` 的 scheme 拦截（阶段二十六回归覆盖）；about:blank 无网络请求 |
+| 正常业务附件预览 | BLOCKED | 需登录态触发附件预览链路 |
+
+### 9.4 F-08 Cookie 生命周期（补充）
+
+| 检查项 | 结果 | 说明 |
+|---|---|---|
+| 并发下载与退出登录竞争 | BLOCKED | 需登录态+真实下载入口 |
+| Cookie 清理后旧请求是否仍可执行 | BLOCKED | 需登录态；现有保护：`clearSession` 同时清 Cookie/WebStorage/缓存/历史 |
+| 退出清理 | BLOCKED | 阶段二十四已验证 debug 包退出流程；本轮不为复测而清除环境 |
+
+### 9.5 F-01/F-02/F-04 登录后用例
+
+全部 **BLOCKED**（同 §9 会话状态说明）。
+
+### 9.6 阶段二十七结论汇总
+
+| 专项 | 阶段二十六 | 阶段二十七 |
+|---|---|---|
+| F-01 | PASS（11 项） | 补充 WebMessageListener 调研 PASS（未替换）；登录后用例 BLOCKED |
+| F-02 | PASS（16 项） | 无新增（需登录态的用例 BLOCKED） |
+| F-03 | BLOCKED | 合成测试 PASS+EMULATOR_LIMITATION（帧率）；真实列表 BLOCKED |
+| F-04 | PASS | 无新增（进程被杀恢复 BLOCKED） |
+| F-05 | PASS（修复后回归） | 静态审查补充 PASS（重定向/头缺失/blob 边界） |
+| F-08 | PASS（持久化） | 下载/退出竞争 BLOCKED |

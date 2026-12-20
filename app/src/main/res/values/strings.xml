@@ -178,4 +178,6 @@
     <string name="ws_retry">重试</string>
     <string name="ws_probe_run">数据链路自检（无凭据请求）</string>
     <string name="ws_probe_rerun">重新自检</string>
+    <string name="apps_empty_title">暂无移动端应用</string>
+    <string name="apps_empty_body">当前账号没有可用的移动端应用，可通过官方 WebView 查看完整应用列表。</string>
 </resources>
