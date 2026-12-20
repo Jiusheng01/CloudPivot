@@ -175,3 +175,8 @@
 - 问题（审计 F-01）：`DownloadBridge` 仅校验主框架 URL，页面内不可信 iframe 也能调用 `saveBase64`；且实测即使 WebView 处于网络错误页，`window.CloudPivotDownload` 依旧存在。
 - 改动（`MainActivity.kt`）：`onPageFinished` 用 `SecureRandom` 生成 128-bit 十六进制令牌写入 `bridgeToken` 并通过主框架 `evaluateJavascript` 注入 `window.__qlBridgeToken`；`onPageStarted` 立即清空令牌；`saveBase64(fileName,mimeType,base64,token)` 首行常量时间校验令牌（空/错/旧令牌拒绝）；blob 下载 shim 调用时回传 `window.__qlBridgeToken`。
 - 验证（debug 包，模拟器 / CDP）：`window.__qlBridgeToken` 长度 32；3 参旧式调用 → `Method not found`；32 位错误令牌 → 静默拒绝无文件；正确令牌 → 生成 `ql_f01_ok.txt`（9B）；错误令牌不产生文件。证据记录于 PROGRESS。
+
+### P1-F04：onDestroy 解绑与回调清理
+- 问题（审计 F-04）：`onDestroy` 仅 `cancelLoadingWatchdogs` + `bridgeSaveExecutor.shutdown` + 移除 JS 接口/stoppLoading/destroy，未解除 WebView 的父容器引用、未清空 `mainHandler` 延时任务与文件选择/下载/相机待处理回调，存在退出后回调已销毁 Activity 的风险。
+- 改动（`MainActivity.kt`）：`mainHandler.removeCallbacksAndMessages(null)`；`filePathCallback` 回传 null 并将 chooser/download/camera 引用置空；`networkMonitor.stop()`；`bridgeToken=""`；`webChromeClient=null`；替换为空 `WebViewClient`；`(webView.parent as ViewGroup).removeView(webView)`；`removeAllViews()`；`destroy()`。
+- 验证：debug 构建成功；模拟器 `-wipe-data` 冷启动后安装运行，两次返回键退出到 Launcher，logcat 无 FATAL/`webview destroy failed`/应用 ANR。期间因宿主内存仅约 100MB 出现 WebView 首次类初始化缓慢的应用 ANR；`adb reboot` 后模拟器 system_server 不稳定，改用 `-wipe-data -no-snapshot-load` 冷启动（225s）恢复，出现 1 次 SystemUI ANR（环境限制，非应用代码）。

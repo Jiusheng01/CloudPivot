@@ -893,13 +893,33 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        // 审计 F-04：彻底解绑 WebView、清理延时回调与待处理结果，避免退出后仍回调已销毁 Activity（泄漏/崩溃）
         cancelLoadingWatchdogs()
+        mainHandler.removeCallbacksAndMessages(null)
+        bridgeToken = ""
+        try {
+            filePathCallback?.onReceiveValue(null)
+        } catch (e: Exception) {
+        }
+        filePathCallback = null
+        pendingChooserParams = null
+        pendingDownload = null
+        pendingCameraUri = null
+        try {
+            networkMonitor.stop()
+        } catch (e: Exception) {
+        }
         bridgeSaveExecutor.shutdown()
         try {
             webView.removeJavascriptInterface(BRIDGE_NAME)
             webView.stopLoading()
+            webView.webChromeClient = null
+            webView.webViewClient = object : WebViewClient() {}
+            (webView.parent as? android.view.ViewGroup)?.removeView(webView)
+            webView.removeAllViews()
             webView.destroy()
         } catch (e: Exception) {
+            Log.w(TAG, "webview destroy failed", e)
         }
         super.onDestroy()
     }

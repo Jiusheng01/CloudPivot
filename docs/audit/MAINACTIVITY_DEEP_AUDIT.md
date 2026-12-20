@@ -34,7 +34,7 @@
 | F-01 | 高（安全） | JS 桥 `DownloadBridge` 来源校验用主框架 URL，可被不可信 iframe 调用 | 安全边界 | `272`、`603-607` | **已修复（P1-F01）**：主框架 `onPageFinished` 轮换 128-bit 随机桥接令牌（仅注入主框架，跨域 iframe 不可读），`onPageStarted` 即吊销；下载桥要求「令牌常量时间匹配 + 主线程可信域名校验 + 4 参数完整签名」，无令牌/错误令牌/旧令牌一律拒绝 |
 | F-02 | 高（性能/稳定） | `saveBase64` 在 UI 线程做 Base64 解码（≤20MB）与磁盘写入，且先解码后限大小 | 主线程阻塞/OOM | `603-635` | **已修复（P1-F02）**：字符数预检（28M，解码前）→ 可信域名校验（主线程）→ 独立单线程后台解码/写盘（MediaStore/公共 Downloads）→ 主线程 Handler 提示；失败清理半成品条目 |
 | F-03 | 中（性能） | 每个滚动事件设置 `swipeRefresh.isEnabled` | 过度 UI 更新 | `192-194` | observed（P1 候选，需实测） |
-| F-04 | 中 | `onDestroy` 未 detach WebView、未清理延时 Runnable 与回调字段 | 生命周期/泄漏 | `188`、`824-833` | observed |
+| F-04 | 中 | `onDestroy` 未 detach WebView、未清理延时 Runnable 与回调字段 | 生命周期/泄漏 | `188`、`824-833` | **已修复（P1-F04）**：`removeCallbacksAndMessages(null)`；回传 `filePathCallback(null)` 并清空 chooser/download/camera 待处理字段；`networkMonitor.stop()`、`bridgeToken=""`、关闭后台执行器；移除 JS 桥、置空 `webChromeClient`、换空 `WebViewClient`、从父容器 `removeView`、`removeAllViews()` 后 `destroy()` |
 | F-05 | 中 | `handleUri` 未区分主框架/子框架导航（iframe 可能触发外跳或顶层 loadUrl） | 导航逻辑 | `277-279`、`499-531` | observed |
 | F-06 | 中 | `isPortalHomeUrl` 将所有"无 hash"URL 视作门户首页 | 返回键语义 | `412-418` | inferred；需真机核实 H5 URL 形态 |
 | F-07 | 中 | `updateToolbar` 以标题含「登录」判定登录页，可能误判业务页 | UI 语义 | `429` | observed（仅 UI，不影响安全） |
