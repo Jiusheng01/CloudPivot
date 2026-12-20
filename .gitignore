@@ -33,6 +33,7 @@ __pycache__/
 *.pyc
 .vscode/
 artifacts/**/tmp/
+artifacts/emulator/*.log
 
 # 凭据 / 签名 / 密钥（永不入库；.gitignore 不能清除已进入历史的内容）
 .env
