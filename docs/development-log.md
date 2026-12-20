@@ -180,3 +180,8 @@
 - 问题（审计 F-04）：`onDestroy` 仅 `cancelLoadingWatchdogs` + `bridgeSaveExecutor.shutdown` + 移除 JS 接口/stoppLoading/destroy，未解除 WebView 的父容器引用、未清空 `mainHandler` 延时任务与文件选择/下载/相机待处理回调，存在退出后回调已销毁 Activity 的风险。
 - 改动（`MainActivity.kt`）：`mainHandler.removeCallbacksAndMessages(null)`；`filePathCallback` 回传 null 并将 chooser/download/camera 引用置空；`networkMonitor.stop()`；`bridgeToken=""`；`webChromeClient=null`；替换为空 `WebViewClient`；`(webView.parent as ViewGroup).removeView(webView)`；`removeAllViews()`；`destroy()`。
 - 验证：debug 构建成功；模拟器 `-wipe-data` 冷启动后安装运行，两次返回键退出到 Launcher，logcat 无 FATAL/`webview destroy failed`/应用 ANR。期间因宿主内存仅约 100MB 出现 WebView 首次类初始化缓慢的应用 ANR；`adb reboot` 后模拟器 system_server 不稳定，改用 `-wipe-data -no-snapshot-load` 冷启动（225s）恢复，出现 1 次 SystemUI ANR（环境限制，非应用代码）。
+
+### P1-F03：滚动监听去抖
+- 问题（审计 F-03）：`setOnScrollChangeListener` 每帧直接写 `swipeRefresh.isEnabled = scrollY <= 0`。
+- 改动（`MainActivity.kt`）：计算 `enabled` 后仅在与当前 `swipeRefresh.isEnabled` 不同时赋值。
+- 验证：debug 构建成功；模拟器（清数据冷启动）安装启动并执行 3 次上下滑动无崩溃/应用 ANR（页面仍在 H5 Loading，未取得滚动帧率前后对比）。

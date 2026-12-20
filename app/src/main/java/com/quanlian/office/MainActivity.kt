@@ -202,9 +202,10 @@ class MainActivity : AppCompatActivity() {
                 webView.postDelayed({ swipeRefresh.isRefreshing = false }, 1500)
             }
         }
-        // 页面滚动到顶部时才允许下拉刷新，避免与 H5 内部滚动冲突
+        // 页面滚动到顶部时才允许下拉刷新，避免与 H5 内部滚动冲突；仅在状态变化时写入，避免每个滚动帧触发 SwipeRefreshLayout 重绘（审计 F-03）
         webView.setOnScrollChangeListener { _, _, scrollY, _, _ ->
-            swipeRefresh.isEnabled = scrollY <= 0
+            val enabled = scrollY <= 0
+            if (swipeRefresh.isEnabled != enabled) swipeRefresh.isEnabled = enabled
         }
         progress = findViewById(R.id.progress)
         loadingView = findViewById(R.id.loadingView)
