@@ -1,0 +1,45 @@
+﻿=== 2026-12-20 10:38:38 ===
+
+Name                                     NumberOfCores NumberOfLogicalProcessor
+                                                                              s
+----                                     ------------- ------------------------
+Intel(R) Core(TM) i5-7200U CPU @ 2.50GHz             2                        4
+
+
+
+
+TotalPhysicalMemory HypervisorPresent
+------------------- -----------------
+         8481771520             False
+
+
+
+
+Name                   InstallState
+----                   ------------
+HypervisorPlatform                2
+VirtualMachinePlatform            2
+
+
+
+Admin=False
+aehd.sys exists=False
+HypervisorPlatform enabled=False
+## Disk
+
+Name FreeGB
+---- ------
+C     115.6
+D     145.6
+
+
+
+## emulator -accel-check output
+exit=11
+accel:
+11
+Unable to open AEHD device: ERROR_ACCESS_DENIED
+accel
+
+## sdkmanager --list (hypervisor/aehd matches)
+no 'hypervisor'/'aehd' package listed in repository

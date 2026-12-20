@@ -24,17 +24,23 @@
 
 ## 3. 本地工具链（D:/android-dev）
 
-| 工具 | 路径 |
+| 工具 | 路径 / 版本 |
 |---|---|
 | JDK 17 (Corretto 17.0.21.1) | `D:/android-dev/jdk/jdk17.0.21_1` |
-| Android SDK 34 + build-tools 34.0.0 + platform-tools | `D:/android-dev/sdk` |
+| Android SDK（platform android-34、build-tools 34.0.0、platform-tools 37.0.3、cmdline-tools latest） | `D:/android-dev/sdk` |
+| Emulator | `D:/android-dev/sdk/emulator/emulator.exe` 37.3.10 |
+| API 35 系统镜像 | `system-images;android-35;google_apis;x86_64` rev 9（约 3.5GB） |
+| AVD | `CloudPivot_Dev_API35`（API 35 / google_apis / x86_64 / 2 vCPU / 2048M / 720×1600 / 320dpi / 数据分区 8GB / GPU 启用 / Quick Boot / 虚拟摄像头 virtualscene） |
 | Gradle 8.7 | `D:/android-dev/gradle/gradle-8.7/bin/gradle` |
 | ADB | `D:/android-dev/sdk/platform-tools/adb.exe` |
 | Appium 2.19 + UiAutomator2 3.0.2 | `D:/android-dev/npm-global`（Chromedriver 已跳过） |
-| 统一环境变量 | `source D:/android-dev/env.sh` |
+| 统一环境变量 | `source D:/android-dev/env.sh`（脚本另由 `scripts/android/lib/AndroidEnv.ps1` 解析并注入子进程） |
 | apk-reverse Skill | `C:/Users/Ben/.agents/skills/apk-reverse/`（`apk_diff.py`、`dex_strings.py`、`doctor.py`） |
 
-> 坑：Windows 原生 python 解压/路径用 `D:/...` 而非 `/d/...`；Gradle 仓库用阿里云镜像（`settings.gradle`）；Android Studio/模拟器未装。
+> 坑：Windows 原生 python 解压/路径用 `D:/...` 而非 `/d/...`；Gradle 仓库用阿里云镜像（`settings.gradle`）；未安装 Android Studio，模拟器/构建/调试全部走命令行 SDK 工具（已足够）。
+> **硬件加速（2026-12-20 实测）**：BIOS VT-x 已开，但 `HypervisorPlatform` 未启用、AEHD 未安装、当前非管理员 → `emulator -accel-check` 退出码 11，x86_64 API 35 模拟器**无法启动**（BLOCKED）。需管理员启用 WHPX 并重启（`DISM /Online /Enable-Feature /FeatureName:HypervisorPlatform /All /NoRestart`）或管理员安装 AEHD。详见 `docs/ENVIRONMENT-READINESS.md`。
+> **自动化脚本入口**：`scripts/android/dev.ps1`（check/start/build/install/launch/screenshot/logs/test/regression/stop/validate）；退出码 `0=PASS｜1=FAIL｜2=BLOCKED`；全部脚本 AST + UTF-8 BOM 校验（`dev.ps1 validate`）。ADB 操作一律显式 `-s <serial>`（默认 `emulator-5554`），拒绝把非 `emulator-*` serial 当模拟器操作。
+> 构建/脚本实测（Windows PowerShell 5.1，Git Bash 中调用 powershell 会被安全策略拦截，请直接用 PowerShell 工具或 cmd）。
 
 构建（Git Bash）：
 ```bash
@@ -47,7 +53,10 @@ cd /d/AndroidProjects/cloudpivot-mobile-app
 
 ## 4. 当前进度与阻塞（v0.3.0）
 
-- 当前版本：**v0.3.0（versionCode 7）**，`release/cloudpivot-mobile-v0.3.0.apk`（5,285,971 B，SHA256 `690a1b57ffafd6b1dff0562402f70890a39a55928396f50073c5892d87e07ec1`，同证书 v2，可覆盖 v0.2.1 保留登录态）。品牌「云枢 CloudPivot」，图标「云核 Cloud Core」（用户确认，母版 `docs/brand/cloudpivot-logo-master-1024.png`）。
+- **基线（2026-12-20 核实，不再使用 versionCode 6 等旧信息）**：版本 **v0.3.0 / versionCode 7**，commit **`b1837d4`**，`master` 保持原样，基线 Tag **`cloudpivot-v0.3.0-baseline`**，所有修改在开发分支 **`feature/cloudpivot-native-evolution`**；debug 包 applicationId **`com.quanlian.office.debug`**；主控文档 `D:/AndroidProjects/CLOUDPIVOT_MASTER_EXECUTION.md`。
+- **阶段进展（2026-12-20）**：模拟器安装/镜像/轻量 AVD 创建 PASS；脚本重写 + AST 校验 + 实测 PASS；P0 只读审计（含 `docs/audit/MAINACTIVITY_DEEP_AUDIT.md` 18 项）PASS（静态）；性能基线脚本与方案就绪（`scripts/testing/perf-baseline.ps1`、`perf-webview.mjs`、`docs/testing/PERFORMANCE-BASELINE.md`）。
+- **阻塞（当前关键路径）**：模拟器硬件加速不可用（WHPX 未启用 / AEHD 未安装 / 非管理员）→ 模拟器启动、原始版 18 项功能回归、性能基线均 **BLOCKED/NOT_RUN**；**基线建立前不修改 WebView 核心实现**。解除：管理员启用 `HypervisorPlatform` 并重启（或安装 AEHD）。
+- 当前版本：**v0.3.0（versionCode 7）**，`release/cloudpivot-mobile-v0.3.0.apk`（5,285,971 B，SHA256 `690a1b57ffafd6b1dff0562402f70890a39a55928396f50073c5892d87e07ec1`，同证书 v2，可覆盖 v0.2.1 保留登录态）；debug 验证包 `app/build/outputs/apk/debug/app-debug.apk`（6,544,011 B，SHA256 `8d4823a09d3a34486309b5dff799d4112f1f4e354f65b741640c9b83cec907a0`，不发布）。品牌「云枢 CloudPivot」，图标「云核 Cloud Core」（用户确认，母版 `docs/brand/cloudpivot-logo-master-1024.png`）。
 - v0.3.0 新增：品牌视觉/设计系统（`docs/brand-design.md`、`docs/ui-design-system.md`、`docs/visual-review.md`）；启动页/加载/错误/设置/关于/扫码视觉统一；深色模式；登录页键盘与按钮修复（`adjustPan` + 登录表单 `input` 补发 `change`，不修改 H5 DOM/样式）；首页返回不再退回登录页。
 - 历史：v0.2.1 单 H5 容器稳定基线；v0.2.0 原生 5 标签已回退（分支 `backup/v0.2.0-snapshot`）；v0.1.0~v0.1.3 壳能力与扫码验证保留。
 - 当前形态：单 H5 容器，唯一一级导航 = H5 底部 4 标签；无原生底部导航；通讯录/消息不设入口。

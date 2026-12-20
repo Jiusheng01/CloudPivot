@@ -1,9 +1,19 @@
 # 开发进度（PROGRESS）
 
-> 最后更新：2026-12-19（v0.3.0 收尾）
-> 续跑顺序：`AGENTS.md` → `README.md` → 本文件 → `docs/development-log.md` → `docs/test-report.md` → `docs/visual-review.md` → `docs/research/api-validation/API-VALIDATION-REPORT.md`
+> 最后更新：2026-12-20（阶段二十四：环境就绪、脚本重写与 P0 审计汇总）
+> 续跑顺序：`AGENTS.md` → `README.md` → 本文件 → `docs/development-log.md` → `docs/test-report.md` → `docs/ENVIRONMENT-READINESS.md` → `docs/audit/MAINACTIVITY_DEEP_AUDIT.md` → `docs/testing/PERFORMANCE-BASELINE.md` → `docs/research/api-validation/API-VALIDATION-REPORT.md`
 
 ## 当前阶段
+
+**阶段二十四进行中：模拟器环境就绪 / 自动化脚本重写 / P0 审计汇总 / 性能基线准备（2026-12-20）。**
+
+- **基线核实**：v0.3.0 / versionCode 7 / commit `b1837d4`；`master` 原样；基线 Tag `cloudpivot-v0.3.0-baseline`；开发分支 `feature/cloudpivot-native-evolution`；debug applicationId `com.quanlian.office.debug`；主控文档 `D:/AndroidProjects/CLOUDPIVOT_MASTER_EXECUTION.md`。
+- **环境（PASS）**：SDK `D:/android-dev/sdk`（platform 34、build-tools 34.0.0、platform-tools 37.0.3、cmdline-tools latest、emulator 37.3.10）、API 35 镜像 `google_apis/x86_64` rev 9（3.5GB）、JDK 17、Gradle 8.7；轻量 AVD `CloudPivot_Dev_API35` 已创建（2 vCPU / 2048M / 720×1600 / 320dpi / 8GB 数据分区 / GPU 启用 / Quick Boot / 虚拟摄像头）。
+- **关键阻塞（BLOCKED）**：硬件加速不可用——`emulator -accel-check` 退出码 11（AEHD 未安装、`HypervisorPlatform` 未启用、非管理员）；TCG 软件模拟尝试崩溃（exit 139），不可用。需管理员启用 WHPX 并重启（或安装 AEHD），见 `docs/ENVIRONMENT-READINESS.md`。因此：模拟器启动验收、原始 v0.3.0 的 18 项功能回归、真实性能基线均 **BLOCKED/NOT_RUN**。
+- **脚本（PASS）**：新增 `scripts/android/lib/AndroidEnv.ps1`（统一 SDK/JDK/Gradle/AVD 解析、进程捕获、超时、serial 校验）；重写 11 个脚本 + 统一入口 `scripts/android/dev.ps1`（check/start/build/install/launch/screenshot/logs/test/regression/stop/validate）+ `validate-scripts.ps1`（AST + UTF-8 BOM + 严格 UTF-8）。15 个 ps1 全部 PASS；实测：`check` PASS(0)、`build -Flavor debug` BUILD SUCCESSFUL(0)、`start/install/launch/screenshot/logs/run-tests` 正确 BLOCKED(2)、`stop` WARN(0)。
+- **审计（PASS，静态）**：`docs/audit/PROJECT_AUDIT.md`、`SECURITY_AUDIT.md`、`DEPENDENCY_INVENTORY.md`、`FEATURE_INVENTORY.md`、`AUTH_RESEARCH.md`、`MAINACTIVITY_DEEP_AUDIT.md`（18 项逐条结论 + F-01~F-14）。最高优先：F-01 JS 桥来源校验依赖主框架 URL（不可信 iframe 可调用）、F-02 `saveBase64` 主线程解码/写盘；其余见报告。
+- **性能基线（准备完成，执行 BLOCKED）**：`scripts/testing/perf-baseline.ps1`（am start -W / meminfo / gfxinfo / cpuinfo ×10，min/median/P90/max）、`scripts/testing/perf-webview.mjs`（CDP + Web Performance API：DNS/TCP/TLS/TTFB/资源/长任务/重复请求）、方案 `docs/testing/PERFORMANCE-BASELINE.md`。
+- **门禁**：性能基线建立前不修改 WebView 核心实现；不进入 Compose 大规模开发；静态审计不等于性能结论。
 
 **阶段二十三完成：v0.3.0 品牌升级与 UI 全面重构（云枢 CloudPivot）。**
 
@@ -17,6 +27,12 @@
 
 ## 已完成任务
 
+- [x] 阶段二十四：基线同步（v0.3.0/7/b1837d4/debug 包名）；主控文档 `CLOUDPIVOT_MASTER_EXECUTION.md`、环境就绪报告 `docs/ENVIRONMENT-READINESS.md`
+- [x] 阶段二十四：SDK/emulator 37.3.10/API 35 镜像安装核对 + 轻量 AVD `CloudPivot_Dev_API35` 创建
+- [x] 阶段二十四：自动化脚本重写（共享 `lib/AndroidEnv.ps1`、统一入口 `dev.ps1`、AST/编码校验 `validate-scripts.ps1`）+ 实测
+- [x] 阶段二十四：P0 审计（工程/安全/依赖/功能/认证/MainActivity 18 项深度审计）
+- [x] 阶段二十四：性能基线脚本与方案（ADB + CDP，≥10 次，min/median/P90/max）
+- [ ] 阶段二十四（BLOCKED）：模拟器硬件加速（需管理员 WHPX/AEHD）→ 启动验收 → 原始 v0.3.0 模拟器回归 → 性能基线 → P1
 - [x] 继承勘察成果（40 路由、370 接口、认证/表单/流程分析）
 - [x] 工具链（JDK 17、SDK 34、build-tools 34.0.0、Gradle 8.7、ADB 37.0.3、Appium 2.19 + UiAutomator2）
 - [x] v0.1.0~v0.1.3：原生壳、扫码专项、真机测试与发布
