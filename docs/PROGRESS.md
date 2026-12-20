@@ -1,11 +1,27 @@
 # 开发进度（PROGRESS）
 
-> 最后更新：2026-12-20（阶段二十六：GitHub 规范化核实 + P1 专项验证 + TD-03 调查 + P2 原生架构首批 Compose Demo）
+> 最后更新：2026-12-20（阶段二十七：自主执行——P2 网络基础架构 + P3 原生工作台/应用中心 + R8 体积优化 + 模拟器环境澄清 + P1/TD-03 补充验证）
 > 续跑顺序：`AGENTS.md` → `README.md` → 本文件 → `docs/development-log.md` → `docs/test-report.md` → `docs/ENVIRONMENT-READINESS.md` → `docs/audit/MAINACTIVITY_DEEP_AUDIT.md` → `docs/testing/PERFORMANCE-BASELINE.md` → `docs/research/api-validation/API-VALIDATION-REPORT.md` → `docs/audit/GITHUB-PREPUBLISH-AUDIT.md`
 
 ## 当前阶段
 
-**阶段二十六：GitHub 规范化核实 + P1 专项验证（F-01/02/03/04/05/08）+ TD-03 调查 + P2 原生架构首批 Demo（2026-12-20，进行中）**
+**阶段二十七：自主测试、原生数据层与正式业务接入（2026-12-20，主体完成；在线登录态用例 BLOCKED）**
+
+- **执行模式**：自主执行（模拟器启动/安装/UI 自动化/CDP 探测/构建/测试/提交全部自主完成）；红线全部遵守（未改生产、未绕过认证、无凭据落盘、无伪造会话）。
+- **会话状态（关键约束）**：模拟器 `localStorage.token` 不存在（只读 CDP 探测）；项目内无本地凭据安全配置；系统注入的凭据占位符在执行环境未填充实际值（一次无效表单提交后即停止，未暴力尝试）。**所有需登录态的在线用例如实标 BLOCKED**；未为复测清除任何环境。
+- **P2 网络基础架构（PASS，commit `3ceefc2`）**：`core/network`（ApiClient[OkHttp] + ApiResult 九态映射[成功/空/401/403/5xx/errcode/超时/断网/序列化] + NetworkConfig[`/api/api` 口径] + 日志拦截器[仅 DEBUG，不输出头/体]）；`core/model`（仅已验证字段建模，appKey/appSecret 不建模）；`core/session`（SessionManager 状态聚合+clearSession）；`core/navigation`（RouteDispatcher/TrustedOriginPolicy 纯函数）。11 个 MockWebServer 单测全 PASS。
+- **P3 原生工作台（PASS，commit `5a3599a`）**：WorkspaceRepository（仅 info_login/list_apps/list_app_groups/get_work_count，isMobile=true 口径）+ ViewModel 六态 + Compose 状态面板 + Debug 数据探针。**端到端实测**：模拟器对生产服务器无凭据请求 → 401 → AuthExpired → Unauthorized 界面正确渲染（`artifacts/p27/data-probe-result2.png`）。修复 1 例真实崩溃（LazyColumn 嵌套 verticalScroll 测量崩溃，`debugFooter` 槽位方案）。
+- **P3 原生应用中心（PASS，commit `82974fc`）**：AppsDataScreen 原生列表（已验证 list_apps）+ 详情跳 WebView（TD-03 未解决，不伪造功能列表）+ 六态 UI。实测 Loading/Offline/重试链路渲染正确。
+- **APK 体积优化（PASS，commit `fef2207`）**：R8+资源收缩 10,302,161 B → **3,111,017 B（-69.8%）**，比 v0.3.0 基线（5.29MB）还小 2.17MB；保留规则覆盖 ZXing/kotlinx.serialization/**DownloadBridge @JavascriptInterface**；混淆版模拟器冒烟回归 PASS（H5 登录页/菜单/设置/关于全通过，0 FATAL）；**基线 APK 未替换**。文档 `docs/testing/APK-SIZE-OPTIMIZATION.md`。
+- **模拟器环境澄清（文档 `docs/testing/EMULATOR-PERFORMANCE-OPTIMIZATION.md`）**：AEHD（CPU 虚拟化）正常；swiftshader_indirect 为**软件渲染**（F-03 合成测试 janky=100% 实证），帧率指标在本环境无区分度——**不得将环境瓶颈认定为 App 缺陷**。期间处理：SystemUI/Messages ANR 弹窗（宿主内存压力）、应用进程被系统回收 1 次（非崩溃）、模拟器网络半瘫 1 次（debug/release 同现、宿主正常，恢复后回归继续）。
+- **F-03 合成滚动测试**：合成页（100/500/1000 行）三组各 60 次滚动无崩溃，PSS 平稳（111–114MB）；帧耗时 EMULATOR_LIMITATION。真实列表对比 BLOCKED（需登录态）。
+- **性能对比报告（`docs/testing/NATIVE-VS-WEBVIEW-PERFORMANCE.md`）**：模拟器上无法严格回答「原生化是否更快」（软件渲染支配帧指标）；已确认事实：原生页首帧不等 H5 chunk、PSS 同量级、R8 后 APK 更小；**真机 A/B/C 对比列为下阶段任务**。
+- **P1 补充验证（P1-VERIFICATION.md §9）**：F-01 WebMessageListener 调研 PASS（技术可行、未替换，列为后续独立任务）；F-05 静态审查补充（重定向/头缺失/blob 边界）；F-03/F-08/F-01 登录后用例 BLOCKED。TD-03：§3.1 记录本轮在线尝试（无会话即停），结论维持「静态高概率根因+在线 BLOCKED」。
+- **版本递增**：`0.4.0-dev / versionCode 8`（gradle.properties）；未发布，无正式 Release。
+- **GitHub**：`3ceefc2` → `5a3599a` → `fef2207` → `82974fc` 已推送 `feature/cloudpivot-native-evolution`；master 未动；无 force push；凭据/会话数据未入库。
+- **下一步**：①用户登录/提供授权凭据配置后补测 BLOCKED 用例（P1 登录后、TD-03 接口实测、工作台/应用中心 Success 态真实数据、WebMessageListener 切换评估）；②真机 A/B/C 性能对比；③v0.4.0 候选版完整验收（含真机下载桥/扫码回归）。
+
+**阶段二十六：GitHub 规范化核实 + P1 专项验证（F-01/02/03/04/05/08）+ TD-03 调查 + P2 原生架构首批 Demo（2026-12-20，历史记录）**
 
 - **GitHub 规范化（PASS）**：`origin` = `https://github.com/Jiusheng01/CloudPivot.git`（Private）；GitHub 仓库默认分支已是 `master`（无 `main` 分支，无需调整/删除）；远端 `master=b1837d4`、`feature/cloudpivot-native-evolution=50b7296`、Tag `cloudpivot-v0.3.0-baseline→b1837d4` 均与本地一致；未 force push、未动 master、`backup/v0.2.0-snapshot` 仅本地。
 - **P1 专项验证（详见 `docs/testing/P1-VERIFICATION.md`）**：F-01 PASS（11 项：令牌/错误令牌/跨域沙箱 iframe 拒绝/刷新轮换/重启轮换/桥暴露仅 `saveBase64`；登录后调用与同源边界记录未测/评估）；F-02 PASS（16B/1MB/12MB SHA 一致、22MB 与 29M 字符拒绝、非法 Base64 捕获、重名/长名/退出中断文件完整；非法 MIME 为观察项，写入失败注入 NOT_RUN）；F-03 **BLOCKED（收益未量化）**，此前“PASS（构建+冒烟）”按严格口径调整，需登录后补 gfxinfo/Perfetto；F-04 PASS（前后台/chooser/相机/加载中退出/renderer 被杀 recreate/后台销毁重建；配置变更重建 NOT_RUN）；**F-05 修复并回归 PASS**：给 `WebViewClient.shouldInterceptRequest` 增加子框架文档拦截（首轮证据表明 `shouldOverrideUrlLoading` 不回调 iframe；修复后不可信 https iframe 返回 403 空文档、可信 https 正常、http/tel/mailto/geo/intent/file/content/blob 均空文档且无外跳）；F-08 PASS（Cookie 持久化）/下载与退出清理 NOT_RUN。证据 `artifacts/testing/p1/`。
